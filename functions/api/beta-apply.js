@@ -234,8 +234,14 @@ export async function onRequestPost(context) {
     .bind(ticketId, verifySig, rowId)
     .run();
 
-  const updatedFounding = await getFoundingCount(env.DB);
-  const foundingFull = updatedFounding >= FOUNDING_LIMIT;
+  const [updatedFounding, generalRow] = await Promise.all([
+    getFoundingCount(env.DB),
+    env.DB.prepare("SELECT COUNT(*) AS cnt FROM applications WHERE cohort_tier = 'general_beta' AND status != 'disqualified'").first(),
+  ]);
+  const foundingUsed = Math.min(updatedFounding, FOUNDING_LIMIT);
+  const foundingRemaining = Math.max(0, FOUNDING_LIMIT - foundingUsed);
+  const foundingFull = foundingUsed >= FOUNDING_LIMIT;
+  const generalCount = Number(generalRow?.cnt || 0);
 
   console.log(JSON.stringify({ event: 'beta_apply_saved', ticket_id: ticketId, cohort_tier: cohortTier, country }));
 
@@ -245,6 +251,11 @@ export async function onRequestPost(context) {
       uniqueId: ticketId,
       toEmail: submittedEmail,
       cohortTier,
+      foundingLimit: FOUNDING_LIMIT,
+      foundingUsed,
+      foundingRemaining,
+      foundingFull,
+      generalCount,
       headset,
       inputMode,
       region: region || 'Not provided',
@@ -264,7 +275,9 @@ export async function onRequestPost(context) {
     ticketId,
     cohortTier,
     foundingFull,
-    foundingUsed: Math.min(updatedFounding, FOUNDING_LIMIT),
+    foundingUsed,
+    foundingRemaining,
+    generalCount,
     status: finalStatus,
     verifySig,
     canonicalEmail,
