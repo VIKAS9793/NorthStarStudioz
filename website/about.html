@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>About NorthStar Studioz — Mixed Reality Game Studio in Mumbai, India</title>
-  <meta name="description" content="NorthStar Studioz is an independent mixed reality game studio in Mumbai, India, founded in October 2026 by Vikas Sahani. It is building hand-tracked games for Meta Quest 3 and 3S.">
+  <meta name="description" content="NorthStar Studioz is an independent mixed reality game studio in Mumbai, India, founded by Vikas Sahani. Its first in-house game, Rollsong, is in V0.2 Closed Beta for Meta Quest 3 and 3S.">
   <link rel="canonical" href="https://northstarstudioz.space/about">
   <meta name="theme-color" content="#07090f">
   <meta name="color-scheme" content="dark">
@@ -19,22 +19,33 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NorthStar Studioz">
   <meta property="og:title" content="About NorthStar Studioz — Mixed Reality Game Studio in Mumbai, India">
-  <meta property="og:description" content="NorthStar Studioz is an independent mixed reality game studio in Mumbai, India, founded in October 2026 by Vikas Sahani. It is building hand-tracked games for Meta Quest 3 and 3S.">
+  <meta property="og:description" content="NorthStar Studioz is an independent mixed reality game studio in Mumbai, India, founded by Vikas Sahani. Rollsong V0.2 is now in Closed Beta for Meta Quest 3 and 3S.">
   <meta property="og:url" content="https://northstarstudioz.space/about">
   <meta property="og:image" content="https://northstarstudioz.space/assets/og_image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "@id": "https://northstarstudioz.space/about#page",
-    "url": "https://northstarstudioz.space/about",
-    "name": "About NorthStar Studioz",
-    "inLanguage": "en",
-    "dateModified": "2026-10-04",
-    "isPartOf": { "@id": "https://northstarstudioz.space/#website" },
-    "about": { "@id": "https://northstarstudioz.space/#studio" },
-    "mainEntity": { "@id": "https://northstarstudioz.space/#studio" }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://northstarstudioz.space/about#page",
+        "url": "https://northstarstudioz.space/about",
+        "name": "About NorthStar Studioz",
+        "inLanguage": "en",
+        "dateModified": "2026-12-10",
+        "isPartOf": { "@id": "https://northstarstudioz.space/#website" },
+        "about": { "@id": "https://northstarstudioz.space/#studio" },
+        "mainEntity": { "@id": "https://northstarstudioz.space/#studio" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://northstarstudioz.space/" },
+          { "@type": "ListItem", "position": 2, "name": "About" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -57,6 +68,7 @@
     <nav aria-label="Pages">
       <div class="pagelinks">
         <a href="./">Home</a>
+        <a href="beta">Beta</a>
         <a href="about" aria-current="page">About</a>
         <a href="press">Press</a>
       </div>
@@ -76,7 +88,7 @@
       </header>
 
       <div class="legal__body">
-        <p class="legal__lede"><strong>NorthStar Studioz is an independent mixed reality game studio and Meta Quest developer based in Mumbai, India.</strong> Founded in October 2026, it is building hand-tracked games for Meta Quest 3 and Quest 3S, designed to be played on the real furniture in your room.</p>
+        <p class="legal__lede"><strong>NorthStar Studioz is an independent mixed reality game studio and Meta Quest developer based in Mumbai, India.</strong> Founded in October 2026, it builds seated, bare-hand mixed reality games for Meta Quest 3 and Quest 3S designed to play on the real table in front of you.</p>
 
         <h2>At a glance</h2>
         <dl class="facts">
@@ -84,14 +96,14 @@
           <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
           <div><dt>Founded</dt><dd>October 2026</dd></div>
           <div><dt>Founder</dt><dd>Vikas Sahani</dd></div>
-          <div><dt>Building</dt><dd>Mixed reality games played with your hands</dd></div>
+          <div><dt>First game</dt><dd><strong>Rollsong</strong> — 5-track musical marble puzzle</dd></div>
           <div><dt>Target platform</dt><dd>Meta Quest 3 and 3S (Meta Horizon OS)</dd></div>
-          <div><dt>Status</dt><dd>First game in development</dd></div>
+          <div><dt>Status</dt><dd>Rollsong (V0.2) — Closed Beta playtesting (Quest 3 &amp; 3S)</dd></div>
         </dl>
 
         <h2>What we’re building</h2>
-        <p>Mixed reality games that use the table in front of you as the level. The design keeps your surroundings in view through the headset’s passthrough and builds on the real table in front of you, played seated. Play is designed for bare hands (pinch, grab, twist and let go); controllers are optional.</p>
-        <p>The design goals: everything within arm’s reach, no artificial movement so play stays comfortable for first-timers and long sessions, and games that run on the headset itself with no PC. None of this is a finished product yet; the first game’s details will be shared when it is announced.</p>
+        <p>Our first in-house game, <strong>Rollsong</strong>, turns your physical desk or coffee table into a wooden musical track board through Mixed Reality passthrough. Grab brass tracks with your bare hands, rotate pieces with a quick pinch, match both note order and rhythm timing, and listen to steel marbles ring tuned bells on the beat—played seated, with optional controllers and adjustable Table Height.</p>
+        <p>The design goals stay consistent across every project: everything within arm’s reach, no artificial locomotion so play stays comfortable for first-timers and long sessions, and standalone performance on the headset itself with no PC.</p>
 
         <h2>Who’s behind it</h2>
         <p><strong>Vikas Sahani</strong> founded NorthStar Studioz and builds its games. He works professionally in finance and has a lifelong passion for games and new technology. NorthStar Studioz is his focus on virtual and mixed reality for Meta Horizon OS.</p>
@@ -99,14 +111,14 @@
         <h2>Where things stand</h2>
         <ul>
           <li><strong>October 2026:</strong> the studio is founded and this website goes live.</li>
-          <li><strong>Now:</strong> the first game is in development. Its name, details and release date stay confidential until it is announced, and the announcement will appear on this site first.</li>
+          <li><strong>December 2026:</strong> <strong>Rollsong V0.2</strong> enters Closed Beta testing for Meta Quest 3 and Quest 3S, featuring 5 curated tracks, smooth curved brass rails, plain-language onboarding, ergonomics controls, and 1-tap in-VR rating/sharing. See the <a href="beta">Beta page</a> to join or share feedback.</li>
         </ul>
 
         <h2>How this site is made</h2>
-        <p>Some of the imagery on this site is generated with AI: the star-field and tabletop background pictures and the background art of the social banner were generated with ChatGPT. The headset in the intro screen and the dusk horizon scene are drawn in code.</p>
+        <p>Some of the decorative backdrop imagery on this site was generated with ChatGPT: the star-field and tabletop background pictures and the background art of the social banner. The headset in the intro screen and the dusk horizon scene are drawn in code, and all <strong>Rollsong</strong> gameplay stills are unedited in-engine captures from Unity.</p>
 
         <h2>Get in touch</h2>
-        <p>Players, press and partners can write to <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. Journalists and creators will find facts, logos and images in the <a href="press">press kit</a>.</p>
+        <p>Beta testers can apply or send playtest notes via the <a href="beta">Beta page</a>. Press and partners can write to <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> or visit the <a href="press">press kit</a>.</p>
       </div>
     </article>
   </main>
@@ -114,7 +126,8 @@
   <footer class="foot foot--page">
     <nav aria-label="Footer">
       <ul class="foot__links">
-        <li><a href="about">About</a></li>
+        <li><a href="beta">Beta</a></li>
+        <li><a href="about" aria-current="page">About</a></li>
         <li><a href="press">Press kit</a></li>
         <li><a href="privacy">Privacy</a></li>
         <li><a href="terms">Terms</a></li>

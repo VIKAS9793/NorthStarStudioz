@@ -747,7 +747,7 @@ function setPassthrough(on, { instant = false } = {}) {
 }
 if (passToggle && passEnv) {
   passToggle.addEventListener('click', () => setPassthrough(passToggle.getAttribute('aria-pressed') !== 'true'));
-  document.querySelector('.hero__cta a[href="#play"]')?.addEventListener('click', () => setPassthrough(true));
+  document.querySelector('.hero__cta a[href^="#"]')?.addEventListener('click', () => setPassthrough(true));
   let remembered = false;
   try { remembered = sessionStorage.getItem('ns-passthrough') === '1'; } catch {}
   if (remembered) afterGate(() => setPassthrough(true, { instant: true }));

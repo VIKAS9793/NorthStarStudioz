@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Policy — NorthStar Studioz</title>
-  <meta name="description" content="How NorthStar Studioz games, applications and this website handle your data: minimal collection, no selling of data, no access to headset camera feeds.">
+  <meta name="description" content="How NorthStar Studioz games, Closed Beta testing, and this website handle your data: minimal collection, local-first headset storage, no selling of data, and zero camera feed access.">
   <link rel="canonical" href="https://northstarstudioz.space/privacy">
   <meta name="theme-color" content="#07090f">
   <meta name="color-scheme" content="dark">
@@ -17,9 +17,35 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NorthStar Studioz">
   <meta property="og:title" content="Privacy Policy — NorthStar Studioz">
+  <meta property="og:description" content="How NorthStar Studioz games, Closed Beta testing, and this website handle your data: minimal collection, local-first headset storage, and zero camera feed access.">
   <meta property="og:url" content="https://northstarstudioz.space/privacy">
   <meta property="og:image" content="https://northstarstudioz.space/assets/og_image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://northstarstudioz.space/privacy#page",
+        "url": "https://northstarstudioz.space/privacy",
+        "name": "Privacy Policy — NorthStar Studioz",
+        "inLanguage": "en",
+        "dateModified": "2026-12-10",
+        "isPartOf": { "@id": "https://northstarstudioz.space/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://northstarstudioz.space/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Policy" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +66,7 @@
     <nav aria-label="Pages">
       <div class="pagelinks">
         <a href="./">Home</a>
+        <a href="beta">Beta</a>
         <a href="about">About</a>
         <a href="press">Press</a>
       </div>
@@ -53,58 +80,68 @@
         <h1>Privacy Policy</h1>
         <div class="legal__meta">
           <span>NorthStar Studioz</span>
-          <span>Applies to our apps and this website</span>
-          <span>Last updated: 29 October 2026</span>
+          <span>Applies to our apps, Closed Beta &amp; website</span>
+          <span>Last updated: 10 December 2026</span>
         </div>
       </header>
 
       <div class="legal__body">
         <div class="callout">
-          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics run only if you opt in, and our apps cannot access your headset’s camera feeds. Any data our apps need is processed through Meta’s platform services under Meta’s own privacy policy.</p>
+          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics run only if you opt in, and our apps never access your headset’s camera feeds. In <strong>Rollsong V0.2 Closed Beta</strong>, saved progress and optional in-headset ratings stay locally on your device, and our <a href="beta">Beta forms</a> stay strictly in your browser until you choose to send an email.</p>
         </div>
 
         <h2>1. Who we are</h2>
-        <p>This policy covers games and applications developed and published by <strong>NorthStar Studioz</strong>, an independent studio founded and run by Vikas Sahani in India (“we”, “us”, “our”), intended for distribution on the Meta Horizon Store, and this website. Where an individual app processes data differently, its store listing or in-app notice will say so.</p>
+        <p>This policy covers games and applications developed and published by <strong>NorthStar Studioz</strong>, an independent studio founded and run by Vikas Sahani in Mumbai, India (“we”, “us”, “our”), including Closed Beta builds of <strong>Rollsong</strong> (<code>com.northstarstudioz.rollsong</code>) for Meta Horizon OS, and this website. Where an individual app processes data differently, its store listing or in-app notice will say so.</p>
 
-        <h2>2. Data our apps may process</h2>
-        <p>Depending on the features an app offers, it may use the Meta Horizon Platform SDK to process:</p>
+        <h2>2. Data our apps process</h2>
+        <p><strong>Current Rollsong V0.2 Closed Beta:</strong> the Beta build runs offline on your Quest headset with <strong>no automatic telemetry, no user accounts, no in-app purchases, and no cloud saves</strong>. It writes only two local files in your headset’s private app storage:</p>
         <ul>
-          <li><strong>Meta user ID:</strong> a platform identifier used to verify that you own the app (entitlement check) and, where an app supports it, to link your saved progress to Meta’s cloud storage.</li>
-          <li><strong>Username or display name:</strong> used on-device to personalise in-app interface elements.</li>
-          <li><strong>Purchase receipts:</strong> if an app offers optional purchases, Meta validates them so the content can be unlocked. We never see your payment details.</li>
+          <li><strong>Local save progress (<code>rollsong_save.json</code>):</strong> unlocked and solved tracks (1–5), Music and Effects volume sliders, Sound mute toggle, Tips toggle, and Table Height offset.</li>
+          <li><strong>Optional on-device ratings (<code>rollsong_feedback.ndjson</code>):</strong> if you tap <em>Save Rating</em> in the in-game <em>Share</em> tab, the build appends a non-PII entry locally containing your 1–5 star score, selected tag chips, current level/solved/attempt counts, app version, device model string, and UTC timestamp. This file stays on your device and is never automatically uploaded.</li>
         </ul>
+        <p><strong>Meta Horizon Platform services (Beta channels &amp; Store releases):</strong> when you redeem a Meta Horizon Beta invite or install future Store builds that enable platform features, <strong>Meta Platforms, Inc.</strong> may process platform identifiers (such as Meta user ID for entitlement verification, cloud saves, or optional purchase receipts) under Meta’s own privacy policy. We do not receive your payment card details.</p>
 
         <h2>3. Mixed reality, cameras and spatial data</h2>
         <ul>
-          <li><strong>No camera access:</strong> our apps do not receive raw camera images or video from your headset. Passthrough is rendered by Meta Horizon OS.</li>
-          <li><strong>Room and scene data:</strong> where an app uses your room layout (for example, the position of a table), that data is provided by the operating system and used on-device to place content.</li>
-          <li><strong>Spatial anchors:</strong> anchors that keep content in place are stored on your device. If an app offers cloud-saved or shared anchors, they are stored by Meta’s platform services, not on servers operated by us.</li>
+          <li><strong>No camera access:</strong> raw camera access is disabled (<code>isPassthroughCameraAccessEnabled: 0</code>). Our apps never receive raw camera images or video feeds from your headset; Passthrough is rendered solely by Meta Horizon OS.</li>
+          <li><strong>On-device table placement:</strong> Rollsong queries local room/table surface bounds provided by Meta Horizon OS strictly on your headset so the wooden board rests on your physical table.</li>
+          <li><strong>Spatial anchors:</strong> shared and cloud spatial anchors are disabled in Rollsong V0.2 (<code>sharedAnchorSupport: 0</code>). Room data stays on your device. If a future update adds optional cloud-saved or shared anchors, they will be processed via Meta’s platform services and disclosed before launch.</li>
         </ul>
 
-        <h2>4. Sharing and third parties</h2>
-        <p>We do not sell, rent or trade your data. We do not use advertising networks or third-party analytics that profile you. Platform features such as entitlement checks, cloud saves and purchases are provided by <strong>Meta Platforms, Inc.</strong>, which processes that data under its own privacy policy.</p>
+        <h2 id="beta">4. Closed Beta testing &amp; playtester feedback</h2>
+        <p>We keep Beta recruitment and feedback minimal, transparent, and serverless:</p>
+        <ul>
+          <li><strong>Zero-server forms on <code>/beta</code>:</strong> typing into the Beta Application or 9-Question Feedback builders on our <a href="beta">Beta page</a> formats text strictly in your browser’s active memory. Nothing is saved in browser storage or cookies, and nothing is transmitted to any backend server or third-party form vendor unless you manually open your email client or paste and send the text yourself.</li>
+          <li><strong>In-headset <em>Send Feedback Online</em> button:</strong> tapping <em>Send Feedback Online</em> inside Rollsong opens <code>northstarstudioz.space</code> in Meta Horizon Browser. Opening that link does <strong>not</strong> upload any saved progress or local rating logs from your headset.</li>
+          <li><strong>Information you choose to send by email:</strong> if you email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> to request Closed Beta access or share playtest feedback, we receive your email address (including your Meta Horizon account email solely to issue Beta channel access and build notices), your headset model (e.g., Quest 3 or Quest 3S), optional playtest notes or region/time zone, and any screen-recorded clip or preferred credit name you voluntarily attach or include.</li>
+          <li><strong>Consent, Founding 10 credits &amp; privacy:</strong> tester emails and playtest reports are stored privately outside our public Git repositories and are never sold, shared with ad networks, or used for profiling. The <strong>Founding 10 Playtester Credit</strong> in official release credits is strictly opt-in for the first 10 eligible testers who complete the mandatory 1-week (minimum 15 minutes daily) playtest and submit a verified playtest report—aliases or handles are welcome (no legal name required), and we never publish gameplay clips or names/handles without explicit opt-in permission.</li>
+        </ul>
 
-        <h2>5. This website</h2>
-        <p>This site is hosted and delivered by Cloudflare Pages (Cloudflare, Inc.). By default it sets no cookies and loads nothing from third parties; its fonts are served from the same site. Cloudflare processes technical data such as IP addresses to deliver the site and protect it from abuse, under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>. Your browser keeps a few small choices for this site, all on your device and none sent to us: that you have seen the intro and whether you turned Passthrough on (both only for the current visit), your <strong>Quiet motion</strong> choice (kept until you change it), and your analytics choice below.</p>
-        <h2 id="analytics">Analytics (optional)</h2>
-        <p>If you choose <strong>Allow</strong>, the site loads Google Analytics 4 to count visits and see which pages are useful. Google Analytics sets first-party cookies (for example <code>_ga</code>) and uses your IP address to estimate a rough location. Google signals and ad personalisation are turned off, and the data is never used for advertising. If you choose <strong>No thanks</strong>, or make no choice, Google Analytics is never loaded. Google processes this data under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+        <h2>5. Sharing and third parties</h2>
+        <p>We do not sell, rent or trade your personal data, and we do not use advertising networks or behavioral profiling. Distribution via Meta Horizon channels and any platform entitlement checks are operated by <strong>Meta Platforms, Inc.</strong> under Meta’s privacy policy.</p>
+
+        <h2>6. This website</h2>
+        <p>This site is hosted and delivered by Cloudflare Pages (Cloudflare, Inc.). By default it sets no cookies and loads no external third-party scripts, forms, embeds, or fonts; all fonts and images are served from this site. Cloudflare processes technical connection data (such as IP addresses) to serve the site and mitigate abuse under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>. Your browser stores only small UI preferences locally (never sent to us): whether you closed the intro and toggled Passthrough (current visit only), your <strong>Quiet motion</strong> setting (kept until changed), and your analytics choice below.</p>
+        <h3 id="analytics">Analytics (optional)</h3>
+        <p>If you choose <strong>Allow</strong>, the site loads Google Analytics 4 to measure aggregate page visits. Google Analytics sets first-party cookies (for example <code>_ga</code>) and uses IP information to estimate coarse region; Google signals and ad personalisation are turned off, and the data is never used for advertising. If you choose <strong>No thanks</strong>, or make no choice, Google Analytics never loads. Google processes opted-in analytics under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
         <p><button type="button" class="btn btn--ghost" data-analytics-reset hidden>Change analytics choice</button></p>
 
-        <h2>6. Children</h2>
-        <p>Our apps are intended for users aged 13 and over, or the minimum age required in your country. We do not knowingly collect personal information from children under that age.</p>
+        <h2>7. Age requirements &amp; children</h2>
+        <p>Our games, Closed Beta program, and feedback channels are intended for users aged 13 and over (or the minimum digital consent age required in your country, such as 13–16 in the EEA/UK). We do not knowingly collect personal information from children below the applicable age.</p>
 
-        <h2>7. Retention and deletion</h2>
+        <h2>8. Retention, resetting &amp; deletion</h2>
         <ul>
-          <li><strong>On-device data:</strong> uninstalling an app, or clearing its data in Meta Horizon OS settings, removes data stored on your headset.</li>
-          <li><strong>Cloud-saved data:</strong> cloud saves are kept by Meta’s platform according to your Meta account settings. Uninstalling does not delete them.</li>
-          <li><strong>Requests:</strong> to request access to or deletion of data associated with our apps, email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> and we will help you, including with steps on Meta’s side.</li>
+          <li><strong>In-game reset:</strong> using <em>Settings → Reset Progress</em> in Rollsong clears unlocked and completed level progress while keeping your audio, tips, and Table Height settings.</li>
+          <li><strong>On-device removal:</strong> uninstalling Rollsong or clearing app data in Meta Horizon OS settings deletes <code>rollsong_save.json</code> and <code>rollsong_feedback.ndjson</code> from your headset.</li>
+          <li><strong>Meta platform data:</strong> any channel entitlements or Meta-managed account records follow your Meta account settings.</li>
+          <li><strong>Beta emails &amp; feedback records:</strong> email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> anytime to withdraw from the Beta, withdraw clip/credit consent, or request access to or deletion of any correspondence we hold.</li>
         </ul>
 
-        <h2>8. Changes</h2>
-        <p>We will update this page if our practices change and revise the “last updated” date above.</p>
+        <h2>9. Changes</h2>
+        <p>We update this page whenever our games, Beta programs, or data practices change and revise the “last updated” date above.</p>
 
-        <h2>9. Contact</h2>
-        <p>NorthStar Studioz · Vikas Sahani · India<br>
+        <h2>10. Contact</h2>
+        <p>NorthStar Studioz · Vikas Sahani · Mumbai, India<br>
           Email: <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a></p>
       </div>
     </article>
@@ -113,6 +150,7 @@
   <footer class="foot foot--page">
     <nav aria-label="Footer">
       <ul class="foot__links">
+        <li><a href="beta">Beta</a></li>
         <li><a href="about">About</a></li>
         <li><a href="press">Press kit</a></li>
         <li><a href="privacy" aria-current="page">Privacy</a></li>

@@ -18,13 +18,13 @@
 
 ## About
 
-NorthStar Studioz is an independent game studio based in India, founded by Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)). Its first title is in development.
+NorthStar Studioz is an independent game studio based in India, founded by Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)). Its first in-house game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is officially in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta).
 
 This repository contains the studio website and its public policies. Game source code, design documents and roadmaps are kept private.
 
 ## What we build
 
-The first game is being designed around four principles:
+Rollsong and upcoming studio titles follow four principles:
 
 - **Hands first.** Playable end to end with hand tracking: pinch, grab, turn and place. Controllers are optional.
 - **The table is the level.** Passthrough and scene understanding put play on the real table in front of you.

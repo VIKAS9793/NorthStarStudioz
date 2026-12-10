@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a956IF2JD4n3mfB3ojFUvlqZbI/PwLRgukc7UHLeFns=' 'sha256-e50oOlRQR34MGm8ZGrekYhifv+w+FpC36SKkKYIyeOM=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a956IF2JD4n3mfB3ojFUvlqZbI/PwLRgukc7UHLeFns=' 'sha256-09UbielnBrukG/jQV9imE4Qg0nnCECMOwGi6HS97Xf0=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>NorthStar Studioz — Independent Mixed Reality Game Studio</title>
-  <meta name="description" content="NorthStar Studioz is an independent studio in Mumbai, India, building tactile mixed reality games for Meta Quest, designed to be played with your bare hands in your own room.">
+  <title>NorthStar Studioz — Rollsong Closed Beta &amp; Mixed Reality Studio</title>
+  <meta name="description" content="NorthStar Studioz (Mumbai): playtest Rollsong V0.2 Closed Beta on Meta Quest 3 &amp; 3S. Commit 1 week (15 min/day); first 10 verified testers earn launch credit.">
   <link rel="canonical" href="https://northstarstudioz.space/">
   <meta name="theme-color" content="#07090f">
   <meta name="color-scheme" content="dark">
@@ -49,6 +49,7 @@
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/showcase.js"></script>
 
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -58,12 +59,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NorthStar Studioz">
   <meta property="og:url" content="https://northstarstudioz.space/">
-  <meta property="og:title" content="NorthStar Studioz — Independent Mixed Reality Game Studio">
-  <meta property="og:description" content="An independent studio building tactile, hands-first mixed reality games for Meta Quest, designed for the room you already live in.">
+  <meta property="og:title" content="NorthStar Studioz — Rollsong Closed Beta &amp; Mixed Reality Studio">
+  <meta property="og:description" content="Playtest Rollsong V0.2 on Meta Quest 3 and 3S—our first bare-hand Mixed Reality musical puzzle. First 10 verified playtesters earn a Founding Credit in release.">
   <meta property="og:image" content="https://northstarstudioz.space/assets/og_image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="NorthStar Studioz, mixed reality studio in Mumbai: the studio emblem beside the line "Your table is the level." over a dusk horizon.">
+  <meta property="og:image:alt" content="NorthStar Studioz, mixed reality studio in Mumbai: the studio emblem beside the line &quot;Your table is the level.&quot; over a dusk horizon.">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -126,6 +127,35 @@
         ]
       },
       {
+        "@type": ["VideoGame", "MobileApplication"],
+        "@id": "https://northstarstudioz.space/beta#rollsong",
+        "name": "Rollsong",
+        "alternateName": "Rollsong V0.2",
+        "description": "Build the track. Hear the rhythm. Play with bare hands. A seated Mixed Reality hand-tracked musical marble puzzle for Meta Quest 3 and Meta Quest 3S.",
+        "url": "https://northstarstudioz.space/beta",
+        "image": "https://northstarstudioz.space/assets/img/rollsong/rollsong-rails-1280.webp",
+        "screenshot": [
+          "https://northstarstudioz.space/assets/img/rollsong/rollsong-onboarding-1280.webp",
+          "https://northstarstudioz.space/assets/img/rollsong/rollsong-rails-1280.webp",
+          "https://northstarstudioz.space/assets/img/rollsong/rollsong-settings-1280.webp",
+          "https://northstarstudioz.space/assets/img/rollsong/rollsong-share-1280.webp"
+        ],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Meta Horizon OS, Android",
+        "gamePlatform": ["Meta Quest 3", "Meta Quest 3S"],
+        "playMode": "SinglePlayer",
+        "softwareVersion": "0.2",
+        "publisher": {
+          "@id": "https://northstarstudioz.space/#studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/LimitedAvailability"
+        }
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://northstarstudioz.space/#faq",
         "url": "https://northstarstudioz.space/#faq",
@@ -138,23 +168,23 @@
           },
           {
             "@type": "Question",
-            "name": "What is the studio building?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Mixed reality games for Meta Quest, designed to be played seated, with your bare hands, on the real table in front of you, with no artificial movement." }
+            "name": "What is your first game and can I try it?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Our first in-house game is Rollsong, a seated mixed reality musical marble puzzle for Meta Quest 3 and Quest 3S. V0.2 Closed Beta testing is officially open—apply or send playtest feedback on the Beta page." }
           },
           {
             "@type": "Question",
-            "name": "Which headsets is it building for?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Meta Quest 3 and Meta Quest 3S, running on the headset itself with no PC." }
+            "name": "How does the Founding 10 Playtester Credit work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Closed Beta testers commit to at least 1 full week (7 days) of gameplay for a minimum of 15 minutes daily. The first 10 eligible Quest 3 or 3S testers who complete the 1-week playtest, submit verified feedback, and opt in to public attribution will be credited in the official release as founding testers who shaped the rollout." }
           },
           {
             "@type": "Question",
-            "name": "When is the first game coming out?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It is in development. Its name, details and release date are confidential until it is announced, and the announcement will appear on this site first." }
+            "name": "Which headsets does Rollsong support?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Meta Quest 3 and Meta Quest 3S, running standalone on the headset with bare hands or optional Touch controllers and no PC." }
           },
           {
             "@type": "Question",
             "name": "How can press or partners get in touch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Email studioznorthstar@gmail.com. The press kit has a fact sheet, logos and images." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Email studioznorthstar@gmail.com. The press kit has a fact sheet, Rollsong trailers, screenshots, and logos." }
           }
         ]
       },
@@ -173,7 +203,7 @@
   </script>
 
   <script type="speculationrules">
-    { "prerender": [{ "where": { "href_matches": ["/about", "/press", "/privacy", "/terms"] }, "eagerness": "moderate" }] }
+    { "prerender": [{ "where": { "href_matches": ["/beta", "/about", "/press", "/privacy", "/terms"] }, "eagerness": "moderate" }] }
   </script>
 </head>
 <body>
@@ -209,7 +239,7 @@
     </p>
 
     <div class="gate__foot">
-      <p class="gate__tag">Independent mixed reality studio</p>
+      <p class="gate__tag">Independent mixed reality studio · Rollsong Closed Beta</p>
       <svg class="gate__trail" viewBox="0 0 360 200" aria-hidden="true"><path d="M2 196C120 190 250 130 356 4" /><path d="M2 186C130 176 248 118 346 2" /></svg>
       <button class="gate__enter" type="button" data-gate-enter>
         <span>Enter the studio</span>
@@ -262,27 +292,146 @@
     <!-- ===================== Hero ===================== -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__copy">
-        <p class="tag"><span class="tag__led"></span>Mixed reality studio · Mumbai, India</p>
+        <p class="tag"><span class="tag__led"></span>First In-House Game · Rollsong V0.2 Beta Open</p>
         <h1 id="hero-title" class="hero__title" tabindex="-1">Your table<br>is the level.</h1>
-        <p class="hero__lede">NorthStar Studioz is building tactile mixed reality games for Meta Quest, designed to be played with your bare hands on the furniture you already own.</p>
+        <p class="hero__lede">Meet <strong>Rollsong</strong>—our bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S. Shape the launch in Closed Beta: the <strong>first 10 verified playtesters</strong> earn a Founding Credit in release.</p>
         <div class="hero__cta">
-          <a class="btn" href="#play">Look around</a>
-          <a class="btn btn--ghost" href="#contact">Say hello</a>
+          <a class="btn" href="beta#apply">Join Rollsong Beta</a>
+          <a class="btn btn--ghost" href="#rollsong">Explore Rollsong</a>
         </div>
       </div>
 
-      <ul class="arc arc--hero" aria-label="Studio at a glance">
-        <li class="arc__slot"><div class="window window--chip"><span class="label">Target platform</span><strong>Meta Quest 3 · 3S</strong></div></li>
-        <li class="arc__slot"><div class="window window--chip"><span class="label">Input</span><strong>Bare hands first</strong></div></li>
-        <li class="arc__slot"><div class="window window--chip"><span class="label">Now building</span><strong><span class="tag__led"></span>First title, in development</strong></div></li>
+      <ul class="arc arc--hero" aria-label="Rollsong Beta highlights">
+        <li class="arc__slot"><div class="window window--chip"><span class="label">First title · V0.2</span><strong>ROLLSONG · 5-Track MR Puzzle</strong></div></li>
+        <li class="arc__slot"><div class="window window--chip"><span class="label">Beta mandate</span><strong>7 Days · Min 15 Min/Day · Quest 3/3S</strong></div></li>
+        <li class="arc__slot"><div class="window window--chip"><span class="label">Founding testers</span><strong><span class="tag__led"></span>First 10 Verified Credited in Launch</strong></div></li>
       </ul>
-      <p class="hero__hint" aria-hidden="true"><span></span>Scroll to move</p>
+      <p class="hero__hint" aria-hidden="true"><span></span>Scroll to explore Rollsong</p>
+    </section>
+
+    <!-- ===================== First Title: Rollsong Interactive Showcase ===================== -->
+    <section class="zone" id="rollsong" aria-labelledby="rollsong-title">
+      <header class="zone__head">
+        <p class="label">01 · First in-house title · V0.2 Closed Beta</p>
+        <h2 id="rollsong-title" class="rs-title">ROLLSONG</h2>
+        <p class="rs-tagline">Build the track. Hear the rhythm. Play with bare hands.</p>
+      </header>
+
+      <div class="window spotlight" data-showcase>
+        <div class="spotlight__top">
+          <ul class="chips" aria-label="Rollsong key tags">
+            <li class="chip--accent">First 10 Verified Testers Credited</li>
+            <li>5 Musical Tracks</li>
+            <li>Bare Hands or Controllers</li>
+            <li>Seated Tabletop Mixed Reality</li>
+          </ul>
+          <button class="btn btn--ghost btn--chime" type="button" aria-pressed="false" data-rollsong-chime>Hear Track 5 Bell Chime</button>
+        </div>
+        <p class="chime-status" role="status" data-chime-status></p>
+
+        <div class="rs-tabs" role="tablist" aria-label="Rollsong V0.2 interactive highlights">
+          <button class="rs-tab" type="button" role="tab" id="rs-tab-1" aria-selected="true" tabindex="0">01 · Bare-Hand Onboarding</button>
+          <button class="rs-tab" type="button" role="tab" id="rs-tab-2" aria-selected="false" tabindex="-1">02 · Rhythm From Geometry</button>
+          <button class="rs-tab" type="button" role="tab" id="rs-tab-3" aria-selected="false" tabindex="-1">03 · Comfort &amp; Table Height</button>
+          <button class="rs-tab" type="button" role="tab" id="rs-tab-4" aria-selected="false" tabindex="-1">04 · In-VR Share &amp; Replay</button>
+        </div>
+
+        <div class="rs-stage">
+          <div class="rs-panel" role="tabpanel" aria-labelledby="rs-tab-1">
+            <div class="rs-panel__inner">
+              <picture class="rs-media">
+                <source type="image/avif" srcset="assets/img/rollsong/rollsong-onboarding-768.avif 768w, assets/img/rollsong/rollsong-onboarding-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <source type="image/webp" srcset="assets/img/rollsong/rollsong-onboarding-768.webp 768w, assets/img/rollsong/rollsong-onboarding-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <img src="assets/img/rollsong/rollsong-onboarding-1280.webp" width="1280" height="720" alt="Rollsong V0.2 Level 1 board showing pulsing gold onboarding beacons, wooden tray, and Conductor Stand prompt" loading="lazy" decoding="async">
+              </picture>
+              <div class="rs-copy">
+                <p class="label">Pillar 01 · Instant First-Minute Flow</p>
+                <h3>Gold beacons &amp; snap bounce—no tutorial wall.</h3>
+                <p>Reach straight into your real tabletop tray, lift brass track pieces with gentle hover scaling, preview placement with a green snap ghost, and let go to snap them home with a physical bounce. Track 1 gets new headset users playing a melody in under 30 seconds.</p>
+                <ul class="chips"><li>No controller needed</li><li>Quick-pinch 90° turn</li><li>Green / red snap clarity</li></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="rs-panel" role="tabpanel" aria-labelledby="rs-tab-2" hidden="until-found">
+            <div class="rs-panel__inner">
+              <picture class="rs-media">
+                <source type="image/avif" srcset="assets/img/rollsong/rollsong-rails-768.avif 768w, assets/img/rollsong/rollsong-rails-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <source type="image/webp" srcset="assets/img/rollsong/rollsong-rails-768.webp 768w, assets/img/rollsong/rollsong-rails-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <img src="assets/img/rollsong/rollsong-rails-1280.webp" width="1280" height="720" alt="Rollsong V0.2 Level 3 curved brass rails, steel marble, colored bells, and green celebration sparks" loading="lazy" decoding="async">
+              </picture>
+              <div class="rs-copy">
+                <p class="label">Pillar 02 · Musical Timing Built From Track Length</p>
+                <h3>Every grid cell shapes the beat.</h3>
+                <p>Each square sets a 0.3s beat step across 18-step curved brass rails and procedural walnut wood lit with 4x MSAA tabletop shadows. Arrange bell order early, then build detours in Tracks 4 and 5 so the steel marble lands every chime on the beat—plus an optional white porcelain bell for your own harmony.</p>
+                <ul class="chips"><li>Procedural bell synth</li><li>Listen rhythm preview</li><li>Optional white harmony bell</li></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="rs-panel" role="tabpanel" aria-labelledby="rs-tab-3" hidden="until-found">
+            <div class="rs-panel__inner">
+              <picture class="rs-media">
+                <source type="image/avif" srcset="assets/img/rollsong/rollsong-settings-768.avif 768w, assets/img/rollsong/rollsong-settings-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <source type="image/webp" srcset="assets/img/rollsong/rollsong-settings-768.webp 768w, assets/img/rollsong/rollsong-settings-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <img src="assets/img/rollsong/rollsong-settings-1280.webp" width="1280" height="720" alt="Rollsong V0.2 Conductor Stand Settings tab showing Music, Effects, Table Height Lower and Raise, Recenter to Table, and Reset Progress" loading="lazy" decoding="async">
+              </picture>
+              <div class="rs-copy">
+                <p class="label">Pillar 03 · Built for Seated Quest Ergonomics</p>
+                <h3>4-tab Conductor Stand &amp; ±12 cm Table Height.</h3>
+                <p>Designed around everyday language: switch effortlessly between <em>Levels</em>, <em>How to Play</em>, <em>Settings</em>, and <em>Share</em>. Raise or lower board height in 2 cm increments, balance Music vs Effects sliders, toggle Tips anytime, or use 2-tap Reset Progress without losing your comfort settings.</p>
+                <ul class="chips"><li>±12 cm Table Height</li><li>0% Artificial locomotion</li><li>Dynamic FFR + 4x MSAA</li></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="rs-panel" role="tabpanel" aria-labelledby="rs-tab-4" hidden="until-found">
+            <div class="rs-panel__inner">
+              <picture class="rs-media">
+                <source type="image/avif" srcset="assets/img/rollsong/rollsong-share-768.avif 768w, assets/img/rollsong/rollsong-share-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <source type="image/webp" srcset="assets/img/rollsong/rollsong-share-768.webp 768w, assets/img/rollsong/rollsong-share-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 680px">
+                <img src="assets/img/rollsong/rollsong-share-1280.webp" width="1280" height="720" alt="Rollsong V0.2 Share tab showing 1-tap Quick Rating chips, Replay Winning Song, and Send Feedback Online button" loading="lazy" decoding="async">
+              </picture>
+              <div class="rs-copy">
+                <p class="label">Pillar 04 · Built Around Real Playtester Feedback</p>
+                <h3>1-tap VR ratings, replay clips &amp; direct web bridge.</h3>
+                <p>Log quick 1*–5* ratings with tag chips right inside your headset, hit <em>Replay Winning Song</em> to capture clean Quest Camera / Cast runs of your solution, or jump straight into Horizon Browser with <em>Send Feedback Online</em> to help tune Rollsong before launch.</p>
+                <ul class="chips"><li>Replay Winning Song</li><li>Local non-PII logs</li><li>Direct Horizon feedback link</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-mission" aria-label="Founding 10 Playtester Commitment">
+          <div class="rs-mission__step">
+            <span class="slot__id">Step 01 · Commit</span>
+            <h3>7 Days · 15+ Min/Day</h3>
+            <p>Apply with your Quest 3 or 3S Meta account email and confirm the mandatory 1-week daily playtest commitment.</p>
+          </div>
+          <div class="rs-mission__step">
+            <span class="slot__id">Step 02 · Playtest</span>
+            <h3>Play Daily for 1 Week</h3>
+            <p>Test all 5 tracks, bare-hand grabs, rhythm detours, and Table Height comfort across daily 15-minute sessions.</p>
+          </div>
+          <div class="rs-mission__step">
+            <span class="slot__id">Step 03 · Shape Launch</span>
+            <h3>Founding 10 Release Credit</h3>
+            <p>The <strong>first 10 eligible testers</strong> who finish the 1-week playtest and send verified feedback earn credit in official launch (opt-in, handle allowed).</p>
+          </div>
+        </div>
+
+        <div class="cta-row cta-row--center">
+          <a class="btn btn--big" href="beta#apply">Claim Beta Spot &amp; Founding Credit</a>
+          <a class="btn btn--big btn--ghost" href="https://youtu.be/wtiZQoTONY4" target="_blank" rel="noopener">Watch V0.2 Trailer</a>
+          <a class="btn btn--big btn--ghost" href="https://youtu.be/xe1SDbE6YKI" target="_blank" rel="noopener">Watch Full 5-Level Demo</a>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== Design principles ===================== -->
     <section class="zone" id="play" aria-labelledby="play-title">
       <header class="zone__head">
-        <p class="label">01 · Design principles</p>
+        <p class="label">02 · Design principles</p>
         <h2 id="play-title" class="zone__title">No controllers. No black void.<br>Played from your seat.</h2>
       </header>
       <div class="monitor">
@@ -292,7 +441,7 @@
             <article class="window prompt">
               <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 26V12a3 3 0 0 1 6 0v11m0-1V9a3 3 0 0 1 6 0v13m0-1v-8a3 3 0 0 1 6 0v15c0 8-5 13-12 13-5 0-8-2-11-7l-5-8a3 3 0 0 1 5-3l2 3"/></svg>
               <h3>Reach in.</h3>
-              <p>Your hands are the controller. We design every interaction around pinching, grabbing and twisting, the way you would in real life, so the whole game can be played with hands alone. Controllers are optional.</p>
+              <p>Your hands are the controller. Every Rollsong interaction uses natural pinching, grabbing, quick-tap turning, and button pokes—with controllers optional anytime.</p>
               <span class="prompt__step">Principle 01 / 06</span>
             </article>
           </li>
@@ -308,7 +457,7 @@
             <article class="window prompt" data-materials>
               <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8m8-14v20m8-26v32m8-26v20m8-14v8"/></svg>
               <h3>Hear it land.</h3>
-              <p>Wood should click, brass should ring, ceramic should clink. We design sound around real materials, placed where it happens in your room.</p>
+              <p>Wood clicks, brass rings, porcelain chimes. Rollsong synthesizes real-time spatial audio around physical materials right on your table.</p>
               <span class="prompt__step">Principle 03 / 06</span>
             </article>
           </li>
@@ -323,8 +472,8 @@
           <li class="monitor__pane">
             <article class="window prompt">
               <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-6 0-11 5-11 11 0 8 11 19 11 19s11-11 11-19c0-6-5-11-11-11z"/><circle cx="24" cy="17" r="4"/><path d="M10 40h28"/></svg>
-              <h3>Leave it there.</h3>
-              <p>Anything you set up should stay where you left it, ready for the next time you put the headset on. Meta’s spatial anchors are built for exactly this.</p>
+              <h3>Keep your setup.</h3>
+              <p>Your progress, audio mix, and comfortable table height stay saved on your headset so every session picks up smoothly right where you left off.</p>
               <span class="prompt__step">Principle 05 / 06</span>
             </article>
           </li>
@@ -332,7 +481,7 @@
             <article class="window prompt">
               <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="34" r="4"/><path d="M14 34h8l8-14h8"/><circle cx="38" cy="14" r="4"/><path d="m26 8 4 4-4 4"/></svg>
               <h3>Let it react.</h3>
-              <p>Every piece you place should set off something you can see and hear. We build on cause and effect, not menus.</p>
+              <p>Every piece you place shapes the ball path, rhythm, and particle burst you see and hear. Cause and effect, right under your hands.</p>
               <span class="prompt__step">Principle 06 / 06</span>
             </article>
           </li>
@@ -350,7 +499,7 @@
     <section class="zone" id="players" aria-labelledby="players-title">
       <picture class="zone__mood"><source type="image/avif" srcset="assets/img/tabletop-768.avif 768w, assets/img/tabletop-1280.avif 1280w" sizes="min(100vw, 1280px)"><source type="image/webp" srcset="assets/img/tabletop-768.webp 768w, assets/img/tabletop-1280.webp 1280w" sizes="min(100vw, 1280px)"><img src="assets/img/tabletop-1280.webp" alt="" width="1280" height="853" loading="lazy" decoding="async"></picture>
       <header class="zone__head">
-        <p class="label">02 · Who it’s for</p>
+        <p class="label">03 · Who it’s for</p>
         <h2 id="players-title" class="zone__title">Designing for three kinds of player.</h2>
       </header>
       <div class="slots">
@@ -358,22 +507,22 @@
           <svg class="slot__sch sch--breath" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="5"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="21"/></svg>
           <span class="slot__id">Slot 01</span>
           <h3>The wind-down</h3>
-          <p>Twenty minutes after work. Calm, short play on the coffee table, not adrenaline.</p>
+          <p>Fifteen calm minutes an evening. Musical puzzles on your coffee table, not adrenaline.</p>
           <ul class="chips"><li>Short sessions</li><li>Calm</li></ul>
         </article>
         <article class="window slot">
           <svg class="slot__sch sch--reach" viewBox="0 0 64 64" aria-hidden="true"><circle class="sch__hand" cx="32" cy="54" r="2.6"/><g class="sch__arcs"><path d="M21.3 45A14 14 0 0 1 42.7 45"/><path d="M13.6 38.6A24 24 0 0 1 50.4 38.6"/><path d="M6 32.1A34 34 0 0 1 58 32.1"/></g></svg>
           <span class="slot__id">Slot 02</span>
           <h3>The first-timer</h3>
-          <p>Someone in a headset for the first time, with friends watching. It has to make sense in seconds.</p>
+          <p>Someone in a headset for the first time, with friends watching. Gold beacons make Track 1 click in seconds.</p>
           <ul class="chips"><li>No tutorial wall</li><li>Social</li></ul>
         </article>
         <article class="window slot">
           <svg class="slot__sch sch--gears" viewBox="0 0 64 64" aria-hidden="true"><path class="gear gear--a" d="M26.7 33.8 L30.7 31.0 L32.7 33.3 L29.3 36.8 L30.2 39.3 L35.2 39.4 L35.4 42.5 L30.5 43.3 L29.9 45.8 L33.8 48.8 L32.2 51.4 L27.8 49.2 L25.7 50.9 L27.2 55.6 L24.3 56.8 L22.1 52.4 L19.4 52.6 L17.8 57.2 L14.8 56.5 L15.6 51.6 L13.3 50.2 L9.3 53.0 L7.3 50.7 L10.7 47.2 L9.8 44.7 L4.8 44.6 L4.6 41.5 L9.5 40.7 L10.1 38.2 L6.2 35.2 L7.8 32.6 L12.2 34.8 L14.3 33.1 L12.8 28.4 L15.7 27.2 L17.9 31.6 L20.6 31.4 L22.2 26.8 L25.2 27.5 L24.4 32.4Z"/><circle class="gear gear--a" cx="20" cy="42" r="3"/><path class="gear gear--b" d="M31.1 31.1 L26.3 32.2 L25.5 29.0 L30.2 27.7 L30.7 25.3 L26.9 22.2 L28.9 19.6 L32.9 22.5 L35.0 21.4 L35.0 16.5 L38.3 16.4 L38.6 21.3 L40.7 22.3 L44.6 19.2 L46.7 21.7 L43.0 25.0 L43.6 27.3 L48.4 28.4 L47.8 31.7 L42.9 30.8 L41.5 32.7 L43.6 37.2 L40.7 38.7 L38.3 34.4 L35.9 34.4 L33.7 38.8 L30.7 37.5 L32.6 32.9Z"/><circle class="gear gear--b" cx="36.9" cy="27.8" r="2.4"/></svg>
           <span class="slot__id">Slot 03</span>
           <h3>The tinkerer</h3>
-          <p>Can’t leave a contraption alone until it runs perfectly. Will happily lose an evening to it.</p>
-          <ul class="chips"><li>Long sessions</li><li>Experiment</li></ul>
+          <p>Builds rhythm detours, adds the optional white harmony bell, and replays winning runs on Quest Camera.</p>
+          <ul class="chips"><li>Replay solutions</li><li>Experiment</li></ul>
         </article>
       </div>
     </section>
@@ -381,22 +530,22 @@
     <!-- ===================== Under the hood ===================== -->
     <section class="zone" id="tech" aria-labelledby="tech-title">
       <header class="zone__head">
-        <p class="label">03 · Under the hood</p>
+        <p class="label">04 · Under the hood</p>
         <h2 id="tech-title" class="zone__title">Built for the headset.<br>No PC in the loop.</h2>
       </header>
       <div class="window spec">
         <dl class="spec__sheet">
-          <div><dt>Target runtime</dt><dd>Meta Horizon OS</dd></div>
-          <div><dt>Target devices</dt><dd>Meta Quest 3, Quest 3S</dd></div>
-          <div><dt>Input</dt><dd>Hand tracking; controllers optional</dd></div>
-          <div><dt>Standard</dt><dd>OpenXR + Meta XR SDK</dd></div>
-          <div><dt>Engine</dt><dd>Unity · URP</dd></div>
+          <div><dt>Runtime</dt><dd>Meta Horizon OS (Standalone)</dd></div>
+          <div><dt>Devices</dt><dd>Meta Quest 3 &amp; Quest 3S</dd></div>
+          <div><dt>Input</dt><dd>Optical hand tracking; controllers optional</dd></div>
+          <div><dt>XR Stack</dt><dd>OpenXR 1.16 + Meta XR SDK 207 + MRUK</dd></div>
+          <div><dt>Rendering</dt><dd>Unity 6 · URP · 4x MSAA + Dynamic FFR</dd></div>
         </dl>
         <div class="spec__rules">
-          <p class="label">Rules for every release</p>
+          <p class="label">Shipped in Rollsong V0.2</p>
           <ol>
-            <li>Launch straight into your room.</li>
-            <li>Never fight the system menu, boundary or tracking.</li>
+            <li>Launches straight into room passthrough on your table.</li>
+            <li>Verified with 79/79 automated tests and 0 console errors.</li>
           </ol>
         </div>
       </div>
@@ -405,14 +554,14 @@
     <!-- ===================== Studio ===================== -->
     <section class="zone" id="studio" aria-labelledby="studio-title">
       <header class="zone__head">
-        <p class="label">04 · The studio</p>
+        <p class="label">05 · The studio</p>
         <h2 id="studio-title" class="zone__title">One developer. One niche.</h2>
       </header>
       <div class="window founder">
         <img src="assets/brand/logo-320.webp" width="120" height="120" alt="" loading="lazy" decoding="async">
         <div class="founder__copy">
-          <p>NorthStar Studioz is <strong>Vikas Sahani</strong>, building from Mumbai, India. He works in finance by day and has always been into games and new tech. He founded the studio in October 2026 to focus on one thing: mixed reality you can touch. The first game ships when it’s ready, not before.</p>
-          <p class="founder__meta"><span>Founder · Developer</span><span>Founded October 2026</span><a href="about">About the studio</a><a href="press">Press kit</a></p>
+          <p>NorthStar Studioz is <strong>Vikas Sahani</strong>, building from Mumbai, India. He works in finance by day and founded the studio in October 2026 to make mixed reality you can touch. With our first game <strong>Rollsong</strong> now open in V0.2 Closed Beta, real Quest players are helping shape the official launch.</p>
+          <p class="founder__meta"><span>Founder · Developer</span><span>Founded October 2026</span><a href="beta">Rollsong Beta</a><a href="about">About the studio</a><a href="press">Press kit</a></p>
         </div>
       </div>
       <figure class="reel" data-reel>
@@ -428,7 +577,7 @@
     <!-- ===================== FAQ ===================== -->
     <section class="zone" id="faq" aria-labelledby="faq-title">
       <header class="zone__head">
-        <p class="label">05 · Questions</p>
+        <p class="label">06 · Questions</p>
         <h2 id="faq-title" class="zone__title">Quick answers.</h2>
       </header>
       <div class="faq">
@@ -437,36 +586,45 @@
           <p>An independent mixed reality game studio based in Mumbai, India, founded in October 2026 by Vikas Sahani. More on the <a href="about">About page</a>.</p>
         </article>
         <article class="window faq__item">
-          <h3>What is the studio building?</h3>
-          <p>Mixed reality games for Meta Quest, designed to be played seated, with your bare hands, on the real table in front of you, with no artificial movement.</p>
+          <h3>What is your first game and can I try it?</h3>
+          <p>Our first in-house game is <strong>Rollsong</strong>, a seated mixed reality musical marble puzzle for Meta Quest 3 and Quest 3S. V0.2 Closed Beta testing is officially open—apply or send playtest feedback on the <a href="beta">Beta page</a>.</p>
         </article>
         <article class="window faq__item">
-          <h3>Which headsets is it building for?</h3>
-          <p>Meta Quest 3 and Meta Quest 3S, running on the headset itself with no PC.</p>
+          <h3>How does the Founding 10 Playtester Credit work?</h3>
+          <p>Closed Beta testers commit to at least <strong>1 full week (7 days)</strong> of gameplay for a minimum of <strong>15 minutes daily</strong>. The first 10 eligible Quest 3 or 3S testers who complete the 1-week playtest, submit verified feedback, and opt in to public attribution will be credited in the official release as founding testers who shaped the rollout.</p>
         </article>
         <article class="window faq__item">
-          <h3>When is the first game coming out?</h3>
-          <p>It is in development. Its name, details and release date are confidential until it is announced, and the announcement will appear on this site first.</p>
+          <h3>Which headsets does Rollsong support?</h3>
+          <p>Meta Quest 3 and Meta Quest 3S, running standalone on the headset with bare hands or optional Touch controllers and no PC.</p>
         </article>
         <article class="window faq__item">
           <h3>How can press or partners get in touch?</h3>
-          <p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, logos and images.</p>
+          <p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, Rollsong trailers, screenshots, and logos.</p>
         </article>
       </div>
     </section>
 
     <!-- ===================== Contact ===================== -->
     <section class="zone zone--contact" id="contact" aria-labelledby="contact-title">
-      <p class="label">06 · Contact</p>
+      <p class="label">07 · Contact &amp; In-VR Feedback</p>
       <h2 id="contact-title" class="contact__title">Inbox open.</h2>
-      <p class="contact__lede">Players, press, partners, or just curious. Write in.</p>
-      <a class="btn btn--big" href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>
+      <div class="window contact-beta">
+        <p class="label">Testing Rollsong V0.2?</p>
+        <p class="contact-beta__copy">Arriving from <strong>Send Feedback Online</strong> inside your Quest headset, or claiming one of the Founding 10 Beta tester spots?</p>
+        <div class="cta-row cta-row--center">
+          <a class="btn btn--big" href="beta#feedback">Leave Beta Feedback</a>
+          <a class="btn btn--big btn--ghost" href="beta#apply">Join Beta · Founding 10</a>
+        </div>
+      </div>
+      <p class="contact__lede">Press, partnerships, or general studio inquiries:</p>
+      <a class="btn btn--big btn--ghost" href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>
     </section>
   </main>
 
   <footer class="foot">
     <nav aria-label="Footer">
       <ul class="foot__links">
+        <li><a href="beta">Beta</a></li>
         <li><a href="about">About</a></li>
         <li><a href="press">Press kit</a></li>
         <li><a href="privacy">Privacy</a></li>
@@ -482,10 +640,11 @@
   <nav class="dock" aria-label="Sections">
     <ul>
       <li><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
+      <li><a href="#rollsong"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"/></svg><span>Rollsong</span></a></li>
       <li><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13V6a1.5 1.5 0 0 1 3 0v5.5m0-.5V4.5a1.5 1.5 0 0 1 3 0V11m0-.5V7a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3.5l-2.5-4a1.5 1.5 0 0 1 2.5-1.5l1 1.5"/></svg><span>Play</span></a></li>
       <li><a href="#players"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span>Players</span></a></li>
       <li><a href="#tech"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span>Tech</span></a></li>
-      <li><a href="#studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5-7.5-2L10 10z"/></svg><span>Studio</span></a></li>
+      <li><a href="beta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.5 9l6.5 1.5-5 4.5 1.3 6.5L12 18l-5.3 3.5L8 15 3 10.5 9.5 9z"/></svg><span>Beta</span></a></li>
       <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span>Contact</span></a></li>
     </ul>
   </nav>
