@@ -145,9 +145,10 @@ export async function onRequestPost(context) {
     });
   }
 
-  const creditOptIn = cohortTier === 'founding_candidate' && d.creditOptIn === true ? 1 : 0;
-  const creditName = creditOptIn ? cleanText(d.creditName, 64) : '';
-  const creditNameNorm = creditName.toLowerCase();
+  const rawCreditName = cohortTier === 'founding_candidate' ? cleanText(d.creditName, 64) : '';
+  const creditOptIn = cohortTier === 'founding_candidate' && (d.creditOptIn === true || rawCreditName.length > 0) ? 1 : 0;
+  const creditName = creditOptIn ? rawCreditName : '';
+  const creditNameNorm = creditName.toLowerCase().replace(/\s+/g, '');
 
   if (creditNameNorm) {
     const existingHandle = await env.DB

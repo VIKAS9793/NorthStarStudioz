@@ -101,7 +101,8 @@ const syncCustomValidity = (el) => {
     return;
   }
   const words = trimmed.match(/[a-z0-9]{2,}/gi) || [];
-  if (trimmed.length >= rule.minChars && words.length < rule.minWords) {
+  const distinctWords = new Set(words.map((w) => w.toLowerCase()));
+  if (trimmed.length >= rule.minChars && distinctWords.size < rule.minWords) {
     el.setCustomValidity(rule.message);
     return;
   }
@@ -572,6 +573,18 @@ function wireEdgeForm({
   return updatePreview;
 }
 
+for (const [nameId, optinId] of [['apply-credit-name', 'apply-credit-optin'], ['fb-credit-name', 'fb-credit-optin']]) {
+  const nameInput = document.getElementById(nameId);
+  const optinInput = document.getElementById(optinId);
+  if (nameInput && optinInput) {
+    nameInput.addEventListener('input', () => {
+      if (!optinInput.disabled && nameInput.value.trim().length > 0 && !optinInput.checked) {
+        optinInput.checked = true;
+      }
+    });
+  }
+}
+
 const refreshApplyPreview = wireEdgeForm({
   formId: 'beta-apply-form',
   submitBtnId: 'apply-submit-btn',
@@ -579,21 +592,26 @@ const refreshApplyPreview = wireEdgeForm({
   statusId: 'apply-status',
   turnstileSlotId: 'apply-turnstile',
   endpoint: '/api/beta-apply',
-  buildPayload: (form) => ({
-    headset: checkedValue(form, 'headset'),
-    inputMode: checkedValue(form, 'input_mode'),
-    metaEmail: form.querySelector('#apply-email')?.value.trim() || '',
-    region: form.querySelector('#apply-region')?.value.trim() || '',
-    commitMandate: !cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
-    generalVoluntary: cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
-    creditOptIn: !cohortState.foundingFull && Boolean(form.querySelector('#apply-credit-optin')?.checked),
-    creditName: cohortState.foundingFull ? '' : (form.querySelector('#apply-credit-name')?.value.trim() || ''),
-    consentTerms: Boolean(form.querySelector('#apply-consent')?.checked),
-  }),
+  buildPayload: (form) => {
+    const creditName = cohortState.foundingFull ? '' : (form.querySelector('#apply-credit-name')?.value.trim() || '');
+    const creditOptIn = !cohortState.foundingFull && (Boolean(form.querySelector('#apply-credit-optin')?.checked) || creditName.length > 0);
+    return {
+      headset: checkedValue(form, 'headset'),
+      inputMode: checkedValue(form, 'input_mode'),
+      metaEmail: form.querySelector('#apply-email')?.value.trim() || '',
+      region: form.querySelector('#apply-region')?.value.trim() || '',
+      commitMandate: !cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
+      generalVoluntary: cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
+      creditOptIn,
+      creditName,
+      consentTerms: Boolean(form.querySelector('#apply-consent')?.checked),
+    };
+  },
   buildBody: (form, meta) => {
     const isGeneral = (meta?.cohortTier || (cohortState.foundingFull ? 'general_beta' : 'founding_candidate')) === 'general_beta';
-    const creditOptIn = !isGeneral && form.querySelector('#apply-credit-optin')?.checked;
-    const creditName = valueOr(form, 'apply-credit-name', 'Not provided yet');
+    const typedCredit = form.querySelector('#apply-credit-name')?.value.trim() || '';
+    const creditOptIn = !isGeneral && (Boolean(form.querySelector('#apply-credit-optin')?.checked) || typedCredit.length > 0);
+    const creditName = typedCredit || 'Not provided yet';
     const commitChecked = form.querySelector('#apply-commit')?.checked;
     const lines = [
       'Rollsong V0.2 Closed Beta Application',
@@ -622,9 +640,15 @@ const refreshApplyPreview = wireEdgeForm({
   onSuccessText: (res, form) => {
     const ticketInput = document.getElementById('fb-ticket');
     const fbEmailInput = document.getElementById('fb-email');
+    const fbCreditOptin = document.getElementById('fb-credit-optin');
+    const fbCreditName = document.getElementById('fb-credit-name');
     const appliedEmail = form.querySelector('#apply-email')?.value.trim() || '';
+    const appliedCreditName = form.querySelector('#apply-credit-name')?.value.trim() || '';
+    const appliedCreditOptin = Boolean(form.querySelector('#apply-credit-optin')?.checked) || appliedCreditName.length > 0;
     if (ticketInput && !ticketInput.value && res.ticketId) ticketInput.value = res.ticketId;
     if (fbEmailInput && !fbEmailInput.value && appliedEmail) fbEmailInput.value = appliedEmail;
+    if (fbCreditOptin && appliedCreditOptin && !fbCreditOptin.checked) fbCreditOptin.checked = true;
+    if (fbCreditName && !fbCreditName.value && appliedCreditName) fbCreditName.value = appliedCreditName;
 
     if (typeof res.foundingFull === 'boolean') {
       applyCohortUI({
@@ -644,24 +668,29 @@ const refreshFeedbackPreview = wireEdgeForm({
   statusId: 'fb-status',
   turnstileSlotId: 'fb-turnstile',
   endpoint: '/api/beta-feedback',
-  buildPayload: (form) => ({
-    email: form.querySelector('#fb-email')?.value.trim() || '',
-    ticketId: (form.querySelector('#fb-ticket')?.value.trim() || '').toUpperCase(),
-    headset: checkedValue(form, 'fb_headset'),
-    trackReached: checkedValue(form, 'fb_track'),
-    clarity: checkedValue(form, 'fb_clarity'),
-    grabNotes: form.querySelector('#fb-grab')?.value.trim() || '',
-    comfortNotes: form.querySelector('#fb-comfort')?.value.trim() || '',
-    perfNotes: form.querySelector('#fb-perf')?.value.trim() || '',
-    moreTracks: checkedValue(form, 'fb_more'),
-    extraNotes: form.querySelector('#fb-notes')?.value.trim() || '',
-    clipUrl: form.querySelector('#fb-clip')?.value.trim() || '',
-    creditOptIn: Boolean(form.querySelector('#fb-credit-optin')?.checked),
-    creditName: form.querySelector('#fb-credit-name')?.value.trim() || '',
-  }),
+  buildPayload: (form) => {
+    const creditName = form.querySelector('#fb-credit-name')?.value.trim() || '';
+    const creditOptIn = Boolean(form.querySelector('#fb-credit-optin')?.checked) || creditName.length > 0;
+    return {
+      email: form.querySelector('#fb-email')?.value.trim() || '',
+      ticketId: (form.querySelector('#fb-ticket')?.value.trim() || '').toUpperCase(),
+      headset: checkedValue(form, 'fb_headset'),
+      trackReached: checkedValue(form, 'fb_track'),
+      clarity: checkedValue(form, 'fb_clarity'),
+      grabNotes: form.querySelector('#fb-grab')?.value.trim() || '',
+      comfortNotes: form.querySelector('#fb-comfort')?.value.trim() || '',
+      perfNotes: form.querySelector('#fb-perf')?.value.trim() || '',
+      moreTracks: checkedValue(form, 'fb_more'),
+      extraNotes: form.querySelector('#fb-notes')?.value.trim() || '',
+      clipUrl: form.querySelector('#fb-clip')?.value.trim() || '',
+      creditOptIn,
+      creditName,
+    };
+  },
   buildBody: (form, meta) => {
-    const creditOptIn = form.querySelector('#fb-credit-optin')?.checked;
-    const creditName = valueOr(form, 'fb-credit-name', 'Not specified');
+    const typedCredit = form.querySelector('#fb-credit-name')?.value.trim() || '';
+    const creditOptIn = Boolean(form.querySelector('#fb-credit-optin')?.checked) || typedCredit.length > 0;
+    const creditName = typedCredit || 'Not specified';
     const lines = [
       'Rollsong V0.2 Playtest Feedback',
       '-------------------------------',

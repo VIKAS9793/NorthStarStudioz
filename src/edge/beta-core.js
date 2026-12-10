@@ -115,18 +115,28 @@ export function canonicalizeEmail(raw) {
 }
 
 /**
- * Extracts a coarse network prefix (/24 IPv4 or /48 IPv6) for burst detection without storing raw IPs.
+ * Extracts a coarse network prefix (/24 IPv4 or normalized /48 IPv6) for burst detection without storing raw IPs.
  */
 export function extractSubnet(ip) {
   if (typeof ip !== 'string' || !ip.trim()) return 'unknown';
-  const clean = ip.trim();
+  const clean = ip.trim().toLowerCase().split('%')[0];
   if (clean.includes('.') && !clean.includes(':')) {
     const parts = clean.split('.');
     return parts.length === 4 ? `${parts[0]}.${parts[1]}.${parts[2]}.0/24` : 'ipv4-other';
   }
   if (clean.includes(':')) {
-    const groups = clean.toLowerCase().split(':').slice(0, 3);
-    return `${groups.join(':')}::/48`;
+    const [head, tail] = clean.split('::');
+    const headParts = head ? head.split(':').filter(Boolean) : [];
+    const tailParts = tail !== undefined ? tail.split(':').filter(Boolean) : [];
+    const missing = Math.max(0, 8 - (headParts.length + tailParts.length));
+    const full = tail !== undefined
+      ? [...headParts, ...Array(missing).fill('0'), ...tailParts]
+      : headParts;
+    if (full.length >= 3) {
+      const prefix = full.slice(0, 3).map((g) => g.padStart(4, '0'));
+      return `${prefix.join(':')}::/48`;
+    }
+    return 'ipv6-other';
   }
   return 'unknown';
 }
@@ -223,21 +233,26 @@ export async function scrubExpiredHashes(db) {
 
 export function cleanText(value, maxLen) {
   if (typeof value !== 'string') return '';
-  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u00AD\u034F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+    .trim()
+    .slice(0, maxLen);
 }
 
 /**
- * Rejects blank, overly short, punctuation-only, or repeated-character filler answers.
+ * Rejects blank, overly short, punctuation-only, repeated-character, or repeated-word filler answers.
  */
 export function hasMeaningfulText(value, minChars, minWords = 1) {
   if (typeof value !== 'string') return false;
-  const normalized = value.replace(/\s+/g, ' ').trim();
+  const normalized = cleanText(value, 2000).replace(/\s+/g, ' ');
   if (normalized.length < minChars) return false;
   const alphaNum = normalized.replace(/[^a-z0-9]/gi, '');
   if (alphaNum.length < Math.min(minChars, 5)) return false;
   if (/^(.)\1+$/i.test(alphaNum)) return false;
   const words = normalized.split(' ').filter((w) => /[a-z0-9]{2,}/i.test(w));
-  return words.length >= minWords;
+  if (words.length < minWords) return false;
+  const distinctWords = new Set(words.map((w) => w.toLowerCase()));
+  return distinctWords.size >= minWords;
 }
 
 /**

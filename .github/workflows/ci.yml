@@ -51,6 +51,9 @@ jobs:
       - name: Check CSP hashes, assets, JSON-LD and unsafe DOM APIs
         run: npm run verify
 
+      - name: Run Edge intake & deduplication test suite
+        run: npm test
+
       - name: Check the sitemap lists every page with its last-changed date
         run: node scripts/sitemap.mjs --check
 

@@ -108,8 +108,9 @@ export async function onRequestPost(context) {
     return jsonResponse(400, { ok: false, error: 'Optional recording link must start with https://.' });
   }
 
-  const creditOptIn = d.creditOptIn === true ? 1 : 0;
-  const creditName = creditOptIn ? cleanText(d.creditName, 64) : '';
+  const rawCreditName = cleanText(d.creditName, 64);
+  const creditOptIn = d.creditOptIn === true || rawCreditName.length > 0 ? 1 : 0;
+  const creditName = creditOptIn ? rawCreditName : '';
 
   context.waitUntil(scrubExpiredHashes(env.DB).catch(() => {}));
   const ipHash = await hmacHex(clientIp, env.IP_SALT);
@@ -144,7 +145,7 @@ export async function onRequestPost(context) {
   let matchedApp = null;
   if (ticketId) {
     matchedApp = await env.DB
-      .prepare('SELECT id, ticket_id, canonical_email, cohort_tier FROM applications WHERE ticket_id = ? LIMIT 1')
+      .prepare('SELECT id, ticket_id, canonical_email, cohort_tier, status FROM applications WHERE ticket_id = ? LIMIT 1')
       .bind(ticketId)
       .first();
     if (!matchedApp) {
@@ -155,7 +156,7 @@ export async function onRequestPost(context) {
     }
   } else {
     matchedApp = await env.DB
-      .prepare('SELECT id, ticket_id, canonical_email, cohort_tier FROM applications WHERE canonical_email = ? LIMIT 1')
+      .prepare('SELECT id, ticket_id, canonical_email, cohort_tier, status FROM applications WHERE canonical_email = ? LIMIT 1')
       .bind(canonicalEmail)
       .first();
     if (matchedApp) ticketId = matchedApp.ticket_id;
@@ -175,7 +176,9 @@ export async function onRequestPost(context) {
     }
   }
 
-  const cohortTier = matchedApp?.cohort_tier || 'general_beta';
+  const cohortTier = matchedApp?.status === 'disqualified'
+    ? 'general_beta'
+    : (matchedApp?.cohort_tier || 'general_beta');
   const nowIso = new Date().toISOString();
   const tempId = `TMP-${crypto.randomUUID()}`;
 
