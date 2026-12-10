@@ -88,6 +88,14 @@ for (const page of pages) {
     }
   }
 
+  // Every indexable page carries a search-snippet-safe meta description (Bing/Google 25-160 chars).
+  if (page !== '404.html') {
+    const desc = html.match(/<meta name="description" content="([^"]*)">/)?.[1] || '';
+    if (desc.length < 25 || desc.length > 160) {
+      fail(page, `meta description length ${desc.length} is outside 25-160 chars`);
+    }
+  }
+
   // Static forms operate strictly client-side under form-action 'none'.
   for (const [formTag] of html.matchAll(/<form\b[^>]*\baction=/gi)) {
     fail(page, `<form> declares an action attribute despite form-action 'none': ${formTag}`);
