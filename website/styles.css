@@ -1179,9 +1179,10 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   border-color: #ff7c66;
   background: rgba(255, 107, 80, 0.12);
 }
-.beta-form input:user-valid[required]:not([type="checkbox"]):not([type="radio"]) {
+.beta-form :is(input, textarea):user-valid[required]:not([type="checkbox"]):not([type="radio"]) {
   border-color: rgba(118, 224, 154, 0.65);
 }
+.beta-form .field[hidden] { display: none; }
 
 .field__error { display: none; align-items: center; gap: 8px; margin-top: 2px; color: #ff9f8e; font-size: 0.9rem; font-weight: 500; }
 :is(:user-invalid, .user-invalid-fallback) ~ .field__error,
@@ -1199,7 +1200,13 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 [data-copied] + .copy-tip { opacity: 1; color: #90e8aa; }
 [data-failed] + .copy-tip { opacity: 1; color: #ff9f8e; }
 
+.cohort-banner { min-height: 76px; }
+.cohort-banner--full { border-color: rgba(144, 232, 170, 0.45); background: rgba(144, 232, 170, 0.08); }
 .form-status { min-height: 1.4em; font-size: 0.94rem; color: var(--sun); font-weight: 500; }
+.form-status--ok { color: #90e8aa; }
+.form-status--error { color: #ff9f8e; }
+.turnstile-slot { min-height: 70px; width: min(100%, 300px); }
+.beta-form button[disabled] { opacity: 0.72; cursor: wait; }
 .preview-box { border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; background: rgba(7, 9, 15, 0.55); }
 .preview-box summary { cursor: pointer; font: 500 0.82rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); padding: 4px 0; }
 .preview-box pre { margin: 12px 0 0; padding: 12px; border-radius: 10px; background: rgba(5, 7, 12, 0.9); border: 1px solid var(--edge); overflow-x: auto; font: 400 0.86rem/1.5 var(--font-mono); color: var(--bone); white-space: pre-wrap; word-break: break-word; }

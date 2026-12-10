@@ -1,9 +1,40 @@
-// NorthStar Studioz — zero-backend Closed Beta application & playtest feedback composer.
-// Runs strictly in browser memory: stores nothing in localStorage/cookies and sends nothing
-// unless the visitor explicitly launches their mail client or copies the text themselves.
+// NorthStar Studioz — Closed Beta application & playtest feedback handler.
+// Submits via Cloudflare Pages Functions (/api/beta-status, /api/beta-apply, /api/beta-feedback)
+// with lazy-loaded Turnstile (Trusted Types), strict client/edge validation, and live cohort tracking.
 
-const STUDIO_EMAIL = 'studioznorthstar@gmail.com';
-const MAX_MAILTO_BODY = 1600;
+const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const IS_LOCAL_LOOPBACK = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+
+const MEANINGFUL_TEXT_RULES = {
+  'fb-grab': {
+    minChars: 12,
+    minWords: 2,
+    message: 'Enter at least 12 meaningful characters (2+ words) on hand grab, rotate, and snap feel.',
+  },
+  'fb-comfort': {
+    minChars: 12,
+    minWords: 2,
+    message: 'Enter at least 12 meaningful characters (2+ words) on buttons, Table Height, and passthrough.',
+  },
+  'fb-perf': {
+    minChars: 5,
+    minWords: 1,
+    message: 'Enter a brief performance/fatigue note (min 5 characters, e.g. "Smooth, no issues").',
+  },
+  'fb-notes': {
+    minChars: 8,
+    minWords: 2,
+    message: 'Enter at least 8 meaningful characters (2+ words) sharing your playtest takeaway.',
+  },
+};
+
+let cohortState = {
+  foundingLimit: 10,
+  foundingUsed: 1,
+  foundingRemaining: 9,
+  foundingFull: false,
+  generalCount: 0,
+};
 
 /* ---------- Polite screen-reader announcer (one centralized region for field errors) ---------- */
 const announcer = document.createElement('div');
@@ -51,8 +82,35 @@ const announceError = (el) => {
 
 const isControl = (el) => Boolean(el?.matches?.('input, select, textarea'));
 
+const syncCustomValidity = (el) => {
+  if (!isControl(el)) return;
+  if (el.id === 'fb-ticket' && el.value) {
+    const upper = el.value.trim().toUpperCase();
+    if (el.value !== upper) el.value = upper;
+  }
+  const rule = MEANINGFUL_TEXT_RULES[el.id];
+  if (!rule) return;
+
+  const trimmed = el.value.trim();
+  if (!trimmed) {
+    el.setCustomValidity('');
+    return;
+  }
+  if (/(.)\1{5,}/.test(trimmed)) {
+    el.setCustomValidity('Please enter genuine playtest notes rather than repeated characters.');
+    return;
+  }
+  const words = trimmed.match(/[a-z0-9]{2,}/gi) || [];
+  if (trimmed.length >= rule.minChars && words.length < rule.minWords) {
+    el.setCustomValidity(rule.message);
+    return;
+  }
+  el.setCustomValidity('');
+};
+
 const syncAria = (el, announce = false, forceShow = false) => {
   if (!isControl(el)) return;
+  syncCustomValidity(el);
   const valid = el.validity.valid;
   const showInvalid = !valid && (forceShow || el.matches(':user-invalid') || interacted.has(el));
   if (showInvalid) {
@@ -91,6 +149,7 @@ document.addEventListener('blur', (e) => {
 document.addEventListener('input', (e) => {
   if (!isControl(e.target)) return;
   interacted.add(e.target);
+  syncCustomValidity(e.target);
   const valid = e.target.validity.valid;
   if (e.target.getAttribute('aria-invalid') === 'true' || valid) {
     syncAria(e.target, false, !valid && e.target.classList.contains('user-invalid-fallback'));
@@ -115,6 +174,7 @@ document.addEventListener('reset', (e) => {
   setTimeout(() => {
     for (const el of e.target.elements) {
       interacted.delete(el);
+      el.setCustomValidity?.('');
       syncAria(el, false, false);
     }
   });
@@ -187,7 +247,179 @@ if (!('CommandEvent' in window)) {
   });
 }
 
-/* ---------- Report formatting & mailto helpers ---------- */
+/* ---------- Lazy Turnstile loader & explicit renderer (Trusted Types safe, zero cold-load cost) ---------- */
+const turnstileWidgets = new Map();
+let turnstileScriptRequested = false;
+let turnstilePolicy = null;
+let turnstileLoadFailed = false;
+
+function initTurnstiles() {
+  if (!window.turnstile?.render) return false;
+  for (const slot of document.querySelectorAll('.turnstile-slot[data-sitekey]')) {
+    if (turnstileWidgets.has(slot.id)) continue;
+    const id = window.turnstile.render(`#${slot.id}`, {
+      sitekey: slot.dataset.sitekey,
+      action: slot.dataset.action || 'submit',
+      theme: 'dark',
+    });
+    if (id !== undefined) turnstileWidgets.set(slot.id, id);
+  }
+  return true;
+}
+
+function getTurnstileScriptUrl() {
+  if (!window.trustedTypes?.createPolicy) return TURNSTILE_SCRIPT_URL;
+  if (!turnstilePolicy) {
+    turnstilePolicy = window.trustedTypes.createPolicy('ns-turnstile', {
+      createScriptURL: (u) => {
+        if (u === TURNSTILE_SCRIPT_URL) return u;
+        throw new TypeError('Turnstile script URL not allowed');
+      },
+    });
+  }
+  return turnstilePolicy.createScriptURL(TURNSTILE_SCRIPT_URL);
+}
+
+function ensureTurnstileLoaded() {
+  if (initTurnstiles() || turnstileScriptRequested || turnstileLoadFailed) return;
+  turnstileScriptRequested = true;
+
+  let scriptUrl;
+  try {
+    scriptUrl = getTurnstileScriptUrl();
+  } catch {
+    turnstileScriptRequested = false;
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.src = scriptUrl;
+  script.async = true;
+  script.defer = true;
+  script.addEventListener('load', () => { initTurnstiles(); }, { once: true });
+  script.addEventListener('error', () => {
+    turnstileScriptRequested = false;
+    turnstileLoadFailed = true;
+  }, { once: true });
+  document.head.append(script);
+}
+
+for (const formEl of document.querySelectorAll('#beta-apply-form, #beta-feedback-form')) {
+  formEl.addEventListener('pointerdown', ensureTurnstileLoaded, { passive: true });
+  formEl.addEventListener('focusin', ensureTurnstileLoaded, { passive: true });
+}
+
+/* ---------- Dynamic Cohort Banner & Founding 10 Overflow Handling ---------- */
+function applyCohortUI(state) {
+  cohortState = { ...cohortState, ...state };
+  const banner = document.getElementById('cohort-banner');
+  const commitLabel = document.getElementById('apply-commit-label');
+  const commitErrorText = document.getElementById('apply-commit-error-text');
+  const creditOptinField = document.getElementById('apply-credit-optin-field');
+  const creditOptin = document.getElementById('apply-credit-optin');
+  const creditNameField = document.getElementById('apply-credit-name-field');
+  const creditName = document.getElementById('apply-credit-name');
+  const submitBtn = document.getElementById('apply-submit-btn');
+
+  if (banner) {
+    banner.classList.toggle('cohort-banner--full', Boolean(cohortState.foundingFull));
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    if (cohortState.foundingFull) {
+      strong.textContent = `Founding 10 Cohort Full (${cohortState.foundingLimit}/${cohortState.foundingLimit} Assigned) · General Open Beta Welcome:`;
+      p.append(
+        strong,
+        ' all 10 Founding Playtester credit slots are filled, and you are warmly invited to join General Open Beta below, play Rollsong V0.2 at your own pace, and share feedback that helps polish the Meta Store launch.',
+      );
+    } else {
+      strong.textContent = `Founding 10 Cohort · ${cohortState.foundingRemaining} of ${cohortState.foundingLimit} Slots Open:`;
+      const generalTag = document.createElement('strong');
+      generalTag.textContent = 'General Open Beta';
+      p.append(
+        strong,
+        ' apply below for a reviewed Founding Candidate Ticket ID (strictly 1 person / 1 IP / 1 Meta account). Once all 10 Founding spots fill, new testers stay welcome through our ',
+        generalTag,
+        ' pool.',
+      );
+    }
+    banner.replaceChildren(p);
+  }
+
+  if (commitLabel) {
+    if (cohortState.foundingFull) {
+      const strong = document.createElement('strong');
+      strong.textContent = 'General Beta participation:';
+      const star = document.createElement('span');
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '*';
+      commitLabel.replaceChildren(
+        strong,
+        ' I want to join the General Open Beta pool, playtest Rollsong V0.2 at my own pace, and share honest feedback (Founding 10 daily mandate not required). ',
+        star,
+      );
+    } else {
+      const strong1 = document.createElement('strong');
+      strong1.textContent = 'Mandatory playtest commitment:';
+      const strong2 = document.createElement('strong');
+      strong2.textContent = '1 week (7 days), minimum 15 minutes daily';
+      const star = document.createElement('span');
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '*';
+      commitLabel.replaceChildren(
+        strong1,
+        ' I commit to testing Rollsong for at least ',
+        strong2,
+        ', and sharing honest feedback. ',
+        star,
+      );
+    }
+  }
+
+  if (commitErrorText) {
+    commitErrorText.textContent = cohortState.foundingFull
+      ? 'Confirm your General Beta participation before applying.'
+      : 'You must confirm the 1-week (minimum 15 minutes daily) playtest commitment to apply.';
+  }
+
+  if (creditOptinField) creditOptinField.hidden = Boolean(cohortState.foundingFull);
+  if (creditOptin) {
+    creditOptin.disabled = Boolean(cohortState.foundingFull);
+    if (cohortState.foundingFull) creditOptin.checked = false;
+  }
+  if (creditNameField) creditNameField.hidden = Boolean(cohortState.foundingFull);
+  if (creditName) {
+    creditName.disabled = Boolean(cohortState.foundingFull);
+    if (cohortState.foundingFull) creditName.value = '';
+  }
+
+  if (submitBtn) {
+    const label = cohortState.foundingFull ? 'Join General Beta Pool' : 'Reserve Beta Ticket';
+    submitBtn.dataset.defaultLabel = label;
+    if (!submitBtn.disabled) submitBtn.textContent = label;
+  }
+}
+
+async function syncCohortStatus() {
+  if (IS_LOCAL_LOOPBACK) {
+    const previewMode = new URLSearchParams(location.search).get('beta_cohort');
+    if (previewMode === 'full') {
+      applyCohortUI({ foundingUsed: 10, foundingRemaining: 0, foundingFull: true });
+    }
+    return;
+  }
+  try {
+    const response = await fetch('/api/beta-status', { headers: { Accept: 'application/json' } });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (typeof data?.foundingLimit === 'number') {
+      applyCohortUI(data);
+    }
+  } catch {
+    // Keep server-seeded HTML defaults when status endpoint is temporarily unreachable.
+  }
+}
+
+/* ---------- Form Wiring ---------- */
 function checkedValue(form, name, fallback = 'Not specified') {
   return form.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
 }
@@ -197,18 +429,18 @@ function valueOr(form, id, fallback = 'None') {
   return val || fallback;
 }
 
-function buildMailto(subject, body) {
-  const normalized = body.replace(/\r?\n/g, '\r\n');
-  const trimmed = normalized.length > MAX_MAILTO_BODY
-    ? `${normalized.slice(0, MAX_MAILTO_BODY)}\r\n\r\n[Truncated for email URL limit — use Copy Report to paste full notes]`
-    : normalized;
-  return `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(trimmed)}`;
+function setStatus(el, text, variant = '') {
+  if (!el) return;
+  el.classList.remove('form-status--ok', 'form-status--error');
+  if (variant) el.classList.add(variant);
+  el.textContent = text;
 }
 
 function validateAndFocusFirstInvalid(form) {
   let firstBad = null;
   for (const el of form.elements) {
-    if (!isControl(el)) continue;
+    if (!isControl(el) || el.disabled) continue;
+    syncCustomValidity(el);
     if (!el.validity.valid) {
       interacted.add(el);
       announced.add(el);
@@ -225,88 +457,239 @@ function validateAndFocusFirstInvalid(form) {
   return true;
 }
 
-function wireComposer({ formId, previewId, statusId, mailtoFallbackId, subject, buildBody }) {
+function wireEdgeForm({
+  formId,
+  submitBtnId,
+  previewId,
+  statusId,
+  turnstileSlotId,
+  endpoint,
+  buildPayload,
+  buildBody,
+  onSuccessText,
+}) {
   const form = document.getElementById(formId);
+  const submitBtn = document.getElementById(submitBtnId);
   const preview = document.getElementById(previewId);
   const status = document.getElementById(statusId);
-  const fallbackLink = mailtoFallbackId ? document.getElementById(mailtoFallbackId) : null;
-  if (!form || !preview) return;
+  if (!form || !preview) return null;
 
-  const updatePreview = () => {
-    const body = buildBody(form);
-    preview.textContent = body;
-    if (fallbackLink) fallbackLink.href = buildMailto(subject, body);
+  let serverMeta = null;
+
+  const updatePreview = (meta = serverMeta) => {
+    preview.textContent = buildBody(form, meta);
   };
-  form.addEventListener('input', updatePreview);
-  form.addEventListener('change', updatePreview);
-  form.addEventListener('reset', () => setTimeout(updatePreview));
-  updatePreview();
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('input', () => {
+    serverMeta = null;
+    updatePreview(null);
+  });
+  form.addEventListener('change', () => {
+    serverMeta = null;
+    updatePreview(null);
+  });
+  form.addEventListener('reset', () => {
+    serverMeta = null;
+    setTimeout(() => updatePreview(null));
+  });
+  updatePreview(null);
+
+  let submitting = false;
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    ensureTurnstileLoaded();
+
     if (!validateAndFocusFirstInvalid(form)) {
-      if (status) status.textContent = 'Please fix the highlighted fields above before sending.';
+      setStatus(status, 'Please complete all highlighted required fields before submitting.', 'form-status--error');
       return;
     }
-    const body = buildBody(form);
-    const href = buildMailto(subject, body);
-    preview.textContent = body;
-    if (fallbackLink) fallbackLink.href = href;
-    const details = preview.closest('details');
-    if (details) details.open = true;
-    if (status) {
-      status.textContent = 'Opening your email app. If nothing opens in Horizon Browser, tap Copy instead and email studioznorthstar@gmail.com.';
+
+    const tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+    const turnstileToken = tokenInput?.value || '';
+
+    if (!turnstileToken && !IS_LOCAL_LOOPBACK) {
+      setStatus(status, 'Please complete the Cloudflare verification check above, then submit again.', 'form-status--error');
+      return;
     }
-    window.location.href = href;
+
+    submitting = true;
+    const origLabel = submitBtn?.dataset.defaultLabel || submitBtn?.textContent || '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying & Saving...';
+    }
+    setStatus(status, 'Verifying request...');
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...buildPayload(form), turnstileToken }),
+      });
+
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json') ? await response.json() : null;
+
+      if (response.ok && result?.ok) {
+        serverMeta = result;
+        updatePreview(result);
+        const details = preview.closest('details');
+        if (details) details.open = true;
+        setStatus(status, onSuccessText(result, form), 'form-status--ok');
+        return;
+      }
+
+      if (IS_LOCAL_LOOPBACK && (response.status === 404 || response.status === 405 || response.status === 501)) {
+        updatePreview(null);
+        const details = preview.closest('details');
+        if (details) details.open = true;
+        setStatus(
+          status,
+          'Local static preview mode: Cloudflare Pages Functions & D1 run live on northstarstudioz.space; summary preview updated below.',
+          'form-status--ok',
+        );
+        return;
+      }
+
+      setStatus(status, result?.error || 'Could not save submission. Please retry or email studioznorthstar@gmail.com.', 'form-status--error');
+    } catch {
+      setStatus(status, 'Network error reaching Beta service. Check your connection and retry.', 'form-status--error');
+    } finally {
+      submitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.dataset.defaultLabel || origLabel;
+      }
+      const widgetId = turnstileWidgets.get(turnstileSlotId);
+      if (widgetId !== undefined && window.turnstile?.reset) {
+        window.turnstile.reset(widgetId);
+      }
+    }
   });
+
+  return updatePreview;
 }
 
-wireComposer({
+const refreshApplyPreview = wireEdgeForm({
   formId: 'beta-apply-form',
+  submitBtnId: 'apply-submit-btn',
   previewId: 'apply-preview',
   statusId: 'apply-status',
-  mailtoFallbackId: 'apply-mailto-fallback',
-  subject: 'Rollsong V0.2 Closed Beta Request',
-  buildBody: (form) => {
-    const creditOptIn = form.querySelector('#apply-credit-optin')?.checked;
+  turnstileSlotId: 'apply-turnstile',
+  endpoint: '/api/beta-apply',
+  buildPayload: (form) => ({
+    headset: checkedValue(form, 'headset'),
+    inputMode: checkedValue(form, 'input_mode'),
+    metaEmail: form.querySelector('#apply-email')?.value.trim() || '',
+    region: form.querySelector('#apply-region')?.value.trim() || '',
+    commitMandate: !cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
+    generalVoluntary: cohortState.foundingFull && Boolean(form.querySelector('#apply-commit')?.checked),
+    creditOptIn: !cohortState.foundingFull && Boolean(form.querySelector('#apply-credit-optin')?.checked),
+    creditName: cohortState.foundingFull ? '' : (form.querySelector('#apply-credit-name')?.value.trim() || ''),
+    consentTerms: Boolean(form.querySelector('#apply-consent')?.checked),
+  }),
+  buildBody: (form, meta) => {
+    const isGeneral = (meta?.cohortTier || (cohortState.foundingFull ? 'general_beta' : 'founding_candidate')) === 'general_beta';
+    const creditOptIn = !isGeneral && form.querySelector('#apply-credit-optin')?.checked;
     const creditName = valueOr(form, 'apply-credit-name', 'Not provided yet');
-    const commitChecked = form.querySelector('#apply-commit')?.checked ? 'Yes — committed to 7 days, min 15 min/day' : 'No';
-    return [
+    const commitChecked = form.querySelector('#apply-commit')?.checked;
+    const lines = [
       'Rollsong V0.2 Closed Beta Application',
       '-------------------------------------',
+    ];
+    if (meta?.ticketId) {
+      const tierText = meta.cohortTier === 'general_beta' ? 'General Open Beta Pool' : 'Founding 10 Candidate Queue';
+      lines.push(`Queue Ticket ID: ${meta.ticketId}`);
+      lines.push(`Cohort Tier: ${tierText} | EdgeSig: ${meta.verifySig}`);
+    }
+    lines.push(
       `Headset model: ${checkedValue(form, 'headset')}`,
       `Preferred input: ${checkedValue(form, 'input_mode')}`,
       `Meta Horizon account email: ${valueOr(form, 'apply-email', '[enter your Meta account email]')}`,
       `Country / time zone: ${valueOr(form, 'apply-region', 'Not provided')}`,
-      `1-week playtest mandate (7 days, min 15 min/day): ${commitChecked}`,
-      `Founding 10 release credit opt-in (after 1-week playtest & feedback): ${creditOptIn ? `Yes (${creditName})` : 'No / keep private'}`,
+      isGeneral
+        ? `General Beta participation: ${commitChecked ? 'Yes — testing voluntarily at my own pace' : 'No'}`
+        : `1-week playtest mandate (7 days, min 15 min/day): ${commitChecked ? 'Yes — committed to 7 days, min 15 min/day' : 'No'}`,
+      isGeneral
+        ? 'Founding 10 release credit: Founding 10 cohort full (10/10); joined General Open Beta pool'
+        : `Founding 10 release credit opt-in (locks on verified Day-7 completion): ${creditOptIn ? `Yes (${creditName})` : 'No / keep private'}`,
       `Age 13+ & Beta Privacy/Terms accepted: ${form.querySelector('#apply-consent')?.checked ? 'Yes' : 'No'}`,
-    ].join('\n');
+    );
+    return lines.join('\n');
+  },
+  onSuccessText: (res, form) => {
+    const ticketInput = document.getElementById('fb-ticket');
+    const fbEmailInput = document.getElementById('fb-email');
+    const appliedEmail = form.querySelector('#apply-email')?.value.trim() || '';
+    if (ticketInput && !ticketInput.value && res.ticketId) ticketInput.value = res.ticketId;
+    if (fbEmailInput && !fbEmailInput.value && appliedEmail) fbEmailInput.value = appliedEmail;
+
+    if (typeof res.foundingFull === 'boolean') {
+      applyCohortUI({
+        foundingFull: res.foundingFull,
+        foundingUsed: res.foundingUsed ?? cohortState.foundingUsed,
+        foundingRemaining: Math.max(0, cohortState.foundingLimit - (res.foundingUsed ?? cohortState.foundingUsed)),
+      });
+    }
+    return res.notice || `Ticket ${res.ticketId} saved.`;
   },
 });
 
-wireComposer({
+const refreshFeedbackPreview = wireEdgeForm({
   formId: 'beta-feedback-form',
+  submitBtnId: 'fb-submit-btn',
   previewId: 'fb-preview',
   statusId: 'fb-status',
-  mailtoFallbackId: 'fb-mailto-fallback',
-  subject: 'Rollsong V0.2 Playtest Feedback',
-  buildBody: (form) => {
+  turnstileSlotId: 'fb-turnstile',
+  endpoint: '/api/beta-feedback',
+  buildPayload: (form) => ({
+    email: form.querySelector('#fb-email')?.value.trim() || '',
+    ticketId: (form.querySelector('#fb-ticket')?.value.trim() || '').toUpperCase(),
+    headset: checkedValue(form, 'fb_headset'),
+    trackReached: checkedValue(form, 'fb_track'),
+    clarity: checkedValue(form, 'fb_clarity'),
+    grabNotes: form.querySelector('#fb-grab')?.value.trim() || '',
+    comfortNotes: form.querySelector('#fb-comfort')?.value.trim() || '',
+    perfNotes: form.querySelector('#fb-perf')?.value.trim() || '',
+    moreTracks: checkedValue(form, 'fb_more'),
+    extraNotes: form.querySelector('#fb-notes')?.value.trim() || '',
+    clipUrl: form.querySelector('#fb-clip')?.value.trim() || '',
+    creditOptIn: Boolean(form.querySelector('#fb-credit-optin')?.checked),
+    creditName: form.querySelector('#fb-credit-name')?.value.trim() || '',
+  }),
+  buildBody: (form, meta) => {
     const creditOptIn = form.querySelector('#fb-credit-optin')?.checked;
     const creditName = valueOr(form, 'fb-credit-name', 'Not specified');
-    return [
+    const lines = [
       'Rollsong V0.2 Playtest Feedback',
       '-------------------------------',
+    ];
+    if (meta?.reportId) {
+      lines.push(`Verified Report ID: ${meta.reportId}`);
+      lines.push(`Linked Cohort: ${meta.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Open Beta'}`);
+    }
+    lines.push(
+      `Meta Horizon account email: ${valueOr(form, 'fb-email', '[enter your Meta account email]')}`,
+      `Beta Ticket ID: ${valueOr(form, 'fb-ticket', 'General Beta / Not provided')}`,
       `Headset used: ${checkedValue(form, 'fb_headset')}`,
       `Highest track reached: ${checkedValue(form, 'fb_track')}`,
       `Easy to understand without help?: ${checkedValue(form, 'fb_clarity')}`,
-      `Hand grab, rotate & snap feel: ${valueOr(form, 'fb-grab', 'No notes')}`,
-      `Buttons, Table Height & passthrough clarity: ${valueOr(form, 'fb-comfort', 'No notes')}`,
-      `Performance, glitches or fatigue: ${valueOr(form, 'fb-perf', 'None noticed')}`,
+      `Hand grab, rotate & snap feel: ${valueOr(form, 'fb-grab', '[required]')}`,
+      `Buttons, Table Height & passthrough clarity: ${valueOr(form, 'fb-comfort', '[required]')}`,
+      `Performance, glitches or fatigue: ${valueOr(form, 'fb-perf', '[required]')}`,
       `Would you play more tracks?: ${checkedValue(form, 'fb_more')}`,
-      `Non-gamer reaction / extra notes: ${valueOr(form, 'fb-notes', 'No extra notes')}`,
+      `Non-gamer reaction / extra notes: ${valueOr(form, 'fb-notes', '[required]')}`,
       `Optional clip URL: ${valueOr(form, 'fb-clip', 'None')}`,
       `Release credit permission: ${creditOptIn ? `Yes (${creditName})` : 'Keep anonymous'}`,
-    ].join('\n');
+    );
+    return lines.join('\n');
   },
+  onSuccessText: (res) => res.notice || `Report ${res.reportId} saved cleanly!`,
+});
+
+void syncCohortStatus().then(() => {
+  refreshApplyPreview?.(null);
+  refreshFeedbackPreview?.(null);
 });

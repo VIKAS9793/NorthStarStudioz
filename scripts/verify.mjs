@@ -31,11 +31,15 @@ for (const page of pages) {
   // The CSP must come before anything it is meant to protect.
   if (html.indexOf(cspMatch[0]) > html.search(/<script|<link rel="stylesheet"/)) fail(page, 'CSP meta must appear before the first <script> or stylesheet');
 
+  const isBeta = page === 'beta.html';
   const csp = cspMatch[1];
   for (const bad of ["'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", 'data: blob:', ' * ', ' *;', 'http:']) {
     if (csp.includes(bad)) fail(page, `CSP contains ${bad.trim()}`);
   }
-  for (const required of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'", "require-trusted-types-for 'script'"]) {
+  const requiredCsp = isBeta
+    ? ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "require-trusted-types-for 'script'"]
+    : ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'", "require-trusted-types-for 'script'"];
+  for (const required of requiredCsp) {
     if (!csp.includes(required)) fail(page, `CSP must include ${required}`);
   }
 
@@ -96,9 +100,12 @@ for (const page of pages) {
     }
   }
 
-  // Static forms operate strictly client-side under form-action 'none'.
-  for (const [formTag] of html.matchAll(/<form\b[^>]*\baction=/gi)) {
-    fail(page, `<form> declares an action attribute despite form-action 'none': ${formTag}`);
+  // Static pages stay form-action 'none'; beta.html may submit only to same-origin /api/ endpoints.
+  for (const [formTag, action] of html.matchAll(/<form\b[^>]*\baction="([^"]*)"[^>]*>/gi)) {
+    const allowedBetaAction = isBeta && /^\/api\/beta-(?:apply|feedback)$/.test(action);
+    if (!allowedBetaAction) {
+      fail(page, `<form> declares an unapproved action attribute: ${formTag}`);
+    }
   }
 
   // Links that open new browsing contexts must not leak window.opener.
@@ -108,7 +115,17 @@ for (const page of pages) {
 }
 
 // Our own scripts must not turn strings into code or HTML.
-const ownScripts = [join(SITE, 'assets/js/site.js'), join(SITE, 'assets/js/ambient.js'), join(SITE, 'assets/js/beta.js'), join(SITE, 'assets/js/showcase.js'), 'src/gate/headset.js'];
+const ownScripts = [
+  join(SITE, 'assets/js/site.js'),
+  join(SITE, 'assets/js/ambient.js'),
+  join(SITE, 'assets/js/beta.js'),
+  join(SITE, 'assets/js/showcase.js'),
+  'src/gate/headset.js',
+  'src/edge/beta-core.js',
+  'functions/api/beta-status.js',
+  'functions/api/beta-apply.js',
+  'functions/api/beta-feedback.js',
+];
 const sinks = /\binnerHTML\b|\bouterHTML\b|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(|setTimeout\s*\(\s*['"`]|setInterval\s*\(\s*['"`]/;
 for (const file of ownScripts) {
   readFileSync(file, 'utf8').split('\n').forEach((line, i) => {

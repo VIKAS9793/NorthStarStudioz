@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://challenges.cloudflare.com; manifest-src 'self'; media-src 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types ns-ga ns-turnstile default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Rollsong V0.2 Closed Beta — NorthStar Studioz</title>
   <meta name="description" content="Apply for Rollsong V0.2 Closed Beta on Meta Quest 3 and 3S (1-week daily mandate, Founding 10 credit) or submit in-headset Quest playtest feedback.">
@@ -115,7 +115,7 @@
         <div class="legal__meta">
           <span>V0.2 Closed Beta Open</span>
           <span>7 Days · Min 15 Min/Day Mandate</span>
-          <span>First 10 Verified Testers Credited</span>
+          <span>1 Account = 1 Slot · 10 Completion Credits</span>
           <span>5 Musical Tracks · Seated MR</span>
         </div>
       </header>
@@ -155,17 +155,21 @@
           <li><strong>Headset:</strong> Meta Quest 3 or Meta Quest 3S (standalone build — no PC VR required).</li>
           <li><strong>Table &amp; room:</strong> clear ~60 cm × 60 cm of seated table space in normal indoor lighting so optical hand tracking stays steady.</li>
           <li><strong>Time mandate (Required):</strong> commit to <strong>at least 1 full week (7 days)</strong> of gameplay with a <strong>minimum of 15 minutes daily</strong>—playing through all 5 tracks, replaying for timing and custom white-bell harmonies, and testing bare-hand consistency across sessions.</li>
-          <li><strong>Eligibility:</strong> aged 13+ (or local digital consent age). Invites go out privately via Meta Horizon Beta Channel or vetted test instructions—never as an unvetted public APK link.</li>
+          <li><strong>Fair-access policy (1 Person · 1 Account):</strong> strictly <strong>1 Beta slot and max 1 Founding Credit per person / Meta Horizon account / Quest headset</strong>. Duplicate emails, Gmail dot/<code>+tag</code> aliases, shared-handle reuse, and mismatched senders are filtered automatically.</li>
+          <li><strong>Eligibility:</strong> aged 13+ (or local digital consent age; note Meta channel invite links may require 18+ depending on Meta settings).</li>
         </ul>
 
         <section class="beta-section" id="apply" aria-labelledby="apply-title">
           <h2 id="apply-title">Step 1 · Request Closed Beta access</h2>
+          <div id="cohort-banner" class="callout cohort-banner" role="status" aria-live="polite">
+            <p><strong>Founding 10 Cohort · 9 of 10 Slots Open:</strong> apply below for a reviewed Founding Candidate Ticket ID (strictly 1 person / 1 IP / 1 Meta account). Once all 10 Founding slots fill, new testers stay welcome through our <strong>General Open Beta</strong> pool.</p>
+          </div>
           <div class="callout">
-            <p><strong>1-Week Beta Mandate &amp; Founding 10 Credit:</strong> this Closed Beta requires a firm commitment to play <strong>at least 15 minutes daily for 1 full week (7 days)</strong> and send verified feedback. The <strong>first 10 eligible Quest 3 / 3S testers</strong> who complete the 1-week playtest and submit feedback (plus opt in below) earn a Founding Credit in Rollsong’s official release. Aliases/handles are welcome.</p>
-            <p><strong>Zero-server privacy:</strong> this builder runs strictly in your browser memory—no cookies, no third-party form vendors, and no server storage. Read our <a href="privacy#beta">Beta Privacy Policy</a> and <a href="terms#beta">Beta Terms</a>.</p>
+            <p><strong>Queue ≠ Credit (Day-7 Proof Rule):</strong> applying reserves a reviewed <strong>Ticket ID</strong> in our Beta queue—invites roll out in vetted waves. The <strong>Founding 10 Playtester Credit</strong> is earned <strong>only upon completion</strong> by the first 10 verified Quest 3 / 3S testers who join the Meta <code>BETA</code> channel, finish 7 days (15+ min/day), submit the 9-question report, and provide <strong>in-headset verification</strong> (Meta system <em>Playtesting feedback</em> log or Quest recording).</p>
+            <p><strong>Privacy &amp; anti-abuse check:</strong> submissions are verified via Cloudflare Turnstile and saved to our encrypted Cloudflare D1 Beta queue using one-way hashed network checks (no raw IP stored; purged in 30 days). Read our <a href="privacy#beta">Beta Privacy Policy</a> and <a href="terms#beta">Beta Terms</a>.</p>
           </div>
 
-          <form id="beta-apply-form" class="beta-form" aria-labelledby="apply-title" novalidate>
+          <form id="beta-apply-form" class="beta-form" action="/api/beta-apply" method="post" aria-labelledby="apply-title" novalidate>
             <fieldset class="field-group">
               <legend>Which Meta Quest headset will you test on? <span aria-hidden="true">*</span></legend>
               <div class="radio-row">
@@ -196,7 +200,7 @@
 
             <div class="field">
               <label for="apply-email">Meta Horizon account email <span aria-hidden="true">*</span></label>
-              <span id="apply-email-hint" class="field__hint">Used solely to send your Meta Horizon Beta invite. Format: you@example.com</span>
+              <span id="apply-email-hint" class="field__hint">Must match your real Meta Horizon Quest email. If you email us afterward, send only from this exact address (aliases/mismatched senders are filtered).</span>
               <input type="email" id="apply-email" name="meta_email" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="apply-email-hint" data-error="apply-email-error">
               <div id="apply-email-error" class="field__error">
                 <span class="err-badge" role="img" aria-label="Error">!</span>
@@ -210,25 +214,25 @@
               <input type="text" id="apply-region" name="region" autocomplete="country-name" maxlength="80" enterkeyhint="next" aria-describedby="apply-region-hint">
             </div>
 
-            <div class="field">
+            <div class="field" id="apply-commit-field">
               <label class="consent-check" for="apply-commit">
                 <input type="checkbox" id="apply-commit" name="commit" required data-error="apply-commit-error">
-                <span><strong>Mandatory playtest commitment:</strong> I commit to testing Rollsong for at least <strong>1 week (7 days), minimum 15 minutes daily</strong>, and sharing honest feedback. <span aria-hidden="true">*</span></span>
+                <span id="apply-commit-label"><strong>Mandatory playtest commitment:</strong> I commit to testing Rollsong for at least <strong>1 week (7 days), minimum 15 minutes daily</strong>, and sharing honest feedback. <span aria-hidden="true">*</span></span>
               </label>
               <div id="apply-commit-error" class="field__error">
                 <span class="err-badge" role="img" aria-label="Error">!</span>
-                <span>You must confirm the 1-week (minimum 15 minutes daily) playtest commitment to apply.</span>
+                <span id="apply-commit-error-text">You must confirm the 1-week (minimum 15 minutes daily) playtest commitment to apply.</span>
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" id="apply-credit-optin-field">
               <label class="consent-check" for="apply-credit-optin">
                 <input type="checkbox" id="apply-credit-optin" name="credit_optin">
                 <span>Optional: Opt me in for the <strong>Founding 10 Playtester Credit</strong> in the official release after I complete the 1-week playtest and verified feedback.</span>
               </label>
             </div>
 
-            <div class="field">
+            <div class="field" id="apply-credit-name-field">
               <label for="apply-credit-name">Preferred name or handle for launch credits (optional, alias welcome)</label>
               <span id="apply-credit-hint" class="field__hint">Only used if you opt in above and complete a verified Founding 10 playtest report.</span>
               <input type="text" id="apply-credit-name" name="credit_name" autocomplete="nickname" maxlength="64" enterkeyhint="done" aria-describedby="apply-credit-hint">
@@ -245,32 +249,34 @@
               </div>
             </div>
 
+            <div class="turnstile-slot" id="apply-turnstile" data-sitekey="0x4AAAAAAGpfxlqsCj6Gjj97" data-action="beta_apply"></div>
+
             <div class="cta-row">
-              <button class="btn btn--big" type="submit">Open Beta Request Email</button>
+              <button class="btn btn--big" type="submit" id="apply-submit-btn">Reserve Beta Ticket</button>
               <span class="copy-wrap">
                 <button class="btn btn--big btn--ghost" type="button" id="apply-copy-btn" command="--copy" commandfor="apply-preview">Copy Request Text</button>
                 <span class="copy-tip" role="status"></span>
               </span>
             </div>
             <p id="apply-status" class="form-status" role="status"></p>
-            <p class="field__hint">No mail app configured? Copy the text above and email <a id="apply-mailto-fallback" href="mailto:studioznorthstar@gmail.com?subject=Rollsong%20V0.2%20Closed%20Beta%20Request&amp;body=Headset%20(Quest%203%20%2F%203S)%3A%0D%0AMeta%20account%20email%3A%0D%0ACountry%20%2F%20time%20zone%3A%0D%0A1-week%20mandate%20(7%20days%2C%20min%2015%20min%2Fday)%3A%0D%0AAge%2013%2B%20%26%20Beta%20Terms%20accepted%3A%20Yes">studioznorthstar@gmail.com</a>.</p>
+            <p class="field__hint">Instant Cloudflare confirmation: verified submissions generate your Ticket ID (<code>RS-B...</code>) and send an automated confirmation to your Meta email. Separate headsets sharing one Wi-Fi router? Contact <code>studioznorthstar@gmail.com</code>.</p>
 
             <details class="preview-box">
-              <summary>Preview generated Beta application email</summary>
-              <pre role="region" aria-label="Generated beta application email text" tabindex="0"><code id="apply-preview"></code></pre>
+              <summary>Preview generated Beta application summary</summary>
+              <pre role="region" aria-label="Generated beta application summary text" tabindex="0"><code id="apply-preview"></code></pre>
             </details>
           </form>
         </section>
 
         <section class="beta-section" id="feedback" aria-labelledby="feedback-title">
           <h2 id="feedback-title">Step 2 · In-headset &amp; post-play feedback</h2>
-          <p>Arriving from <strong>Send Feedback Online</strong> inside Rollsong? Pick the fastest path below—large Horizon-friendly controls or direct email.</p>
+          <p>Arriving from <strong>Send Feedback Online</strong> inside Rollsong? Submit the 9-question playtest report below—verified directly through Cloudflare with instant Ticket mapping and automated confirmation.</p>
 
           <div class="callout">
-            <p><strong>Playing on your Quest right now?</strong> Tell us what felt fun, tricky, or broken. Send a quick email in seconds or fill out the short 9-question report below. You can also save quick star ratings inside the game (<em>Menu → Share</em>) or capture clips with Quest Camera.</p>
+            <p><strong>Playing on your Quest right now?</strong> Complete all required answers in the Quest-sized Cloudflare report below so we can map your playtest ID, avoid duplicate submissions, and email your confirmation receipt automatically. You can also save quick star ratings inside the game (<em>Menu → Share</em>) or capture clips with Quest Camera.</p>
             <p class="cta-row">
-              <a class="btn btn--big" href="mailto:studioznorthstar@gmail.com?subject=Rollsong%20V0.2%20Feedback&amp;body=Headset%20(Quest%203%20%2F%203S)%3A%0D%0ADays%20played%20(1-7%2B)%3A%0D%0ATrack%20reached%20(1-5)%3A%0D%0AWhat%20felt%20great%3A%0D%0AAny%20issues%20or%20confusion%3A">Email Quick Feedback</a>
-              <a class="btn btn--big btn--ghost" href="#feedback-builder">Fill 9-Question Report</a>
+              <a class="btn btn--big" href="#feedback-builder">Open 9-Question Feedback Form</a>
+              <a class="btn btn--big btn--ghost" href="#apply">Reserve Beta Ticket First</a>
             </p>
           </div>
 
@@ -294,7 +300,27 @@
           </div>
 
           <h3 id="feedback-builder">9-question playtest report</h3>
-          <form id="beta-feedback-form" class="beta-form" aria-labelledby="feedback-builder" novalidate>
+          <form id="beta-feedback-form" class="beta-form" action="/api/beta-feedback" method="post" aria-labelledby="feedback-builder" novalidate>
+            <div class="field">
+              <label for="fb-email">Meta Horizon account email <span aria-hidden="true">*</span></label>
+              <span id="fb-email-hint" class="field__hint">Required to link your report to your Beta Ticket (or General Beta), enforce 1 report per unique tester, and send automated confirmation.</span>
+              <input type="email" id="fb-email" name="fb_email" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="fb-email-hint" data-error="fb-email-error">
+              <div id="fb-email-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Enter your valid Meta Horizon account email address so we can map and confirm your report.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fb-ticket">Beta Ticket ID (if issued at Step 1, e.g. RS-B001)</label>
+              <span id="fb-ticket-hint" class="field__hint">Optional if using the same Meta email above: links your Day-7 feedback report directly to your Beta queue entry for Founding 10 Credit verification.</span>
+              <input type="text" id="fb-ticket" name="fb_ticket" maxlength="24" pattern="(^$|^[rR][sS]-[bB][0-9]{3,}$)" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-describedby="fb-ticket-hint" data-error="fb-ticket-error">
+              <div id="fb-ticket-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Ticket ID must follow the format RS-B001 (or leave blank).</span>
+              </div>
+            </div>
+
             <fieldset class="field-group">
               <legend>1. Headset used</legend>
               <div class="radio-row">
@@ -354,21 +380,33 @@
             </fieldset>
 
             <div class="field">
-              <label for="fb-grab">4. Hand grab, quick-tap rotate &amp; snap ghost feel</label>
-              <span id="fb-grab-hint" class="field__hint">Did pieces snap cleanly, or did your hands get ignored / drop early?</span>
-              <textarea id="fb-grab" name="fb_grab" rows="2" maxlength="800" aria-describedby="fb-grab-hint"></textarea>
+              <label for="fb-grab">4. Hand grab, quick-tap rotate &amp; snap ghost feel <span aria-hidden="true">*</span></label>
+              <span id="fb-grab-hint" class="field__hint">Did pieces snap cleanly, or did your hands get ignored / drop early? (Required, min 12 characters / 2 words.)</span>
+              <textarea id="fb-grab" name="fb_grab" rows="2" required minlength="12" maxlength="800" aria-describedby="fb-grab-hint" data-error="fb-grab-error"></textarea>
+              <div id="fb-grab-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Enter at least 12 meaningful characters (2+ words) on hand grab, rotate, and snap feel.</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="fb-comfort">5. Buttons, Table Height &amp; room passthrough visibility</label>
-              <span id="fb-comfort-hint" class="field__hint">Could you poke buttons easily and see the board clearly on your table?</span>
-              <textarea id="fb-comfort" name="fb_comfort" rows="2" maxlength="800" aria-describedby="fb-comfort-hint"></textarea>
+              <label for="fb-comfort">5. Buttons, Table Height &amp; room passthrough visibility <span aria-hidden="true">*</span></label>
+              <span id="fb-comfort-hint" class="field__hint">Could you poke buttons easily and see the board clearly on your table? (Required, min 12 characters / 2 words.)</span>
+              <textarea id="fb-comfort" name="fb_comfort" rows="2" required minlength="12" maxlength="800" aria-describedby="fb-comfort-hint" data-error="fb-comfort-error"></textarea>
+              <div id="fb-comfort-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Enter at least 12 meaningful characters (2+ words) on buttons, Table Height, and passthrough.</span>
+              </div>
             </div>
 
             <div class="field">
-              <label for="fb-perf">6. Stutters, glitches, crashes or hand fatigue</label>
-              <span id="fb-perf-hint" class="field__hint">Note any frame drops, audio hiccups, or comfort discomfort.</span>
-              <textarea id="fb-perf" name="fb_perf" rows="2" maxlength="800" aria-describedby="fb-perf-hint"></textarea>
+              <label for="fb-perf">6. Stutters, glitches, crashes or hand fatigue <span aria-hidden="true">*</span></label>
+              <span id="fb-perf-hint" class="field__hint">Note any frame drops, audio hiccups, or comfort discomfort (write “Smooth 90Hz, no issues” if none).</span>
+              <textarea id="fb-perf" name="fb_perf" rows="2" required minlength="5" maxlength="800" aria-describedby="fb-perf-hint" data-error="fb-perf-error"></textarea>
+              <div id="fb-perf-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Enter a brief performance/fatigue note (min 5 characters, e.g. “Smooth, no issues”).</span>
+              </div>
             </div>
 
             <fieldset class="field-group">
@@ -390,9 +428,13 @@
             </fieldset>
 
             <div class="field">
-              <label for="fb-notes">8. Additional notes or first-timer / non-gamer reaction</label>
-              <span id="fb-notes-hint" class="field__hint">Tell us where you got stuck (especially if longer than 3 minutes) or how Track 1 went for someone new to VR.</span>
-              <textarea id="fb-notes" name="fb_notes" rows="3" maxlength="1000" aria-describedby="fb-notes-hint"></textarea>
+              <label for="fb-notes">8. Additional notes or first-timer / non-gamer reaction <span aria-hidden="true">*</span></label>
+              <span id="fb-notes-hint" class="field__hint">Tell us where you got stuck or how Track 1 went for someone new to VR (required, min 8 characters / 2 words).</span>
+              <textarea id="fb-notes" name="fb_notes" rows="3" required minlength="8" maxlength="1000" aria-describedby="fb-notes-hint" data-error="fb-notes-error"></textarea>
+              <div id="fb-notes-error" class="field__error">
+                <span class="err-badge" role="img" aria-label="Error">!</span>
+                <span>Enter at least 8 meaningful characters (2+ words) sharing your playtest takeaway.</span>
+              </div>
             </div>
 
             <div class="field">
@@ -417,15 +459,17 @@
               <input type="text" id="fb-credit-name" name="fb_credit_name" autocomplete="nickname" maxlength="64" enterkeyhint="done">
             </div>
 
+            <div class="turnstile-slot" id="fb-turnstile" data-sitekey="0x4AAAAAAGpfxlqsCj6Gjj97" data-action="beta_feedback"></div>
+
             <div class="cta-row">
-              <button class="btn btn--big" type="submit">Open Feedback Email</button>
+              <button class="btn btn--big" type="submit" id="fb-submit-btn">Submit Feedback Report</button>
               <span class="copy-wrap">
                 <button class="btn btn--big btn--ghost" type="button" id="fb-copy-btn" command="--copy" commandfor="fb-preview">Copy Feedback Report</button>
                 <span class="copy-tip" role="status"></span>
               </span>
             </div>
             <p id="fb-status" class="form-status" role="status"></p>
-            <p class="field__hint">No mail app configured? Copy the report above and email <a id="fb-mailto-fallback" href="mailto:studioznorthstar@gmail.com?subject=Rollsong%20V0.2%20Playtest%20Feedback">studioznorthstar@gmail.com</a>.</p>
+            <p class="field__hint">Confirmed full reports generate a verified <strong>Report ID</strong> (<code>RS-F...</code>) and send an automated confirmation email from <code>studioznorthstar@gmail.com</code>.</p>
 
             <details class="preview-box">
               <summary>Preview generated 9-question feedback report</summary>

@@ -9,7 +9,7 @@ Key facts:
 - Founder: Vikas Sahani, a finance professional with a passion for games and new technology, who founded the studio
 - Team: one developer
 - First in-house game: **Rollsong** (`com.northstarstudioz.rollsong` — "Build the track. Hear the rhythm. Play with bare hands." 5 musical tracks, bare-hand tracking with optional controllers, seated tabletop passthrough)
-- Current status: Rollsong V0.2 Closed Beta open for Meta Quest 3 and Quest 3S testers (requires mandatory 1-week / 7-day playtest commitment, minimum 15 minutes daily; first 10 verified testers who complete it and opt in receive a Founding Playtester Credit in release)
+- Current status: Rollsong V0.2 Closed Beta open for Meta Quest 3 and Quest 3S testers (requires mandatory 1-week / 7-day playtest, min 15 min/day; strictly 1 person / 1 Meta account / 1 headset; Founding 10 Release Credits unlock on completion for the first 10 verified testers with report + in-headset proof)
 - Target platform: Meta Quest 3 and 3S (Meta Horizon OS), standalone, no PC required
 - Focus: mixed reality games designed for bare hands, with no artificial movement
 - Gameplay trailers:
