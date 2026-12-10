@@ -10,7 +10,7 @@
 //
 // Pass --fix-hashes to rewrite the CSP hashes after you intentionally edit an inline script.
 
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
@@ -39,11 +39,18 @@ for (const page of pages) {
     if (!csp.includes(required)) fail(page, `CSP must include ${required}`);
   }
 
-  // Inline executable scripts must be hash-allow-listed.
+  // Inline executable scripts must be hash-allow-listed; JSON-LD blocks must parse cleanly.
   const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)];
   const wanted = [];
   for (const [, attrs, body] of inline) {
-    if (/type="application\/ld\+json"/.test(attrs)) continue; // data block, never executed
+    if (/type="application\/ld\+json"/.test(attrs)) {
+      try {
+        JSON.parse(body);
+      } catch (err) {
+        fail(page, `invalid JSON-LD script block: ${err.message}`);
+      }
+      continue; // data block, never executed
+    }
     wanted.push(`'sha256-${createHash('sha256').update(body).digest('base64')}'`);
   }
   const present = csp.match(/'sha256-[^']+'/g) || [];
@@ -61,13 +68,29 @@ for (const page of pages) {
     }
   }
 
-  // No third-party subresources: everything the page loads must be same-origin.
+  // No third-party subresources and no broken local assets: everything loaded must exist cleanly.
+  const srcsetUrls = [...html.matchAll(/<(?:img|source)\b[^>]*\bsrcset="([^"]+)"/g)]
+    .flatMap((m) => m[1].split(',').map((entry) => entry.trim().split(/\s+/)[0]).filter(Boolean));
   const loads = [
-    ...html.matchAll(/<(?:script|img|iframe|source|audio|video)\b[^>]*\bsrc="([^"]+)"/g),
-    ...html.matchAll(/<link\b(?=[^>]*\brel="(?:stylesheet|preload|modulepreload|icon|apple-touch-icon|manifest)")[^>]*\bhref="([^"]+)"/g),
-  ].map((m) => m[1]);
+    ...html.matchAll(/<(?:script|img|iframe|source|audio|video)\b[^>]*\bsrc="([^"]+)"/g).map((m) => m[1]),
+    ...html.matchAll(/<video\b[^>]*\bposter="([^"]+)"/g).map((m) => m[1]),
+    ...html.matchAll(/<link\b(?=[^>]*\brel="(?:stylesheet|preload|modulepreload|icon|apple-touch-icon|manifest)")[^>]*\bhref="([^"]+)"/g).map((m) => m[1]),
+    ...srcsetUrls,
+  ];
   for (const url of loads) {
-    if (/^(?:[a-z]+:)?\/\//i.test(url)) fail(page, `loads a third-party resource: ${url}`);
+    if (/^(?:[a-z]+:)?\/\//i.test(url)) {
+      fail(page, `loads a third-party resource: ${url}`);
+    } else if (!/^(?:data:|blob:|#)/i.test(url)) {
+      const cleanPath = decodeURIComponent(url.split(/[?#]/)[0]).replace(/^\/+/, '');
+      if (cleanPath && !existsSync(join(SITE, cleanPath))) {
+        fail(page, `references missing local asset: ${url}`);
+      }
+    }
+  }
+
+  // Static forms operate strictly client-side under form-action 'none'.
+  for (const [formTag] of html.matchAll(/<form\b[^>]*\baction=/gi)) {
+    fail(page, `<form> declares an action attribute despite form-action 'none': ${formTag}`);
   }
 
   // Links that open new browsing contexts must not leak window.opener.
