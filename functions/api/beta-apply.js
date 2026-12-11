@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
     return jsonResponse(400, {
       ok: false,
       code: 'CONSENT_REQUIRED',
-      error: 'Confirm your age eligibility and Beta Privacy/Terms before applying.',
+      error: 'Confirm you are 18+ (required for Meta Private Beta invites) and accept the Beta Privacy/Terms before applying.',
     });
   }
 

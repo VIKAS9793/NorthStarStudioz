@@ -633,7 +633,7 @@ const refreshApplyPreview = wireEdgeForm({
       isGeneral
         ? 'Founding 10 release credit: Founding 10 cohort full (10/10); joined General Open Beta pool'
         : `Founding 10 release credit opt-in (locks on verified Day-7 completion): ${creditOptIn ? `Yes (${creditName})` : 'No / keep private'}`,
-      `Age 13+ & Beta Privacy/Terms accepted: ${form.querySelector('#apply-consent')?.checked ? 'Yes' : 'No'}`,
+      `Age 18+ (Private Beta) & Beta Privacy/Terms accepted: ${form.querySelector('#apply-consent')?.checked ? 'Yes' : 'No'}`,
     );
     return lines.join('\n');
   },
