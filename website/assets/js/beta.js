@@ -338,9 +338,9 @@ function applyCohortUI(state) {
       generalTag.textContent = 'General Open Beta';
       p.append(
         strong,
-        ' apply below for a reviewed Founding Candidate Ticket ID (strictly 1 person / 1 IP / 1 Meta account). Once all 10 Founding spots fill, new testers stay welcome through our ',
+        ' Founding Tester #001 onboarded in V0.2.0 Private Alpha (16 Dec 2026). Apply below (aged 18+; 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot, max 1 Founding Credit) as rolling Beta waves open—followed by ',
         generalTag,
-        ' pool.',
+        ' overflow once 10/10 fill.',
       );
     }
     banner.replaceChildren(p);
