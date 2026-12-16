@@ -10,7 +10,7 @@ Key facts:
 - Team: one developer
 - First in-house game: **Rollsong** (`com.northstarstudioz.rollsong`, build `0.2.0` — "Build the track. Hear the rhythm. Play with bare hands." 5 musical tracks, bare-hand tracking with optional controllers, seated tabletop passthrough, zero `INTERNET` permission in the headset APK)
 - Current status: Rollsong (`V0.2.0`) is live in **Private Alpha** on Meta Quest 3 and Quest 3S (Founding Tester #001 onboarded 16 Dec 2026) and graduating into rolling **18+ Closed Beta** waves -> Release Candidate (RC) -> **Meta Horizon Early Access** (`$9.99 USD` planned per Draft v1, no Store link or release date until RC passes Store Review). Strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot / max 1 Founding Credit (requires 1-week / 7-day x min 15 min/day playtest + verified `/beta#feedback-builder` report + in-headset proof).
-- Content Rating: ESRB Everyone / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (IARC Certificate ID `a930340e-878b-8fbf-8860-3fd7820a11fa`; Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Private Alpha/Beta tester eligibility strictly requires age 18+)
+- Content Rating: ESRB Everyone (E) / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Private Alpha/Beta tester eligibility strictly requires age 18+)
 - Target platform: Meta Quest 3 and 3S (Meta Horizon OS), standalone, no PC required
 - Focus: mixed reality games designed for bare hands, with no artificial movement
 - Gameplay trailers:
