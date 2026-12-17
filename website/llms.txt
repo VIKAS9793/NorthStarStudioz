@@ -14,7 +14,7 @@ Key facts:
 - Target platform: Meta Quest 3 and 3S (Meta Horizon OS), standalone, no PC required
 - Focus: mixed reality games designed for bare hands, with no artificial movement
 - Gameplay trailers:
-  - V0.2 Polish & UX Trailer: https://youtu.be/wtiZQoTONY4
+  - V0.2 Trailer: https://youtu.be/wtiZQoTONY4
   - Full 5-Level Gameplay Demo: https://youtu.be/xe1SDbE6YKI
 - Contact: studioznorthstar@gmail.com
 
