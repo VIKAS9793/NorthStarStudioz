@@ -407,6 +407,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 
 /* Who it's for — save slots */
 .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.slots--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .slot { display: grid; gap: 12px; align-content: start; padding: 26px 26px 24px; overflow: hidden; }
 .slot::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: var(--r-window) var(--r-window) 0 0;
@@ -414,6 +415,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   opacity: 0.85;
 }
 .slot__id { font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sun); }
+.slot__note { font: 500 0.78rem/1.4 var(--font-mono); color: var(--dim); }
 .slot h3 { font: 700 1.5rem/1.05 var(--font-display); font-stretch: 85%; text-transform: uppercase; }
 .slot p { color: var(--dim); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -421,7 +423,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   padding: 6px 10px; border-radius: 8px; border: 1px solid var(--edge-strong);
   font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone);
 }
-@media (max-width: 860px) { .slots { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .slots, .slots--two { grid-template-columns: 1fr; } }
 
 /* Under the hood */
 .spec { display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; }
@@ -1025,8 +1027,10 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 @media (min-width: 861px) {
   .slots { perspective: 1400px; }
   .slot:nth-child(1) { transform: rotateY(4deg); transform-origin: right center; }
-  .slot:nth-child(3) { transform: rotateY(-4deg); transform-origin: left center; }
-  .slot:hover { transform: rotateY(0) translateY(-6px); }
+  .slot:nth-child(3),
+  .slots--two .slot:nth-child(2) { transform: rotateY(-4deg); transform-origin: left center; }
+  .slot:hover,
+  .slots--two .slot:hover { transform: rotateY(0) translateY(-6px); }
 }
 
 /* Small drawings in each card's corner. They idle quietly and play on hover. */

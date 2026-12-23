@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Policy — NorthStar Studioz</title>
-  <meta name="description" content="How NorthStar Studioz apps, Closed Beta testing, and this website handle your data: minimal collection, local Quest storage, no camera access.">
+  <meta name="description" content="How NorthStar Studioz games, the Rollsong closed beta and this website handle your data: minimal collection, local saves, no camera access.">
   <link rel="canonical" href="https://northstarstudioz.space/privacy">
   <meta name="theme-color" content="#07090f">
   <meta name="color-scheme" content="dark">
@@ -33,7 +33,7 @@
         "url": "https://northstarstudioz.space/privacy",
         "name": "Privacy Policy — NorthStar Studioz",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-23",
         "isPartOf": { "@id": "https://northstarstudioz.space/#website" }
       },
       {
@@ -80,20 +80,20 @@
         <h1>Privacy Policy</h1>
         <div class="legal__meta">
           <span>NorthStar Studioz</span>
-          <span>Applies to our apps, Closed Beta &amp; website</span>
-          <span>Last updated: 16 December 2026</span>
+          <span>Applies to our games, Closed Beta &amp; website</span>
+          <span>Last updated: 23 December 2026</span>
         </div>
       </header>
 
       <div class="legal__body">
         <div class="callout">
-          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics run only if you opt in, and our apps never access your headset’s camera feeds. In <strong>Rollsong V0.2 Closed Beta</strong>, saved progress stays on your headset, and <a href="beta">Beta submissions</a> use Cloudflare Turnstile plus hashed network protection to keep Beta access fair.</p>
+          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics run only if you opt in, and our games never access your headset’s camera feeds. In <strong>Rollsong V0.2 Closed Beta</strong>, saved progress stays on your headset, and <a href="beta">Beta submissions</a> use Cloudflare Turnstile plus hashed network protection to keep Beta access fair.</p>
         </div>
 
         <h2>1. Who we are</h2>
-        <p>This policy covers games and applications developed and published by <strong>NorthStar Studioz</strong>, an independent studio founded and run by Vikas Sahani in Mumbai, India (“we”, “us”, “our”), including Closed Beta builds of <strong>Rollsong</strong> (<code>com.northstarstudioz.rollsong</code>) for Meta Horizon OS, and this website. Where an individual app processes data differently, its store listing or in-app notice will say so.</p>
+        <p>This policy covers games developed and published by <strong>NorthStar Studioz</strong>, an independent studio founded and run by Vikas Sahani in Mumbai, India (“we”, “us”, “our”), including Closed Beta builds of <strong>Rollsong</strong> (<code>com.northstarstudioz.rollsong</code>) for Meta Horizon OS, and this website. Where an individual game processes data differently, its store listing or in-app notice will say so.</p>
 
-        <h2>2. Data our apps process</h2>
+        <h2>2. Data our games process</h2>
         <p><strong>Current Rollsong V0.2 (<code>0.2.0</code>) Closed Beta:</strong> the signed Quest APK removes <code>android.permission.INTERNET</code> completely and makes <strong>zero network requests</strong> from the headset app itself (no background telemetry, no user accounts, no in-app purchases, and no cloud saves). In-game <em>Settings → Privacy Policy</em> opens this page cleanly in Horizon Browser upon user tap, and all progress stays in two local files inside your headset’s private app storage:</p>
         <ul>
           <li><strong>Local save progress (<code>rollsong_save.json</code>):</strong> unlocked and solved tracks (1–5), Music and Effects volume sliders, Sound mute toggle, Tips toggle, and Table Height offset.</li>
@@ -103,7 +103,7 @@
 
         <h2>3. Mixed reality, cameras and spatial data</h2>
         <ul>
-          <li><strong>No camera access:</strong> raw camera access is disabled (<code>isPassthroughCameraAccessEnabled: 0</code>). Our apps never receive raw camera images or video feeds from your headset; Passthrough is rendered solely by Meta Horizon OS.</li>
+          <li><strong>No camera access:</strong> raw camera access is disabled (<code>isPassthroughCameraAccessEnabled: 0</code>). Our games never receive raw camera images or video feeds from your headset; Passthrough is rendered solely by Meta Horizon OS.</li>
           <li><strong>On-device table placement (<code>USE_SCENE</code> &amp; <code>USE_ANCHOR_API</code>):</strong> on first launch, Rollsong prompts for Meta Horizon OS Spatial Data (<code>USE_SCENE</code>) strictly to query local room and table bounds on-device so the wooden board rests accurately on your physical table. Spatial room bounds never leave your headset.</li>
           <li><strong>Spatial anchors:</strong> shared and cloud spatial anchors are disabled in Rollsong V0.2 (<code>sharedAnchorSupport: 0</code>). Room data stays on your device. If a future update adds optional cloud-saved or shared anchors, they will be processed via Meta’s platform services and disclosed before launch.</li>
         </ul>

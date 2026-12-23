@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-NorthStar Studioz applications and the official web portal receive active security updates.
+NorthStar Studioz games and the official web portal receive active security updates.
 
 | Project / Software | Supported          |
 | ----------------- | ------------------ |
-| Studio Applications | :white_check_mark: |
+| Studio Games | :white_check_mark: |
 | Studio Web Portal | :white_check_mark: |
 
 ## Reporting a Vulnerability
@@ -18,7 +18,7 @@ At NorthStar Studioz, user privacy and application security are top priorities. 
 3. Please include:
    * A description of the issue and potential impact.
    * Steps or a proof-of-concept to reproduce the behavior.
-   * Affected device models or OS versions (e.g., Quest 3, Quest 3S, Horizon OS v69+).
+   * Affected device models or OS versions (e.g., Quest 3, Quest 3S, Horizon OS v69+, or Android phone model and version).
 
 We will acknowledge receipt within 48 hours and work with you to remediate the issue promptly before public disclosure.
 
@@ -26,7 +26,7 @@ We will acknowledge receipt within 48 hours and work with you to remediate the i
 
 ## Website security model
 
-The studio website is a static site with **no backend, no accounts, no forms and no cookies**. That leaves three realistic threats: script injection, a tampered build, and a compromised dependency or CI step. The guardrails below cover each.
+Static pages plus a small set of beta intake functions in `functions/api/`; no accounts and no cookies unless analytics is allowed. That leaves three realistic threats: script injection, a tampered build, and a compromised dependency or CI step. The guardrails below cover each.
 
 | Threat | Guardrail | Where |
 | --- | --- | --- |

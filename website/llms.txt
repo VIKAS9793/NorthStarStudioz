@@ -1,6 +1,6 @@
 # NorthStar Studioz
 
-> NorthStar Studioz is an independent mixed reality game studio and Meta Quest developer based in Mumbai, India, founded in October 2026 by Vikas Sahani. Its first in-house game is **Rollsong** (currently in V0.2 Closed Beta for Meta Quest 3 and Quest 3S), a seated, bare-hand Mixed Reality musical marble puzzle played on the player's real table.
+> NorthStar Studioz is an independent game studio and Meta Quest developer based in Mumbai, India, founded in October 2026 by Vikas Sahani. It makes VR and mixed reality games for Meta Quest and games for Android. Its first game is **Rollsong**, a seated, bare-hand mixed reality musical marble puzzle (V0.2 closed beta on Meta Quest 3 and 3S). Its second is **Little Leviathans**, a cozy, offline-first 3D game for Android (in development) about raising seven gentle sea Guardians and bringing a silent reef back to life.
 
 Key facts:
 
@@ -9,10 +9,11 @@ Key facts:
 - Founder: Vikas Sahani, a finance professional with a passion for games and new technology, who founded the studio
 - Team: one developer
 - First in-house game: **Rollsong** (`com.northstarstudioz.rollsong`, build `0.2.0` — "Build the track. Hear the rhythm. Play with bare hands." 5 musical tracks, bare-hand tracking with optional controllers, seated tabletop passthrough, zero `INTERNET` permission in the headset APK)
+- Second game: **Little Leviathans** ("Raise them small. Awaken the unknown." Cozy, offline-first 3D game for Android, in development. Nothing dies, nothing expires, no forced ads.)
 - Current status: Rollsong (`V0.2.0`) is live in **Private Alpha & 18+ Closed Beta** rolling waves on Meta Quest 3 and Quest 3S -> Release Candidate (RC) -> **Meta Horizon Early Access** (`$9.99 USD` planned per Draft v1, no Store link or release date until RC passes Store Review). Strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot / max 1 Founding Credit (requires 1-week / 7-day x min 15 min/day playtest + verified `/beta#feedback-builder` report + in-headset proof).
 - Content Rating: ESRB Everyone (E) / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Private Alpha/Beta tester eligibility strictly requires age 18+)
-- Target platform: Meta Quest 3 and 3S (Meta Horizon OS), standalone, no PC required
-- Focus: mixed reality games designed for bare hands, with no artificial movement
+- Platforms: Meta Quest 3 and 3S (Meta Horizon OS, standalone) for Rollsong; Android for Little Leviathans
+- Focus: VR and mixed reality games for bare hands with no artificial movement (Meta Quest), and calm, offline-first games for Android
 - Gameplay trailers:
   - V0.2 Trailer: https://youtu.be/wtiZQoTONY4
   - Full 5-Level Gameplay Demo: https://youtu.be/xe1SDbE6YKI
@@ -20,11 +21,11 @@ Key facts:
 
 NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.
 
-Imagery: the background star-field, tabletop backdrop, and social banner background on the site were generated with ChatGPT; Rollsong gameplay captures are unedited in-engine frames from Unity.
+Imagery: the background star-field and tabletop backdrop on the site were generated with ChatGPT; the social banner uses the studio emblem centred on a code-drawn dark starry sky; Rollsong gameplay captures are unedited in-engine frames from Unity.
 
 ## Pages
 
-- [Home](https://northstarstudioz.space/): design principles, Rollsong V0.2 spotlight, target hardware, studio overview, FAQ, and in-headset feedback links
+- [Home](https://northstarstudioz.space/): our games (Rollsong and Little Leviathans), Rollsong V0.2 spotlight, how we make games, Rollsong players and hardware, studio overview, FAQ and contact
 - [Beta](https://northstarstudioz.space/beta): Rollsong V0.2 Closed Beta requirements, Turnstile-verified beta application form, and Horizon-friendly 9-question feedback hub (`/beta#feedback`)
 - [About](https://northstarstudioz.space/about): who the studio is, the founder, Rollsong overview, and milestones
 - [Press kit](https://northstarstudioz.space/press): fact sheet, studio and Rollsong descriptions, official trailers, logos, and screenshots

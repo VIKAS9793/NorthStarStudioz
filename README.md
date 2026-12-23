@@ -5,7 +5,7 @@
 <h1 align="center">NorthStar Studioz</h1>
 
 <p align="center">
-  An independent studio building hand-tracked mixed reality games for Meta Quest.
+  An independent game studio making hand-tracked VR and mixed reality games for Meta Quest, and games for Android.
 </p>
 
 <p align="center">
@@ -18,13 +18,15 @@
 
 ## About
 
-NorthStar Studioz is an independent game studio based in India, founded by Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)). Its first in-house game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is officially in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta).
+NorthStar Studioz is an independent game studio based in India, founded by Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)). Its first in-house game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is officially in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
 
 This repository contains the studio website and its public policies. Game source code, design documents and roadmaps are kept private.
 
 ## What we build
 
-Rollsong and upcoming studio titles follow four principles:
+### Rollsong (Meta Quest)
+
+Rollsong follows four principles:
 
 - **Hands first.** Playable end to end with hand tracking: pinch, grab, turn and place. Controllers are optional.
 - **The table is the level.** Passthrough and scene understanding put play on the real table in front of you.
@@ -32,6 +34,10 @@ Rollsong and upcoming studio titles follow four principles:
 - **Seated and comfortable.** Played from your seat, within arm's reach, with no artificial movement.
 
 **Target platform:** Meta Horizon OS (Meta Quest 3 and Quest 3S), built with Unity URP, OpenXR and the Meta XR SDK.
+
+### Little Leviathans (Android)
+
+A cozy, offline-first 3D game for Android, in development. Raise seven gentle sea Guardians from the egg and bring a silent reef back to life. Nothing dies, nothing expires, and there are no forced ads.
 
 ## Website
 
@@ -60,9 +66,9 @@ Some of the site's background imagery is generated with ChatGPT. It is labelled 
 | --- | --- |
 | `website/assets/img/stars.avif`, `stars.webp` | Star-field picture over the CSS night sky (ChatGPT) |
 | `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim tabletop picture behind the player cards (ChatGPT) |
-| `website/assets/og_image.jpg` | Social banner and press-kit download (the background art is from ChatGPT) |
+| `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
-The intro-screen headset (`src/gate/headset.js`) and the dusk horizon scene are drawn in code, not generated. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
+The intro-screen headset (`src/gate/headset.js`), the dusk horizon scene, and the social banner night sky are drawn in code, not generated. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
 
 ### Local development
 
