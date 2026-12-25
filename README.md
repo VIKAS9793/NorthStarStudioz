@@ -41,11 +41,14 @@ A cozy, offline-first 3D game for Android, in development. Raise seven gentle se
 
 ## Website
 
-The website in [`website/`](website/) is plain HTML and CSS. It uses no framework and makes no third-party requests unless a visitor opts in to analytics (Google Analytics 4). It is served by Cloudflare Pages at [northstarstudioz.space](https://northstarstudioz.space/), which deploys `website/` from `main` on every push and builds a preview for every pull request. GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) only verifies; it deploys nothing.
+The website in [`website/`](website/) is plain HTML and CSS. It uses no framework and makes no third-party requests unless a visitor opts in to analytics (Google Analytics 4 and Mixpanel). It is served by Cloudflare Pages at [northstarstudioz.space](https://northstarstudioz.space/), which deploys `website/` from `main` on every push and builds a preview for every pull request. GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) only verifies; it deploys nothing.
 
 | Path | Purpose |
 | --- | --- |
-| `website/index.html` | Home page, including the intro screen |
+| `website/index.html` | Home page, about the studio only, including the intro screen |
+| `website/games.html` | Explore page: one card per game, each opening its own page |
+| `website/rollsong.html`, `little-leviathans.html` | One page per game |
+| `website/beta.html` | Rollsong closed beta: application and feedback forms |
 | `website/styles.css` | All styles: self-hosted fonts, design tokens and animations |
 | `website/assets/js/site.js` | Header, menu, scroll reveals and intro controller |
 | `website/assets/js/gate-3d.js` | Generated 3D headset bundle. Do not edit by hand. |
@@ -66,6 +69,7 @@ Some of the site's background imagery is generated with ChatGPT. It is labelled 
 | --- | --- |
 | `website/assets/img/stars.avif`, `stars.webp` | Star-field picture over the CSS night sky (ChatGPT) |
 | `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim tabletop picture behind the player cards (ChatGPT) |
+| `website/assets/img/games/little-leviathans-*` | Little Leviathans game icon and its share picture (icon made with ChatGPT) |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
 The intro-screen headset (`src/gate/headset.js`), the dusk horizon scene, and the social banner night sky are drawn in code, not generated. The site is built with AI-assisted development; the owner reviews and is responsible for every change.

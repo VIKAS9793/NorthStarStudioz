@@ -21,11 +21,14 @@ Key facts:
 
 NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.
 
-Imagery: the background star-field and tabletop backdrop on the site were generated with ChatGPT; the social banner uses the studio emblem centred on a code-drawn dark starry sky; Rollsong gameplay captures are unedited in-engine frames from Unity.
+Imagery: the background star-field and tabletop backdrop on the site were generated with ChatGPT, and so was the Little Leviathans game icon; the social banner uses the studio emblem centred on a code-drawn dark starry sky; Rollsong gameplay captures are unedited in-engine frames from Unity.
 
 ## Pages
 
-- [Home](https://northstarstudioz.space/): our games (Rollsong and Little Leviathans), Rollsong V0.2 spotlight, how we make games, Rollsong players and hardware, studio overview, FAQ and contact
+- [Home](https://northstarstudioz.space/): the studio: how we make games, who we are, FAQ and contact
+- [Games](https://northstarstudioz.space/games): every game by the studio, with a link to its own page
+- [Rollsong](https://northstarstudioz.space/rollsong): the full Rollsong page: how it plays, who it is for, hardware and ratings, trailers, FAQ and beta links
+- [Little Leviathans](https://northstarstudioz.space/little-leviathans): the full Little Leviathans page: the story, what you do in the game, facts so far and FAQ
 - [Beta](https://northstarstudioz.space/beta): Rollsong V0.2 Closed Beta requirements, Turnstile-verified beta application form, and Horizon-friendly 9-question feedback hub (`/beta#feedback`)
 - [About](https://northstarstudioz.space/about): who the studio is, the founder, Rollsong overview, and milestones
 - [Press kit](https://northstarstudioz.space/press): fact sheet, studio and Rollsong descriptions, official trailers, logos, and screenshots

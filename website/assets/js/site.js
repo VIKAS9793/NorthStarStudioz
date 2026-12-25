@@ -21,6 +21,20 @@ function setQuiet(on, save) {
 setQuiet(quiet, false);
 document.querySelectorAll('[data-quiet]').forEach((button) => button.addEventListener('click', () => setQuiet(!quiet, true)));
 
+/* ---------- Moved sections: the games left the home page, so old shared links open the game's own page ---------- */
+if (document.querySelector('[data-home]')) {
+  const moved = {
+    '#games': 'games',
+    '#rollsong': 'rollsong',
+    '#players': 'rollsong#players',
+    '#tech': 'rollsong#tech',
+    '#little-leviathans': 'little-leviathans',
+  };
+  const follow = () => { if (moved[location.hash]) location.replace(moved[location.hash]); };
+  follow();
+  addEventListener('hashchange', follow);
+}
+
 /* ---------- HUD clock (local time, like a headset's system bar) ---------- */
 const clock = document.querySelector('[data-clock]');
 if (clock) {
@@ -43,7 +57,8 @@ if (targets.length) {
       });
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  targets.forEach((t) => spy.observe(t));
+  const top = document.getElementById('top'); // back at the top of a game page: no section is current
+  new Set([...targets, ...(top ? [top] : [])]).forEach((t) => spy.observe(t));
 }
 
 /* ---------- Head-look parallax: the environment shifts as the pointer moves ---------- */
@@ -460,29 +475,54 @@ if (blocksCanvas && !calm()) {
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
 
-/* ---------- Analytics: Google Analytics 4, opt-in only ---------- */
+/* ---------- Analytics: Google Analytics 4 and Mixpanel, opt-in only ---------- */
 // GA4 Measurement ID. Empty = off: no prompt, no request to Google, no cookies.
 // Even when set, nothing loads until the visitor chooses "Allow".
 const GA4_ID = 'G-W8XZTCT2EJ';
+// Mixpanel project token: public by design, it can only send. Empty = off. Data is stored in the EU.
+const MP_TOKEN = '92650e192cb81cee59b6be930df00676';
+const MP_URL = 'https://api-eu.mixpanel.com/track?ip=0'; // ip=0: no location lookup
+const MP_ID_KEY = 'ns-mp-id'; // random visitor ID, made after "Allow", deleted by "No thanks"
 const CONSENT_KEY = 'ns-analytics';
+// An older "granted" was given for Google Analytics alone, so those visitors are asked once more.
+const GRANTED = MP_TOKEN ? 'granted-2' : 'granted';
+const PAGE = location.pathname.replace(/^\/|\/$|\.html$/g, '') || 'home';
+const GAME = { rollsong: 'Rollsong', beta: 'Rollsong', 'little-leviathans': 'Little Leviathans' }[PAGE];
+let counting = false;
 const GOOGLE_TAG_ORIGIN = 'https://www.googletagmanager.com';
+const ASK_KEY = 'ns-ask-little-leviathans'; // "yes" or "no", then "yes sent" or "no sent"
 if (GA4_ID) initAnalytics();
 
 function initAnalytics() {
-  let choice = null;
-  try { choice = localStorage.getItem(CONSENT_KEY); } catch {}
-  if (choice === 'granted') loadGA4();
+  const choice = readChoice();
+  if (choice === 'granted') { loadGA4(); startSteps(); }
   else if (choice !== 'denied') afterGate(showConsent);
   document.querySelectorAll('[data-analytics-reset]').forEach((btn) => {
     btn.hidden = false;
     btn.addEventListener('click', showConsent);
   });
+  showVisitorId();
+  document.addEventListener('ns:analytics-choice', showVisitorId);
 }
 
-function saveChoice(value) { try { localStorage.setItem(CONSENT_KEY, value); } catch {} }
+// The privacy page shows the visitor's own random ID, so that they can ask for their steps to be deleted.
+function showVisitorId() {
+  const line = document.querySelector('[data-analytics-id]');
+  if (!line) return;
+  let id = null;
+  try { id = localStorage.getItem(MP_ID_KEY); } catch {}
+  line.hidden = !id;
+  line.querySelector('code').textContent = id ?? '';
+}
+
+function saveChoice(value) { try { localStorage.setItem(CONSENT_KEY, value === 'granted' ? GRANTED : value); } catch {} }
 
 function loadGA4() {
-  if (window.gtag) return;
+  if (window.gtag) { // allowed again after a No on the same page
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    sendAnswer();
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); }; // GA expects the Arguments object
   window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
@@ -508,9 +548,106 @@ function loadGA4() {
   script.async = true;
   script.src = policy ? policy.createScriptURL(url) : url;
   document.head.append(script);
+  sendAnswer();
+}
+
+/* ---------- "Would you like to play this game?" on the Little Leviathans page ----------
+   The answer is kept on this device. It goes to GA4 once, and only when the visitor allowed
+   analytics. Yes and no are two events, so both show up in GA4 without any setup there. */
+initAsk();
+
+function readAnswer() { try { return localStorage.getItem(ASK_KEY) || ''; } catch { return ''; } }
+// 'granted', 'denied' or null (not asked yet)
+function readChoice() {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value === GRANTED ? 'granted' : value === 'denied' ? 'denied' : null;
+  } catch { return null; }
+}
+
+function sendAnswer() {
+  const [answer, sent] = readAnswer().split(' ');
+  if (!window.gtag || readChoice() !== 'granted' || sent || !['yes', 'no'].includes(answer)) return;
+  window.gtag('event', `leviathans_play_${answer}`);
+  track('Question Answered', { game: 'Little Leviathans', answer });
+  try { localStorage.setItem(ASK_KEY, `${answer} sent`); } catch {}
+}
+
+function initAsk() {
+  const ask = document.querySelector('[data-ask]');
+  if (!ask) return;
+  const answers = ask.querySelector('[data-ask-answers]');
+  const show = (answer) => {
+    const choice = readChoice();
+    const note = choice === 'granted' ? 'sent' : choice === 'denied' ? 'off' : 'ask';
+    answers.hidden = true;
+    ask.querySelectorAll('[data-reply]').forEach((p) => { p.hidden = p.dataset.reply !== answer; });
+    ask.querySelectorAll('[data-note]').forEach((p) => { p.hidden = p.dataset.note !== note; });
+  };
+  const given = () => readAnswer().split(' ')[0];
+  if (given()) show(given()); else answers.hidden = false;
+  answers.addEventListener('click', (event) => {
+    const answer = event.target.closest('[data-answer]')?.dataset.answer;
+    if (!answer) return;
+    try { localStorage.setItem(ASK_KEY, answer); } catch {}
+    sendAnswer();
+    show(answer);
+    const reply = ask.querySelector('[data-ask-reply]');
+    reply.tabIndex = -1; // the pressed button is gone, so keep the keyboard here
+    reply.focus({ preventScroll: true });
+  });
+  document.addEventListener('ns:analytics-choice', () => { if (given()) show(given()); });
+}
+
+/* ---------- Mixpanel: a few steps on the way through each game ----------
+   One small request per step and no SDK. Names, emails and form contents are never sent. */
+function track(event, props = {}) {
+  if (!MP_TOKEN || readChoice() !== 'granted') return;
+  let id = null;
+  try {
+    id = localStorage.getItem(MP_ID_KEY);
+    if (!id) localStorage.setItem(MP_ID_KEY, id = crypto.randomUUID());
+  } catch { return; }
+  const properties = {
+    token: MP_TOKEN, time: Date.now(), distinct_id: `$device:${id}`, $device_id: id, $insert_id: crypto.randomUUID(),
+    page: PAGE, ...(GAME && { game: GAME }), ...props,
+  };
+  fetch(MP_URL, {
+    method: 'POST', keepalive: true, credentials: 'omit',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `data=${encodeURIComponent(JSON.stringify([{ event, properties }]))}`,
+  }).catch(() => {}); // blocked or offline: the page does not care
+}
+
+function startSteps() {
+  if (!MP_TOKEN || counting) return;
+  // A page that the browser only prepared ahead is not a visit until it is shown.
+  if (document.prerendering) { document.addEventListener('prerenderingchange', startSteps, { once: true }); return; }
+  counting = true;
+  let from = '';
+  try { from = new URL(document.referrer).hostname; } catch {}
+  track('Page Viewed', from === location.hostname ? {} : { came_from: from || 'direct' });
+
+  if (GAME && PAGE !== 'beta') {
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        seen.unobserve(e.target);
+        track('Section Reached', { section: e.target.id });
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section.zone[id]').forEach((section) => seen.observe(section));
+  }
+  document.querySelectorAll('a[href^="https://youtu.be/"]').forEach((a) => a.addEventListener('click', () => track('Trailer Opened', { game: 'Rollsong' })));
+  document.querySelector('[data-rollsong-chime]')?.addEventListener('click', () => track('Chime Played'));
+  for (const form of ['apply', 'feedback']) {
+    document.getElementById(`beta-${form}-form`)?.addEventListener('input', () => track('Beta Form Started', { form }), { once: true });
+  }
+  document.addEventListener('ns:form-sent', (e) => track('Beta Form Sent', { form: e.detail }));
 }
 
 function revokeGA4() {
+  try { localStorage.removeItem(MP_ID_KEY); } catch {}
   window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
   // Remove GA's first-party cookies. GA sets them on the widest domain it can
   // (".northstarstudioz.space"), and a cookie only clears with a matching
@@ -532,7 +669,9 @@ function showConsent() {
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', 'Analytics choice');
   const text = document.createElement('p');
-  text.append('Help improve this site with anonymous analytics (Google Analytics)? ');
+  text.append(MP_TOKEN
+    ? 'Help improve this site? If you allow it, Google Analytics and Mixpanel count visits and clicks, never your name. '
+    : 'Help improve this site with anonymous analytics (Google Analytics)? ');
   const more = document.createElement('a');
   more.href = 'privacy#analytics';
   more.textContent = 'Details';
@@ -541,7 +680,8 @@ function showConsent() {
   actions.className = 'consent__actions';
   const choose = (value) => {
     saveChoice(value);
-    if (value === 'granted') loadGA4(); else revokeGA4();
+    if (value === 'granted') { loadGA4(); startSteps(); } else revokeGA4();
+    document.dispatchEvent(new Event('ns:analytics-choice'));
     box.remove();
   };
   for (const [label, value, cls] of [['Allow', 'granted', 'btn'], ['No thanks', 'denied', 'btn btn--ghost']]) {
@@ -709,7 +849,7 @@ for (const type of ['pointerdown', 'keydown', 'scroll', 'touchstart']) {
 
 /* ---------- Passthrough: reveal the room behind the void ----------
    The pill in the top bar is a switch. Switching it on adds the room picture (once) and wipes it in from
-   the pill in a circle; "Look around" switches it on too. The choice lasts for the visit. */
+   the pill in a circle; "See how it plays" on the Rollsong page switches it on too. The choice lasts for the visit. */
 const passToggle = document.querySelector('[data-passthrough]');
 const passEnv = document.querySelector('.env');
 let passLayer = null;

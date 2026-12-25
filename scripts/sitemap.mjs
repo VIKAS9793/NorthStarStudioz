@@ -16,7 +16,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 const SITE = join(ROOT, 'website');
 const ORIGIN = 'https://northstarstudioz.space';
 const SKIP = new Set(['404.html']);
-const FIRST = ['index.html', 'about.html', 'press.html']; // listed first; the rest follow alphabetically
+const FIRST = ['index.html', 'games.html', 'rollsong.html', 'little-leviathans.html', 'about.html', 'press.html']; // listed first; the rest follow alphabetically
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 const today = () => {

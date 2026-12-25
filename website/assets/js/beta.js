@@ -539,6 +539,7 @@ function wireEdgeForm({
         const details = preview.closest('details');
         if (details) details.open = true;
         setStatus(status, onSuccessText(result, form), 'form-status--ok');
+        document.dispatchEvent(new CustomEvent('ns:form-sent', { detail: endpoint.split('-').pop() })); // counted in site.js, only after Allow
         return;
       }
 

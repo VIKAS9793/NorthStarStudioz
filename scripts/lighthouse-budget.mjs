@@ -18,7 +18,7 @@ import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import * as chromeLauncher from 'chrome-launcher';
 
 const SITE = resolve(import.meta.dirname, '..', 'website');
-const PAGES = ['/', '/beta', '/about', '/press', '/privacy', '/terms'];
+const PAGES = ['/', '/games', '/rollsong', '/little-leviathans', '/beta', '/about', '/press', '/privacy', '/terms'];
 
 // Category scores are 0-100. Accessibility, Best Practices, SEO and agentic
 // browsing are pass/fail checklists, so they are locked at 100. Performance

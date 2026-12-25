@@ -340,9 +340,9 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 }
 .hero__copy { display: grid; justify-items: center; gap: 22px; }
 .tag {
-  display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 34px; padding: 8px 16px; border-radius: 999px;
   background: rgba(10, 12, 20, 0.55); border: 1px solid var(--edge);
-  font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+  font: 500 0.74rem/1.25 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
 }
 .hero__title {
   font: 800 clamp(3rem, 1rem + 9vw, 8.6rem)/0.9 var(--font-display);
@@ -367,7 +367,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   92% { opacity: 0.86; }
   93% { opacity: 1; }
 }
-.hero__lede { max-width: 36ch; color: #d6d0c4; font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); text-wrap: pretty; }
+.hero__lede { max-width: 36ch; color: #d6d0c4; text-shadow: 0 0 3px var(--night), 0 0 10px var(--night), 0 0 18px var(--night); font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem); text-wrap: pretty; }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
 
 .arc--hero { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(32px, 6vh, 64px); text-align: left; }
@@ -415,7 +415,6 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   opacity: 0.85;
 }
 .slot__id { font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sun); }
-.slot__note { font: 500 0.78rem/1.4 var(--font-mono); color: var(--dim); }
 .slot h3 { font: 700 1.5rem/1.05 var(--font-display); font-stretch: 85%; text-transform: uppercase; }
 .slot p { color: var(--dim); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -534,8 +533,13 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
   100% { opacity: 1; transform: none; }
 }
 
-/* Page transitions between home and legal pages */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Page transitions. On the way from Explore to a game, its icon travels from the card to the top of the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .game-icon--rollsong { view-transition-name: icon-rollsong; }
+  .game-icon--little-leviathans { view-transition-name: icon-little-leviathans; }
+  .hero--game .hero__copy > .game-icon { animation: none; }
+}
 
 /* Small screens */
 @media (max-width: 640px) {
@@ -1080,6 +1084,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 /* Very narrow phones: keep the brand name, subpage pills and Passthrough pill from crowding. */
 @media (max-width: 560px) {
   .pagelinks { gap: 2px; padding: 3px; }
+  .pagelinks a[href="./"] { display: none; } /* the logo beside it goes home; this keeps the header from crowding */
   .pagelinks a { padding: 8px 9px; font-size: 0.62rem; letter-spacing: 0.04em; }
 }
 @media (max-width: 400px) {
@@ -1268,12 +1273,73 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 .controls-table tbody tr:last-child th, .controls-table tbody tr:last-child td { border-bottom: 0; }
 
 /* =========================================================
+   Games: the Explore cards and the top of each game page
+   ========================================================= */
+.zone--first { padding-top: 130px; }
+.zone--first .zone__title { font-size: clamp(2.6rem, 1.2rem + 5.4vw, 5.4rem); }
+.game-icon {
+  width: clamp(104px, 22vw, 148px); height: auto; aspect-ratio: 1; border-radius: 23%;
+  box-shadow: 0 0 0 1px var(--edge-strong), 0 18px 40px -16px rgba(0, 0, 0, 0.9);
+}
+
+/* The whole card is one link: the title's link is stretched over it. */
+.title-card { grid-template-columns: auto minmax(0, 1fr); gap: 18px 22px; align-items: center; padding: 30px 28px 28px; }
+.title-card .game-icon { width: clamp(84px, 11vw, 124px); }
+.title-card__name { display: grid; gap: 12px; }
+.title-card .slot__id { line-height: 1.4; }
+.title-card h2 { font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem)/1.02 var(--font-display); font-stretch: 85%; text-transform: uppercase; }
+.title-card h2 a { color: var(--bone); text-decoration: none; }
+.title-card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-window); }
+.title-card h2 a:focus-visible { outline: none; }
+.title-card h2 a:focus-visible::after { outline: 2px solid var(--sun); outline-offset: -4px; }
+.title-card__text, .title-card__go { grid-column: 1 / -1; }
+.title-card__text strong { display: block; margin-bottom: 6px; color: var(--bone); }
+.title-card__go { display: inline-flex; align-items: center; gap: 8px; font: 600 0.78rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); }
+.title-card__go svg { transition: transform 0.3s var(--spring); }
+@media (hover: hover) and (pointer: fine) { .title-card:hover .title-card__go svg { transform: translateX(5px); } }
+
+.hero--game { min-height: 0; grid-template-rows: auto; padding: 112px 0 0; }
+.hero--game .hero__lede { max-width: 54ch; }
+.chips--center { justify-content: center; }
+.backlink {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); text-decoration: none;
+  background: rgba(10, 12, 20, 0.55); border: 1px solid var(--edge);
+}
+.backlink::before { content: "\2190"; margin-right: 8px; color: var(--sun); }
+@media (hover: hover) and (pointer: fine) { .backlink:hover { color: var(--bone); border-color: var(--edge-strong); } }
+.spec__rules a { color: var(--sun); }
+
+/* A short story in one window, and the question at the end of it. */
+.tale { display: grid; gap: 18px; max-width: 780px; margin-inline: auto; padding: clamp(26px, 4vw, 46px); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color: #d6d0c4; }
+.tale__end { color: var(--bone); font-weight: 650; }
+.tale a { color: var(--sun); }
+.ask__list { display: grid; gap: 10px; }
+.ask__list li { position: relative; padding-left: 26px; }
+.ask__list li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 10px; height: 2px; border-radius: 2px; background: var(--ember); }
+.ask__answers { display: flex; flex-wrap: wrap; gap: 12px; }
+.ask__answers .btn { flex: 1 1 220px; line-height: 1.25; padding-block: 12px; }
+.ask__reply { display: grid; gap: 8px; }
+.ask__note { font-size: 0.92rem; color: var(--dim); }
+
+/* Little Leviathans: the night sky becomes deep water with light from above. */
+.env--sea .env__sky {
+  background:
+    radial-gradient(58% 46% at 50% -6%, rgba(126, 226, 236, 0.34), transparent 72%),
+    linear-gradient(180deg, #0c4a63 0%, #08364d 24%, #062538 50%, #051824 76%, #040e17 100%);
+}
+
+
+/* =========================================================
    Quiet motion: the visitor's own switch (and the system's reduced-motion setting, which
    sets the same marker). Nothing moves, everything stays readable.
    ========================================================= */
 :root[data-calm="true"] :where(*):not(.gate):not(.gate *),
 :root[data-calm="true"] :where(*)::before,
 :root[data-calm="true"] :where(*)::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+:root[data-calm="true"]::view-transition-group(*),
+:root[data-calm="true"]::view-transition-old(*),
+:root[data-calm="true"]::view-transition-new(*) { animation: none !important; }
 :root[data-calm="true"] .reticle,
 :root[data-calm="true"] .env__rocket,
 :root[data-calm="true"] .env__blocks { display: none; }

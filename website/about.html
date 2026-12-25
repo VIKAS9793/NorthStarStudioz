@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>About NorthStar Studioz | VR and Android Game Studio in Mumbai</title>
   <meta name="description" content="NorthStar Studioz is an independent game studio in Mumbai, India, making VR and mixed reality games for Meta Quest and games for Android.">
@@ -12,6 +12,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="preload" href="assets/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/js/site.js"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -22,6 +23,9 @@
   <meta property="og:description" content="Independent game studio in Mumbai, India. Rollsong is in closed beta on Meta Quest 3 and 3S. Little Leviathans is in development for Android.">
   <meta property="og:url" content="https://northstarstudioz.space/about">
   <meta property="og:image" content="https://northstarstudioz.space/assets/og_image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthStar Studioz emblem, a figure on a summit under a starry sky, centred on a dark night sky.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -33,7 +37,7 @@
         "url": "https://northstarstudioz.space/about",
         "name": "About NorthStar Studioz",
         "inLanguage": "en",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-25",
         "isPartOf": { "@id": "https://northstarstudioz.space/#website" },
         "about": { "@id": "https://northstarstudioz.space/#studio" },
         "mainEntity": { "@id": "https://northstarstudioz.space/#studio" }
@@ -68,7 +72,7 @@
     <nav aria-label="Pages">
       <div class="pagelinks">
         <a href="./">Home</a>
-        <a href="beta">Beta</a>
+        <a href="games">Explore</a>
         <a href="about" aria-current="page">About</a>
         <a href="press">Press</a>
       </div>
@@ -96,7 +100,7 @@
           <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
           <div><dt>Founded</dt><dd>October 2026</dd></div>
           <div><dt>Founder</dt><dd>Vikas Sahani</dd></div>
-          <div><dt>Games</dt><dd><strong>Rollsong</strong> (mixed reality, Meta Quest 3 and 3S) and <strong>Little Leviathans</strong> (Android, in development)</dd></div>
+          <div><dt>Games</dt><dd><a href="rollsong"><strong>Rollsong</strong></a> (mixed reality, Meta Quest 3 and 3S) and <a href="little-leviathans"><strong>Little Leviathans</strong></a> (Android, in development)</dd></div>
           <div><dt>Platforms</dt><dd>Meta Quest 3 and 3S (Meta Horizon OS) and Android</dd></div>
           <div><dt>Status</dt><dd>Rollsong (V0.2.0) — Private Alpha live on Quest 3 &amp; 3S; rolling 18+ Closed Beta intake → Early Access<br>Little Leviathans: in development</dd></div>
         </dl>
@@ -117,7 +121,7 @@
         </ul>
 
         <h2>How this site is made</h2>
-        <p>Some of the decorative backdrop imagery on this site was generated with ChatGPT: the star-field and tabletop background pictures. The social banner is built from the studio emblem centred on a dark starry night sky drawn in code. The headset in the intro screen and the dusk horizon scene are drawn in code, and all <strong>Rollsong</strong> gameplay stills are unedited in-engine captures from Unity.</p>
+        <p>Some of the decorative backdrop imagery on this site was generated with ChatGPT: the star-field and tabletop background pictures. The <strong>Little Leviathans</strong> game icon was also made with ChatGPT. The social banner is built from the studio emblem centred on a dark starry night sky drawn in code. The headset in the intro screen and the dusk horizon scene are drawn in code, and all <strong>Rollsong</strong> gameplay stills are unedited in-engine captures from Unity.</p>
 
         <h2>Get in touch</h2>
         <p>Beta testers can apply or send playtest notes via the <a href="beta">Beta page</a>. Press and partners can write to <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> or visit the <a href="press">press kit</a>.</p>
@@ -128,6 +132,7 @@
   <footer class="foot foot--page">
     <nav aria-label="Footer">
       <ul class="foot__links">
+        <li><a href="games">Games</a></li>
         <li><a href="beta">Beta</a></li>
         <li><a href="about" aria-current="page">About</a></li>
         <li><a href="press">Press kit</a></li>
