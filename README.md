@@ -69,7 +69,7 @@ Some of the site's background imagery is generated with ChatGPT. It is labelled 
 | --- | --- |
 | `website/assets/img/stars.avif`, `stars.webp` | Star-field picture over the CSS night sky (ChatGPT) |
 | `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim tabletop picture behind the player cards (ChatGPT) |
-| `website/assets/img/games/little-leviathans-*` | Little Leviathans game icon and its share picture (icon made with ChatGPT) |
+| `website/assets/img/games/little-leviathans-icon-*`, `little-leviathans-share.jpg` | Little Leviathans game icon and its first share picture (icon made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
 The intro-screen headset (`src/gate/headset.js`), the dusk horizon scene, and the social banner night sky are drawn in code, not generated. The site is built with AI-assisted development; the owner reviews and is responsible for every change.

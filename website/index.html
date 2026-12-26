@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a956IF2JD4n3mfB3ojFUvlqZbI/PwLRgukc7UHLeFns=' 'sha256-TlfcMxRu2UspRr7tp/uV1MPYT8UmK5ULwPic0lwjUbg=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a956IF2JD4n3mfB3ojFUvlqZbI/PwLRgukc7UHLeFns=' 'sha256-TlfcMxRu2UspRr7tp/uV1MPYT8UmK5ULwPic0lwjUbg=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NorthStar Studioz | VR, Mixed Reality and Android Game Studio</title>
   <meta name="description" content="NorthStar Studioz is an independent game studio in Mumbai making VR and mixed reality games for Meta Quest and calm games for Android.">
@@ -151,7 +151,7 @@
           {
             "@type": "Question",
             "name": "How can press or partners get in touch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Email studioznorthstar@gmail.com. The press kit has a fact sheet, Rollsong trailers, screenshots and logos." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Email studioznorthstar@gmail.com. The press kit has a fact sheet, videos of both games, screenshots and logos." }
           }
         ]
       },
@@ -273,13 +273,50 @@
         <li class="arc__slot"><div class="window window--chip"><span class="label">Android</span><strong>Calm, offline-first games</strong></div></li>
         <li class="arc__slot"><div class="window window--chip"><span class="label">Studio</span><strong>Independent · Mumbai, India</strong></div></li>
       </ul>
-      <p class="hero__hint" aria-hidden="true"><span></span>Scroll to meet the studio</p>
+      <p class="hero__hint" aria-hidden="true"><span></span>Scroll to see our games</p>
+    </section>
+
+    <!-- ===================== A film from each game ===================== -->
+    <section class="zone" id="films" aria-labelledby="films-title">
+      <header class="zone__head">
+        <p class="label">01 · From our games</p>
+        <h2 id="films-title" class="zone__title">One for your phone.<br>One for your hands.</h2>
+      </header>
+      <div class="slots slots--two">
+        <article class="window slot film">
+          <a class="film__stage" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="Little Leviathans, From egg to Guardian" data-game="Little Leviathans">
+            <picture>
+              <source type="image/avif" srcset="assets/img/games/little-leviathans-film-carapax-640.avif 640w, assets/img/games/little-leviathans-film-carapax-960.avif 960w" sizes="(max-width: 860px) 92vw, 560px">
+              <img src="assets/img/games/little-leviathans-film-carapax-960.webp" srcset="assets/img/games/little-leviathans-film-carapax-640.webp 640w, assets/img/games/little-leviathans-film-carapax-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="A baby sea turtle with big amber eyes floats above its open emerald eggshell, on old stone stairs under water.">
+            </picture>
+            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: Little Leviathans, From egg to Guardian</span></span>
+          </a>
+          <span class="slot__id">Android · 52 seconds</span>
+          <h3>Little Leviathans</h3>
+          <p>Something behind the old fountains is warm. A cozy 3D game about raising small sea Guardians, still being built.</p>
+          <a class="film__go" href="little-leviathans">Meet the reef</a>
+        </article>
+        <article class="window slot film">
+          <a class="film__stage" href="https://youtu.be/wtiZQoTONY4" target="_blank" rel="noopener" data-film="wtiZQoTONY4" data-title="Rollsong, V0.2 trailer" data-game="Rollsong">
+            <picture>
+              <source type="image/avif" srcset="assets/img/rollsong/rollsong-rails-768.avif 768w, assets/img/rollsong/rollsong-rails-1280.avif 1280w" sizes="(max-width: 860px) 92vw, 560px">
+              <img src="assets/img/rollsong/rollsong-rails-1280.webp" srcset="assets/img/rollsong/rollsong-rails-768.webp 768w, assets/img/rollsong/rollsong-rails-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 560px" width="1280" height="720" loading="lazy" decoding="async" alt="Two outlined hands above a wooden board with curved brass rails, coloured bells and a rolling steel marble.">
+            </picture>
+            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: Rollsong, V0.2 trailer</span></span>
+          </a>
+          <span class="slot__id">Meta Quest 3 &amp; 3S · 46 seconds</span>
+          <h3>Rollsong</h3>
+          <p>Build a track on your own table with your bare hands, then hear the marble play it. In closed beta now.</p>
+          <a class="film__go" href="rollsong">See Rollsong and its beta</a>
+        </article>
+      </div>
+      <p class="film__note">The videos play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
     </section>
 
     <!-- ===================== Design principles ===================== -->
     <section class="zone" id="play" aria-labelledby="play-title">
       <header class="zone__head">
-        <p class="label">01 · How we make games</p>
+        <p class="label">02 · How we make games</p>
         <h2 id="play-title" class="zone__title">Made for your hands.<br>Played at your pace.</h2>
       </header>
       <div class="monitor">
@@ -346,7 +383,7 @@
     <!-- ===================== Studio ===================== -->
     <section class="zone" id="studio" aria-labelledby="studio-title">
       <header class="zone__head">
-        <p class="label">02 · The studio</p>
+        <p class="label">03 · The studio</p>
         <h2 id="studio-title" class="zone__title">One developer.<br>Two kinds of play.</h2>
       </header>
       <div class="window founder">
@@ -369,7 +406,7 @@
     <!-- ===================== FAQ ===================== -->
     <section class="zone" id="faq" aria-labelledby="faq-title">
       <header class="zone__head">
-        <p class="label">03 · Questions</p>
+        <p class="label">04 · Questions</p>
         <h2 id="faq-title" class="zone__title">Quick answers.</h2>
       </header>
       <div class="faq">
@@ -387,14 +424,14 @@
         </article>
         <article class="window faq__item">
           <h3>How can press or partners get in touch?</h3>
-          <p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, Rollsong trailers, screenshots and logos.</p>
+          <p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, videos of both games, screenshots and logos.</p>
         </article>
       </div>
     </section>
 
     <!-- ===================== Contact ===================== -->
     <section class="zone zone--contact" id="contact" aria-labelledby="contact-title">
-      <p class="label">04 · Contact</p>
+      <p class="label">05 · Contact</p>
       <h2 id="contact-title" class="contact__title">Inbox open.</h2>
       <p class="contact__lede">Press, partnerships or questions about our VR and Android games:</p>
       <a class="btn btn--big btn--ghost" href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>

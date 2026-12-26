@@ -463,6 +463,20 @@ function initReel(reel) {
   }, { threshold: [0, 0.6] }).observe(reel);
 }
 
+/* ---------- Films from a game: YouTube is asked for nothing until the visitor presses play ----------
+   Without JavaScript, or in a new tab, the same link opens the video on YouTube. */
+document.querySelectorAll('a[data-film]').forEach((link) => link.addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const player = document.createElement('iframe');
+  player.className = 'film__stage';
+  player.title = link.dataset.title;
+  player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.film}?autoplay=1&playsinline=1&rel=0`;
+  link.replaceWith(player);
+  player.focus();
+}));
+
 /* ---------- Ambient building blocks and rocket (decorative, loaded last) ---------- */
 const blocksCanvas = document.querySelector('.env__blocks');
 if (blocksCanvas && !calm()) {
@@ -638,7 +652,7 @@ function startSteps() {
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section.zone[id]').forEach((section) => seen.observe(section));
   }
-  document.querySelectorAll('a[href^="https://youtu.be/"]').forEach((a) => a.addEventListener('click', () => track('Trailer Opened', { game: 'Rollsong' })));
+  document.querySelectorAll('a[href^="https://youtu.be/"]').forEach((a) => a.addEventListener('click', () => track('Trailer Opened', { game: a.dataset.game || 'Rollsong', video: a.pathname.slice(1) })));
   document.querySelector('[data-group-link]')?.addEventListener('click', () => track('Group Link Opened'));
   document.querySelector('[data-rollsong-chime]')?.addEventListener('click', () => track('Chime Played'));
   for (const form of ['apply', 'feedback']) {
