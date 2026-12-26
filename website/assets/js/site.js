@@ -639,6 +639,7 @@ function startSteps() {
     document.querySelectorAll('main section.zone[id]').forEach((section) => seen.observe(section));
   }
   document.querySelectorAll('a[href^="https://youtu.be/"]').forEach((a) => a.addEventListener('click', () => track('Trailer Opened', { game: 'Rollsong' })));
+  document.querySelector('[data-group-link]')?.addEventListener('click', () => track('Group Link Opened'));
   document.querySelector('[data-rollsong-chime]')?.addEventListener('click', () => track('Chime Played'));
   for (const form of ['apply', 'feedback']) {
     document.getElementById(`beta-${form}-form`)?.addEventListener('input', () => track('Beta Form Started', { form }), { once: true });

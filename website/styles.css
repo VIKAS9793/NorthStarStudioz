@@ -1294,6 +1294,7 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 .title-card h2 a:focus-visible::after { outline: 2px solid var(--sun); outline-offset: -4px; }
 .title-card__text, .title-card__go { grid-column: 1 / -1; }
 .title-card__text strong { display: block; margin-bottom: 6px; color: var(--bone); }
+.title-card__text a { position: relative; z-index: 2; color: var(--sun); } /* its own link, above the card's */
 .title-card__go { display: inline-flex; align-items: center; gap: 8px; font: 600 0.78rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); }
 .title-card__go svg { transition: transform 0.3s var(--spring); }
 @media (hover: hover) and (pointer: fine) { .title-card:hover .title-card__go svg { transform: translateX(5px); } }
@@ -1321,6 +1322,27 @@ main { position: relative; z-index: 1; padding-bottom: 120px; }
 .ask__answers .btn { flex: 1 1 220px; line-height: 1.25; padding-block: 12px; }
 .ask__reply { display: grid; gap: 8px; }
 .ask__note { font-size: 0.92rem; color: var(--dim); }
+
+/* The way in for first players: the steps to the release and one button to the group. */
+.join { margin-top: 56px; }
+.tale a.btn:not(.btn--ghost) { color: #1a0d06; }
+.join__title { font: 700 clamp(1.8rem, 1.1rem + 2.4vw, 2.8rem)/1.02 var(--font-display); font-stretch: 80%; text-transform: uppercase; text-wrap: balance; color: var(--bone); }
+.join h4 { margin: 10px 0 0; font: 700 1.2rem/1.15 var(--font-display); font-stretch: 85%; text-transform: uppercase; color: var(--bone); }
+.join .btn { justify-self: start; margin-top: 10px; }
+.steps { counter-reset: step; }
+.steps li { position: relative; display: grid; gap: 6px; counter-increment: step; padding: 3px 0 24px 52px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 1px solid var(--edge-strong); font: 700 1rem/1 var(--font-display); color: var(--bone);
+}
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 1px; background: var(--edge-strong); }
+.steps li:has(.steps__here)::before { background: var(--sun); border-color: var(--sun); color: #1a0d06; }
+.steps strong { color: var(--bone); }
+.steps__here {
+  justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--sun); color: #1a0d06;
+  font: 700 0.72rem/1.2 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
+}
 
 /* Little Leviathans: the night sky becomes deep water with light from above. */
 .env--sea .env__sky {

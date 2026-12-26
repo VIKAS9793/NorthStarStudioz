@@ -69,7 +69,7 @@
           {
             "@type": "Question",
             "name": "When can I play it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It has no release date yet. When there is a public test or a date, this page will say so." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It has no release date yet. The steps on the way there are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens." }
           },
           {
             "@type": "Question",
@@ -215,11 +215,46 @@
           <button type="button" class="btn btn--ghost" data-answer="no">No, it’s just another aquarium story</button>
         </div>
         <div class="ask__reply" role="status" data-ask-reply>
-          <p data-reply="yes" hidden>Then someone small is waiting to meet you. There is no date yet. When there is one, this page will say so.</p>
+          <p data-reply="yes" hidden>Then someone small is waiting to meet you. <a href="#join">Here is how to be asked first</a>.</p>
           <p data-reply="no" hidden>Fair enough, and thank you for being honest. If something would change your mind, <a href="./#contact">tell us</a>.</p>
           <p class="ask__note" data-note="ask" hidden>Your answer is only on this device. If you want it counted, choose Allow in the analytics box.</p>
           <p class="ask__note" data-note="off" hidden>Your answer stays on this device, because analytics are off. <a href="privacy#analytics">Change that</a></p>
           <p class="ask__note" data-note="sent" hidden>Your answer is sent without your name or email.</p>
+        </div>
+      </div>
+
+      <!-- The one way in for first players -->
+      <div class="join" id="join" role="group" aria-labelledby="join-title">
+        <div class="window tale">
+          <h3 id="join-title" class="join__title">Help us wake the reef.</h3>
+          <p>We are looking for people who would truly enjoy a calm reef game. When the first test opens, we hope you will play it on your own Android phone and tell us honestly what felt good and what did not. There is nothing to download yet, so our Google Group is where you will hear from us first.</p>
+
+          <h4>How it goes from here</h4>
+          <!-- To move the mark: cut the whole "steps__here" line and paste it under the title of the step you are on. -->
+          <ol class="steps">
+            <li>
+              <strong>We build the first part of the story.</strong>
+              <span class="steps__here">We are here</span>
+              <p>We test it on our own phone as we go.</p>
+            </li>
+            <li>
+              <strong>The first part is finished.</strong>
+              <p>All of its Guardians are in.</p>
+            </li>
+            <li>
+              <strong>A closed test opens on Google Play.</strong>
+              <p>We ask people in the group first and post the invitation there. Before we can release the game, Google needs testers who stay in the test for at least 14 days in a row, so say yes to the test only if that suits you.</p>
+            </li>
+            <li>
+              <strong>The game is released on Google Play.</strong>
+            </li>
+          </ol>
+
+          <h4>What you will hear from us</h4>
+          <p>We post in the group when a step begins or when something is worth showing. If a step takes longer, we say so there. You see no date here because we would rather name the step we are on than guess a day.</p>
+
+          <a class="btn btn--big" href="https://groups.google.com/g/little-leviathans/about" target="_blank" rel="noopener noreferrer" data-group-link>Show your interest here<span class="sr-only"> (opens our Google Group in a new tab)</span></a>
+          <p class="ask__note">The button opens our Google Group. Joining it is free and commits you to nothing. It is not a promise of a place in the test, and you can leave at any time. You need a Google account: sign in on the group’s page first, then join. <a href="privacy#group">What others in the group can see</a></p>
         </div>
       </div>
     </section>
@@ -261,7 +296,7 @@
         </article>
         <article class="window faq__item">
           <h3>When can I play it?</h3>
-          <p>It has no release date yet. When there is a public test or a date, this page will say so.</p>
+          <p>It has no release date yet. <a href="#join">The steps on the way there</a> are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens.</p>
         </article>
         <article class="window faq__item">
           <h3>Do I need to be online?</h3>
