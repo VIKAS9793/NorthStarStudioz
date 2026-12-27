@@ -1,4 +1,4 @@
-// NorthStar Studioz — intro gate headset.
+// NorthStar Studioz — the live 3D headset on the Rollsong page.
 // A procedural VR headset (no model download) rendered with three.js.
 // Bundled by `npm run build` into website/assets/js/gate-3d.js.
 
@@ -14,9 +14,7 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const easeOutBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
-const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
-const easeInCubic = (t) => t * t * t;
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 
 // ---- Geometry helpers -------------------------------------------------
@@ -153,7 +151,7 @@ function buildHeadset() {
   return { group: g, glass };
 }
 
-export function createGate(canvas) {
+export function createHeadset(canvas) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -176,8 +174,8 @@ export function createGate(canvas) {
   camera.lookAt(0, 0, 0);
 
   const key = new DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
-  const rimC = new PointLight(0x3be3ff, 26, 12); rimC.position.set(-3.2, 1.2, -2.5); scene.add(rimC);
-  const rimV = new PointLight(0x8b6cff, 22, 12); rimV.position.set(3.4, -0.8, -2.2); scene.add(rimV);
+  const rimC = new PointLight(0x5f93ff, 26, 12); rimC.position.set(-3.2, 1.2, -2.5); scene.add(rimC);
+  const rimV = new PointLight(0xffb45e, 26, 12); rimV.position.set(3.4, -0.8, -2.2); scene.add(rimV);
 
   const { group: headset, glass } = buildHeadset();
   // The visor reflects its own environment: a black room lit only by a few
@@ -192,8 +190,8 @@ export function createGate(canvas) {
     glassRoom.add(m);
   };
   strip(5, 0.7, 2.4, 2.4, 2.6, 0, 4.2, 2.5);        // soft white key above
-  strip(0.45, 5, 0.7, 2.6, 3.0, -4.2, 0.8, 2.8);    // cyan, left
-  strip(0.45, 5, 1.8, 1.4, 3.0, 4.2, 0.4, 2.8);     // violet, right
+  strip(0.45, 5, 0.8, 1.4, 3.0, -4.2, 0.8, 2.8);    // blue, left
+  strip(0.45, 5, 3.0, 1.9, 0.9, 4.2, 0.4, 2.8);     // brass, right
   strip(6, 0.35, 2.2, 0.8, 0.35, 0, -3.4, 3.2);     // ember line, low
   const glassEnv = pmrem.fromScene(glassRoom, 0.03).texture;
   glassRoom.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
@@ -256,7 +254,6 @@ export function createGate(canvas) {
 
   let t0 = performance.now();
   let last = t0;
-  let exit = null; // { start, from, to, resolve }
 
   function frame(now) {
     const t = (now - t0) / 1000;
@@ -265,54 +262,38 @@ export function createGate(canvas) {
     // Frame-rate independent smoothing: responsive, but never jittery.
     const follow = 1 - Math.exp(-dt * 9);
 
-    if (!exit) {
-      // Entrance: spin in two full turns and settle, then track the cursor.
-      const k = clamp01((t - 0.2) / 1.6);
-      rig.scale.setScalar(Math.max(easeOutBack(clamp01((t - 0.2) / 1.1)), 0.0001));
-      headset.rotation.y = -Math.PI * 4 * (1 - easeOutCubic(k));
-      rig.position.y = Math.sin(t * 1.3) * 0.05;
-      rig.quaternion.slerp(aim(), follow);
-    } else {
-      const e = (now - exit.start) / 1000;
-      const spin = easeInOutCubic(clamp01(e / 0.5));
-      headset.rotation.y = exit.from + (exit.to - exit.from) * spin;
-      rig.quaternion.slerp(facing, follow);
-      const dolly = easeInCubic(clamp01((e - 0.3) / 0.4));
-      camera.position.z = CAM_Z - dolly * (CAM_Z - 1.15);
-      camera.position.y = 0.25 * (1 - dolly);
-      camera.lookAt(0, 0, 0);
-      glass.emissiveIntensity = dolly * 3.2;
-      if (e >= 0.7 && exit.resolve) { exit.resolve(); exit.resolve = null; }
-    }
+    // Entrance: spin in two full turns and settle, then track the cursor.
+    const k = clamp01((t - 0.2) / 1.6);
+    rig.scale.setScalar(Math.max(easeOutBack(clamp01((t - 0.2) / 1.1)), 0.0001));
+    headset.rotation.y = -Math.PI * 4 * (1 - easeOutCubic(k));
+    rig.position.y = Math.sin(t * 1.3) * 0.05;
+    rig.quaternion.slerp(aim(), follow);
     renderer.render(scene, camera);
   }
   // Compile every shader before the first frame. With KHR_parallel_shader_compile
   // this happens off the main thread, so the page stays responsive; the headset
   // starts its entrance only once it can render without a hitch.
   let started = false;
+  let running = true;
   let disposed = false;
   const ready = (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve())
     .catch(() => {})
     .then(() => {
       if (disposed) return false;
       t0 = last = performance.now();
-      renderer.setAnimationLoop(frame);
       started = true;
+      if (running) renderer.setAnimationLoop(frame);
       return true;
     });
 
   return {
-    /** Spin the headset to face the viewer, then fly through its lens. */
+    /** Resolves to true once every shader is compiled and the first frame can be drawn. */
     ready,
-    exit() {
-      if (!started) return Promise.resolve(); // not on screen yet: nothing to animate
-      return new Promise((resolve) => {
-        const from = headset.rotation.y;
-        const to = Math.ceil((from + Math.PI * 2.5) / (Math.PI * 2)) * Math.PI * 2;
-        exit = { start: performance.now(), from, to, resolve };
-        // Resolve even if frames stall (background tab, slow GPU).
-        setTimeout(() => { if (exit.resolve) { exit.resolve(); exit.resolve = null; } }, 900);
-      });
+    /** Draw only while the headset is on screen. */
+    run(on) {
+      if (on === running) return;
+      running = on;
+      if (started && !disposed) { last = performance.now(); renderer.setAnimationLoop(on ? frame : null); }
     },
     dispose() {
       disposed = true;

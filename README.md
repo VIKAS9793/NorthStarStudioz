@@ -45,12 +45,13 @@ The website in [`website/`](website/) is plain HTML and CSS. It uses no framewor
 
 | Path | Purpose |
 | --- | --- |
-| `website/index.html` | Home page, about the studio only, including the intro screen |
-| `website/games.html` | Explore page: one card per game, each opening its own page |
+| `website/index.html` | Home page: the studio, a full-screen scene from each game, and contact |
+| `website/games.html` | Games page: both games side by side, each opening its own page |
 | `website/rollsong.html`, `little-leviathans.html` | One page per game |
 | `website/beta.html` | Rollsong closed beta: application and feedback forms |
-| `website/styles.css` | All styles: self-hosted fonts, design tokens and animations |
-| `website/assets/js/site.js` | Header, menu, scroll reveals and intro controller |
+| `website/styles.css` | Styles for every page: self-hosted fonts, design tokens, one theme per game, and animations |
+| `website/beta.css` | Extra styles for the beta page's forms and tables |
+| `website/assets/js/site.js` | Header, menu, scroll reveals, background loops, the film player and opt-in analytics |
 | `website/assets/js/gate-3d.js` | Generated 3D headset bundle. Do not edit by hand. |
 | `src/gate/headset.js` | Source for the 3D headset (three.js) |
 | `website/_headers` | HTTP security and caching headers (Cloudflare Pages) |
@@ -59,7 +60,7 @@ The website in [`website/`](website/) is plain HTML and CSS. It uses no framewor
 
 ### Quiet motion
 
-A **Quiet** switch (header on wide screens, footer everywhere) turns all movement off: the landing letters, parallax, the reticle, the falling blocks and the intro. The choice is kept in this browser (`localStorage`, key `ns-quiet-motion`) and sent nowhere. The system's reduced-motion setting does the same without needing the switch. Hover effects apply only on devices that really hover, so touch screens never get a stuck hover state.
+A **Quiet** switch (header on wide screens, footer everywhere) turns all movement off: the opening sequences, scroll reveals, parallax, background loops, the turning headset and page transitions. The choice is kept in this browser (`localStorage`, key `ns-quiet-motion`) and sent nowhere. The system's reduced-motion setting does the same without needing the switch. Hover effects apply only on devices that really hover, so touch screens never get a stuck hover state.
 
 ### AI-generated assets
 
@@ -67,12 +68,16 @@ Some of the site's background imagery is generated with ChatGPT. It is labelled 
 
 | Asset | Where it is used |
 | --- | --- |
-| `website/assets/img/stars.avif`, `stars.webp` | Star-field picture over the CSS night sky (ChatGPT) |
-| `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim tabletop picture behind the player cards (ChatGPT) |
+| `website/assets/img/stars.avif`, `stars.webp` | Star-field picture (ChatGPT). No page uses it at the moment |
+| `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim room behind "Three kinds of Quest player" on the Rollsong page (ChatGPT) |
 | `website/assets/img/games/little-leviathans-icon-*`, `little-leviathans-share.jpg` | Little Leviathans game icon and its first share picture (icon made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
-The intro-screen headset (`src/gate/headset.js`), the dusk horizon scene, and the social banner night sky are drawn in code, not generated. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
+The headset on the Rollsong page (`src/gate/headset.js`) and the social banner night sky are drawn in code, not generated.
+
+The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
+
+Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body text uses Instrument Sans. All three are under the SIL Open Font License and are served from `website/assets/fonts/`. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
 
 ### Local development
 

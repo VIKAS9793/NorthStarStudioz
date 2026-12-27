@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Little Leviathans | A Cozy 3D Reef Game for Android</title>
   <meta name="description" content="Seven sea Guardians fell asleep and their reef went quiet. One egg is still warm. See two short films from a cozy 3D game for Android, in development.">
   <link rel="canonical" href="https://northstarstudioz.space/little-leviathans">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
-  <link rel="preload" href="assets/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/games/little-leviathans-film-carapax-640.avif 640w, assets/img/games/little-leviathans-film-carapax-960.avif 960w" imagesizes="(max-width: 640px) 88vw, (max-width: 999px) 92vw, 620px" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/js/site.js"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -122,139 +122,92 @@
   }
   </script>
 </head>
-<body>
+<body class="w-reef">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="env env--static env--sea" aria-hidden="true">
-    <div class="env__layer env__layer--sky"><div class="env__sky"></div></div>
-    <div class="env__vignette"></div>
-  </div>
-  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="assets/brand/logo-96.webp" width="32" height="32" alt="">
-      <span>NorthStar <b>Studioz</b></span>
-    </a>
-    <div class="status">
-      <button class="status__item status__toggle status__quiet" type="button" aria-pressed="false" data-quiet>Quiet</button>
-      <span class="status__item status__clock" data-clock aria-hidden="true">--:--</span>
-    </div>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/brand/wordmark.svg" width="158" height="36" alt="NorthStar Studioz"></a>
+    <nav class="links" aria-label="Main">
+      <a href="games" aria-current="true">Games</a>
+      <a href="about">Studio</a>
+      <a href="press">Press</a>
+      <a href="./#contact">Contact</a>
+      <button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button>
+    </nav>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" data-menu>Menu<i aria-hidden="true"></i></button>
   </header>
 
   <main id="main">
-    <!-- ===================== Hero: the first film ===================== -->
-    <section class="hero hero--game hero--film" id="top" aria-labelledby="game-title">
-      <div class="hero__copy">
-        <a class="backlink" href="games">All games</a>
-        <p class="hero__id"><img class="game-icon game-icon--little-leviathans" src="assets/img/games/little-leviathans-icon-160.webp" width="160" height="160" alt="Little Leviathans game icon" decoding="async"><span class="tag"><span class="tag__led"></span>In development · Android</span></p>
-        <h1 id="game-title" class="rs-title">Little Leviathans</h1>
-        <p class="rs-tagline">Raise them small. Awaken the unknown.</p>
-        <div class="film film--hero">
-          <a class="film__stage" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="From egg to Guardian" data-game="Little Leviathans">
-            <picture>
-              <source type="image/avif" srcset="assets/img/games/little-leviathans-film-carapax-640.avif 640w, assets/img/games/little-leviathans-film-carapax-960.avif 960w" sizes="(max-width: 640px) 88vw, (max-width: 999px) 92vw, 620px">
-              <img src="assets/img/games/little-leviathans-film-carapax-960.webp" srcset="assets/img/games/little-leviathans-film-carapax-640.webp 640w, assets/img/games/little-leviathans-film-carapax-960.webp 960w" sizes="(max-width: 640px) 88vw, (max-width: 999px) 92vw, 620px" width="960" height="540" fetchpriority="high" decoding="async" alt="A baby sea turtle with big amber eyes floats above its open emerald eggshell, on old stone stairs under water.">
-            </picture>
-            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: From egg to Guardian</span></span>
-          </a>
-          <p class="film__cap"><strong>Something behind the old fountains is warm.</strong> 52 seconds, recorded in the game on a phone.</p>
-        </div>
-        <p class="hero__lede">A cozy 3D game about seven sea Guardians who fell asleep, the reef that went quiet without them, and one egg that is still warm.</p>
-        <div class="hero__cta">
+    <!-- ===================== Cover ===================== -->
+    <section class="cover cover--reef" id="top" aria-labelledby="game-title">
+      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-night-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-night-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
+      <div class="cover__name">
+        <h1 id="game-title" class="cover__title"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="908" height="74" alt="Little Leviathans"></h1>
+        <p class="cover__tag">Raise them small. Awaken the unknown.</p>
+        <p class="lede">A cozy 3D game about seven sea Guardians who fell asleep, the reef that went quiet without them, and one egg that is still warm.</p>
+        <div class="acts">
+          <a class="play" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="From egg to Guardian" data-game="Little Leviathans"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the first film<span class="sr-only">: From egg to Guardian</span><small>52 seconds, recorded in the game on a phone</small></span></a>
           <a class="btn btn--ghost" href="#ask">Would you play it?</a>
         </div>
+        <p class="meta">In development · Android</p>
       </div>
     </section>
 
-    <!-- ===================== The second film ===================== -->
-    <section class="zone" id="night" aria-labelledby="night-title">
-      <header class="zone__head">
-        <p class="label">01 · After dark</p>
-        <h2 id="night-title" class="zone__title">When the light goes,<br>the reef makes its own.</h2>
-      </header>
-      <article class="window slot film film--wide">
-          <a class="film__stage" href="https://youtu.be/d7XZHyZlCHA" target="_blank" rel="noopener" data-film="d7XZHyZlCHA" data-title="The reef at night" data-game="Little Leviathans">
-            <img src="assets/img/games/little-leviathans-film-night-960.webp" srcset="assets/img/games/little-leviathans-film-night-640.webp 640w, assets/img/games/little-leviathans-film-night-960.webp 960w" sizes="(max-width: 980px) 92vw, 930px" width="960" height="540" loading="lazy" decoding="async" alt="A small green sea dragon drifts through dark water above glowing pink coral.">
-            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: The reef at night</span></span>
-          </a>
-          <span class="slot__id">48 seconds</span>
-          <h3>The reef at night</h3>
-          <p>Every stone, leaf and fin in its own colour. And someone small who is still awake.</p>
-      </article>
-      <p class="film__note">The videos play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
-      <a class="onward" href="#story">But why was the reef so quiet?</a>
+    <!-- ===================== After dark ===================== -->
+    <section class="dark" id="night" aria-labelledby="night-title">
+      <div class="art drift"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-coral-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-coral-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-coral-1280.avif 1280w, assets/img/scenes/reef-coral-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-coral-1280.webp" srcset="assets/img/scenes/reef-coral-1280.webp 1280w, assets/img/scenes/reef-coral-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Tall pink coral glows on the sea floor at night while a small green sea dragon swims past, with an old stone temple lit behind." loading="lazy" decoding="async"></picture></div>
+      <div class="wrap">
+        <h2 id="night-title" class="display" data-rise>When the light goes,<br>the reef makes its own.</h2>
+        <p class="lede">Every stone, leaf and fin in its own colour. And someone small who is still awake.</p>
+        <a class="play" href="https://youtu.be/d7XZHyZlCHA" target="_blank" rel="noopener" data-film="d7XZHyZlCHA" data-title="The reef at night" data-game="Little Leviathans"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the second film<span class="sr-only">: The reef at night</span><small>The reef at night · 48 seconds</small></span></a>
+        <p class="note">The films play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
+      </div>
     </section>
 
     <!-- ===================== The story ===================== -->
-    <section class="zone" id="story" aria-labelledby="story-title">
-      <header class="zone__head">
-        <p class="label">02 · The story</p>
-        <h2 id="story-title" class="zone__title">One egg<br>is still warm.</h2>
-      </header>
-      <div class="window tale">
-        <p>This reef used to sing. Seven Guardians swam above it, and each one cared for something the sea could not do without. One kept the sunlight. One kept the currents. One kept the tides.</p>
-        <p>Then their song grew faint. One by one they curled back into their eggs, each in the corner of the reef it had cared for. The coral turned pale. The water went still.</p>
-        <p>The last one awake was a golden dragon. It watched over the others for as long as it could. Then it closed its eyes too.</p>
-        <p class="tale__end">Its egg is still warm. That is where you come in.</p>
+    <section class="tale" id="story" aria-labelledby="story-title">
+      <div class="tale__sky drift"><picture><source type="image/avif" srcset="assets/img/scenes/reef-manta-1280.avif 1280w, assets/img/scenes/reef-manta-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-manta-1280.webp" srcset="assets/img/scenes/reef-manta-1280.webp 1280w, assets/img/scenes/reef-manta-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="A blue manta ray with patterned wings glides through dark water, high above old stone arches." loading="lazy" decoding="async"></picture></div>
+      <div class="wrap">
+        <h2 id="story-title" class="display">One egg<br>is still warm.</h2>
+        <div class="tale__text">
+          <p class="lit" data-lit>This reef used to sing. Seven Guardians swam above it, and each one cared for something the sea could not do without. One kept the sunlight. One kept the currents. One kept the tides.</p>
+<p class="lit" data-lit>Then their song grew faint. One by one they curled back into their eggs, each in the corner of the reef it had cared for. The coral turned pale. The water went still.</p>
+<p class="lit" data-lit>The last one awake was a golden dragon. It watched over the others for as long as it could. Then it closed its eyes too.</p>
+<p class="lit" data-lit>Its egg is still warm. That is where you come in.</p>
+        </div>
       </div>
     </section>
 
     <!-- ===================== What you do ===================== -->
-    <section class="zone" id="play" aria-labelledby="play-title">
-      <header class="zone__head">
-        <p class="label">03 · What you do</p>
-        <h2 id="play-title" class="zone__title">Care first.<br>The reef answers.</h2>
-      </header>
-      <div class="slots slots--two">
-        <article class="window slot">
-          <img class="slot__pic" src="assets/img/games/little-leviathans-play-hatch-960.webp" srcset="assets/img/games/little-leviathans-play-hatch-640.webp 640w, assets/img/games/little-leviathans-play-hatch-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="An emerald egg on stone stairs. Bright cracks run across its shell.">
-          <span class="slot__id">Hatch</span>
-          <h3>Tap the warm egg</h3>
-          <p>It cracks, and someone small looks up at you. From that day on, it follows you.</p>
-        </article>
-        <article class="window slot">
-          <img class="slot__pic" src="assets/img/games/little-leviathans-play-tend-960.webp" srcset="assets/img/games/little-leviathans-play-tend-640.webp 640w, assets/img/games/little-leviathans-play-tend-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="Five dark stones sit in a row of old shell-shaped stone fountains on the sand.">
-          <span class="slot__id">Tend</span>
-          <h3>Use your hands</h3>
-          <p>Brush the silt from the coral. Set the kelp upright again. Roll the stones out of the fountains. When a corner of the reef can breathe, an egg appears there.</p>
-        </article>
-        <article class="window slot">
-          <img class="slot__pic" src="assets/img/games/little-leviathans-play-raise-960.webp" srcset="assets/img/games/little-leviathans-play-raise-640.webp 640w, assets/img/games/little-leviathans-play-raise-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="The baby sea turtle up close, smiling, with big amber eyes and patterned flippers.">
-          <span class="slot__id">Raise</span>
-          <h3>Let it take its time</h3>
-          <p>Feed it when it is hungry, then go and live your day. It is in no hurry, and you do not have to be either.</p>
-        </article>
-        <article class="window slot">
-          <img class="slot__pic" src="assets/img/games/little-leviathans-play-wake-960.webp" srcset="assets/img/games/little-leviathans-play-wake-640.webp 640w, assets/img/games/little-leviathans-play-wake-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="The same turtle, now large and old, swims towards you through a softly glowing reef.">
-          <span class="slot__id">Wake</span>
-          <h3>Watch a corner come back</h3>
-          <p>A grown Guardian wakes, and its part of the reef wakes with it. Light returns to the arches. The grass starts to sway.</p>
-        </article>
+    <section class="bay" id="play" aria-labelledby="play-title">
+      <div class="wrap">
+        <h2 id="play-title" class="display care__head" data-rise>Care first.<br>The reef answers.</h2>
+        <ol class="care">
+          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-hatching-1280.avif 1280w, assets/img/scenes/reef-hatching-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 62vw"><img src="assets/img/scenes/reef-hatching-1280.webp" srcset="assets/img/scenes/reef-hatching-1280.webp 1280w, assets/img/scenes/reef-hatching-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 62vw" width="1280" height="720" alt="Light bursts from an emerald egg on stone stairs, the shell flies apart and a tiny sea turtle floats out with its eyes closed." loading="lazy" decoding="async"></picture></div><p class="care__verb">Hatch</p><h3>Tap the warm egg</h3><p>It cracks, and someone small looks up at you. From that day on, it follows you.</p></li>
+          <li data-rise><div class="care__pic"><img src="assets/img/games/little-leviathans-play-tend-960.webp" srcset="assets/img/games/little-leviathans-play-tend-640.webp 640w, assets/img/games/little-leviathans-play-tend-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="540" loading="lazy" decoding="async" alt="Five dark stones sit in a row of old shell-shaped stone fountains on the sand."></div><p class="care__verb">Tend</p><h3>Use your hands</h3><p>Brush the silt from the coral. Set the kelp upright again. Roll the stones out of the fountains. When a corner of the reef can breathe, an egg appears there.</p></li>
+          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-young-1280.avif 1280w, assets/img/scenes/reef-carapax-young-1920.avif 1920w" sizes="(max-width: 899px) 180vw, 75vw"><img src="assets/img/scenes/reef-carapax-young-1280.webp" srcset="assets/img/scenes/reef-carapax-young-1280.webp 1280w, assets/img/scenes/reef-carapax-young-1920.webp 1920w" sizes="(max-width: 899px) 180vw, 75vw" width="1280" height="720" alt="The baby sea turtle up close, smiling, with big amber eyes and patterned flippers." loading="lazy" decoding="async"></picture></div><p class="care__verb">Raise</p><h3>Let it take its time</h3><p>Feed it when it is hungry, then go and live your day. It is in no hurry, and you do not have to be either.</p></li>
+          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-wake-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 60vw"><img src="assets/img/scenes/reef-wake-1280.webp" srcset="assets/img/scenes/reef-wake-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" width="1280" height="720" alt="The same turtle, now large and old, glows green as it swims up over the reef, with a golden fish and a small golden dragon close by." loading="lazy" decoding="async"></picture></div><p class="care__verb">Wake</p><h3>Watch a corner come back</h3><p>A grown Guardian wakes, and its part of the reef wakes with it. Light returns to the arches. The grass starts to sway.</p></li>
+        </ol>
       </div>
-      <a class="onward" href="#seven">Who is in the next egg?</a>
     </section>
 
     <!-- ===================== The seven ===================== -->
-    <section class="zone" id="seven" aria-labelledby="seven-title">
-      <header class="zone__head">
-        <p class="label">04 · The seven</p>
-        <h2 id="seven-title" class="zone__title">You will learn<br>who is who.</h2>
-      </header>
-      <div class="window tale">
-        <p>One peeks out from behind the kelp, then folds its wings over its face. One naps in the same spot every day. One collects small shells and holds them up for you to see. One hums back when you tap.</p>
-        <p class="tale__end">You can meet Carapax in <a href="#top">the first film</a>. The others would rather introduce themselves.</p>
+    <section class="seven" id="seven" aria-labelledby="seven-title">
+      <div class="art drift"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-grown-1280.avif 1280w, assets/img/scenes/reef-carapax-grown-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-carapax-grown-1280.webp" srcset="assets/img/scenes/reef-carapax-grown-1280.webp 1280w, assets/img/scenes/reef-carapax-grown-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Daylight in the reef: a large sea turtle, a golden fish and a small golden dragon among kelp and old stone arches." loading="lazy" decoding="async"></picture></div>
+      <div class="wrap">
+        <div class="seven__copy">
+          <h2 id="seven-title" class="display" data-rise>You will learn<br>who is who.</h2>
+          <p>One peeks out from behind the kelp, then folds its wings over its face. One naps in the same spot every day. One collects small shells and holds them up for you to see. One hums back when you tap.</p>
+<p>You can meet Carapax in <a href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="From egg to Guardian" data-game="Little Leviathans">the first film</a>. The others would rather introduce themselves.</p>
+        </div>
       </div>
-      <a class="onward" href="#ask">Sounds like a game you already know?</a>
     </section>
 
     <!-- ===================== One question, answered by the visitor ===================== -->
-    <section class="zone" id="ask" aria-labelledby="ask-title">
-      <header class="zone__head">
-        <p class="label">05 · Your turn</p>
-        <h2 id="ask-title" class="zone__title">Just another<br>aquarium?</h2>
-      </header>
-      <div class="window tale ask" data-ask="little-leviathans">
+    <section class="ask" id="ask" aria-labelledby="ask-title">
+      <div class="wrap ask__grid">
+        <h2 id="ask-title" class="display" data-rise>Just another<br>aquarium?</h2>
+        <div class="ask__body" data-ask="little-leviathans">
         <p>Fair question. Here is what you will not find in it:</p>
         <ul class="ask__list">
           <li>A fish that died because you went to sleep.</li>
@@ -263,7 +216,7 @@
           <li>A Guardian egg with a price on it.</li>
         </ul>
         <p>We could tell you it feels different. We would rather let you decide.</p>
-        <p class="tale__end" id="ask-question">Would you like to play this game?</p>
+        <p class="title ask__q" id="ask-question">Would you like to play this game?</p>
         <div class="ask__answers" role="group" aria-labelledby="ask-question" data-ask-answers hidden>
           <button type="button" class="btn btn--ghost" data-answer="yes">Yes, I would</button>
           <button type="button" class="btn btn--ghost" data-answer="no">No, it’s just another aquarium story</button>
@@ -275,15 +228,20 @@
           <p class="ask__note" data-note="off" hidden>Your answer stays on this device, because analytics are off. <a href="privacy#analytics">Change that</a></p>
           <p class="ask__note" data-note="sent" hidden>Your answer is sent without your name or email.</p>
         </div>
+        </div>
       </div>
 
       <!-- The one way in for first players -->
       <div class="join" id="join" role="group" aria-labelledby="join-title">
-        <div class="window tale">
-          <h3 id="join-title" class="join__title">Help us wake the reef.</h3>
-          <p>We are looking for people who would truly enjoy a calm reef game. When the first test opens, we hope you will play it on your own Android phone and tell us honestly what felt good and what did not. There is nothing to download yet, so our Google Group is where you will hear from us first.</p>
-
-          <h4>How it goes from here</h4>
+        <div class="wrap join__grid">
+          <div class="join__intro">
+            <h3 id="join-title" class="display">Help us wake the reef.</h3>
+            <p class="lede">We are looking for people who would truly enjoy a calm reef game. When the first test opens, we hope you will play it on your own Android phone and tell us honestly what felt good and what did not. There is nothing to download yet, so our Google Group is where you will hear from us first.</p>
+            <a class="btn" href="https://groups.google.com/g/little-leviathans/about" target="_blank" rel="noopener noreferrer" data-group-link>Show your interest here<span class="sr-only"> (opens our Google Group in a new tab)</span></a>
+            <p class="ask__note">The button opens our Google Group. Joining it is free and commits you to nothing. It is not a promise of a place in the test, and you can leave at any time. You need a Google account: sign in on the group’s page first, then join. <a href="privacy#group">What others in the group can see</a></p>
+          </div>
+          <div class="join__side">
+            <h4>How it goes from here</h4>
           <!-- To move the mark: cut the whole "steps__here" line and paste it under the title of the step you are on. -->
           <ol class="steps">
             <li>
@@ -303,104 +261,71 @@
               <strong>The game is released on Google Play.</strong>
             </li>
           </ol>
-
-          <h4>What you will hear from us</h4>
-          <p>We post in the group when a step begins or when something is worth showing. If a step takes longer, we say so there. You see no date here because we would rather name the step we are on than guess a day.</p>
-
-          <a class="btn btn--big" href="https://groups.google.com/g/little-leviathans/about" target="_blank" rel="noopener noreferrer" data-group-link>Show your interest here<span class="sr-only"> (opens our Google Group in a new tab)</span></a>
-          <p class="ask__note">The button opens our Google Group. Joining it is free and commits you to nothing. It is not a promise of a place in the test, and you can leave at any time. You need a Google account: sign in on the group’s page first, then join. <a href="privacy#group">What others in the group can see</a></p>
+            <h4>What you will hear from us</h4>
+            <p>We post in the group when a step begins or when something is worth showing. If a step takes longer, we say so there. You see no date here because we would rather name the step we are on than guess a day.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== At a glance ===================== -->
-    <section class="zone" id="facts" aria-labelledby="facts-title">
-      <header class="zone__head">
-        <p class="label">06 · At a glance</p>
-        <h2 id="facts-title" class="zone__title">The facts so far.</h2>
-      </header>
-      <div class="window spec">
-        <dl class="spec__sheet">
+    <section id="facts" aria-labelledby="facts-title">
+      <div class="wrap sheet">
+        <h2 id="facts-title" class="display" data-rise>The facts so far.</h2>
+        <dl class="specs">
           <div><dt>Platform</dt><dd>Android</dd></div>
           <div><dt>Status</dt><dd>In development</dd></div>
           <div><dt>Style</dt><dd>Cozy 3D game</dd></div>
           <div><dt>Connection</dt><dd>Offline-first</dd></div>
           <div><dt>Ads</dt><dd>No forced ads</dd></div>
           <div><dt>Release date</dt><dd>Not announced yet</dd></div>
+          <div><dt>Films</dt><dd><a href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="From egg to Guardian" data-game="Little Leviathans">From egg to Guardian</a> and <a href="https://youtu.be/d7XZHyZlCHA" target="_blank" rel="noopener" data-film="d7XZHyZlCHA" data-title="The reef at night" data-game="Little Leviathans">The reef at night</a>, both recorded in the game.</dd></div>
+          <div><dt>Press</dt><dd>Ready-to-use text is in the <a href="press">press kit</a>.</dd></div>
         </dl>
-        <div class="spec__rules">
-          <p class="label">Videos</p>
-          <p><a href="#top">From egg to Guardian</a> and <a href="#night">The reef at night</a>, both recorded in the game.</p>
-          <p class="label">Press</p>
-          <p>Ready-to-use text is in the <a href="press">press kit</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Questions ===================== -->
+    <section class="answers" id="faq" aria-labelledby="faq-title">
+      <div class="wrap answers__grid">
+        <h2 id="faq-title" class="display" data-rise>Quick answers.</h2>
+        <div class="answers__list">
+          <article><h3>Is it just another aquarium game?</h3><p>It looks like one at first: a reef, and fish to look after. But it is about seven creatures you raise from the egg, each with its own place, voice and habits, and about a reef that wakes up with them.</p></article>
+          <article><h3>When can I play it?</h3><p>It has no release date yet. <a href="#join">The steps on the way there</a> are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens.</p></article>
+          <article><h3>Do I need to be online?</h3><p>No. It is an offline-first game, so you can play without a connection.</p></article>
+          <article><h3>What if I stop playing for a while?</h3><p>Nothing dies and nothing expires. Your reef waits for you.</p></article>
+          <article><h3>Are there forced ads?</h3><p>No. There are no forced ads.</p></article>
         </div>
       </div>
     </section>
-
-    <!-- ===================== FAQ ===================== -->
-    <section class="zone" id="faq" aria-labelledby="faq-title">
-      <header class="zone__head">
-        <p class="label">07 · Questions</p>
-        <h2 id="faq-title" class="zone__title">Quick answers.</h2>
-      </header>
-      <div class="faq">
-        <article class="window faq__item">
-          <h3>Is it just another aquarium game?</h3>
-          <p>It looks like one at first: a reef, and fish to look after. But it is about seven creatures you raise from the egg, each with its own place, voice and habits, and about a reef that wakes up with them.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>When can I play it?</h3>
-          <p>It has no release date yet. <a href="#join">The steps on the way there</a> are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>Do I need to be online?</h3>
-          <p>No. It is an offline-first game, so you can play without a connection.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>What if I stop playing for a while?</h3>
-          <p>Nothing dies and nothing expires. Your reef waits for you.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>Are there forced ads?</h3>
-          <p>No. There are no forced ads.</p>
-        </article>
-      </div>
-      <div class="closing">
+    <div class="closing">
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-egg-1280.avif 1280w, assets/img/scenes/reef-egg-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-egg-1280.webp" srcset="assets/img/scenes/reef-egg-1280.webp 1280w, assets/img/scenes/reef-egg-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="wrap">
         <p>One egg is still warm.</p>
-        <a class="btn btn--big" href="#join">Show your interest</a>
+        <a class="btn" href="#join">Show your interest</a>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="foot">
-    <nav aria-label="Footer">
-      <ul class="foot__links">
-        <li><a href="games">Games</a></li>
-        <li><a href="beta">Beta</a></li>
-        <li><a href="about">About</a></li>
-        <li><a href="press">Press kit</a></li>
-        <li><a href="privacy">Privacy</a></li>
-        <li><a href="terms">Terms</a></li>
-        <li><a href="https://github.com/VIKAS9793/NorthStarStudioz" rel="noopener">GitHub</a></li>
-        <li><button class="foot__quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button></li>
-      </ul>
-    </nav>
+    <div class="foot__row">
+      <img class="foot__mark" src="assets/brand/wordmark.svg" width="300" height="68" alt="" loading="lazy" decoding="async">
+      <nav aria-label="Footer">
+        <ul class="foot__links">
+          <li><a href="games">Games</a></li>
+          <li><a href="rollsong">Rollsong</a></li>
+          <li><a href="little-leviathans" aria-current="page">Little Leviathans</a></li>
+          <li><a href="beta">Beta</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="press">Press kit</a></li>
+          <li><a href="privacy">Privacy</a></li>
+          <li><a href="terms">Terms</a></li>
+          <li><a href="https://github.com/VIKAS9793/NorthStarStudioz" rel="noopener">GitHub</a></li>
+          <li><button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button></li>
+        </ul>
+      </nav>
+    </div>
     <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</p>
   </footer>
-
-  <!-- ===================== Dock (primary navigation) ===================== -->
-  <nav class="dock" aria-label="Sections">
-    <ul>
-      <li><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
-      <li><a href="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Explore</span></a></li>
-      <li><a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 0 6.5 5.6 6.5 10A6.5 6.5 0 0 1 12 20.5 6.5 6.5 0 0 1 5.5 13C5.5 8.6 8.4 3 12 3z"/><path d="m8 13 2.5-2 3 2.5 2.5-2"/></svg><span>Story</span></a></li>
-      <li><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Care</span></a></li>
-      <li><a href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/></svg><span>Answer</span></a></li>
-      <li><a href="#facts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6v.01M4.5 12v.01M4.5 18v.01"/></svg><span>Facts</span></a></li>
-      <li><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.01"/></svg><span>FAQ</span></a></li>
-    </ul>
-  </nav>
-
-  <div class="reticle" aria-hidden="true"><span class="reticle__label">Pinch</span></div>
 </body>
 </html>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>About NorthStar Studioz | VR and Android Game Studio in Mumbai</title>
   <meta name="description" content="NorthStar Studioz is an independent game studio in Mumbai, India, making VR and mixed reality games for Meta Quest and games for Android.">
   <link rel="canonical" href="https://northstarstudioz.space/about">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
-  <link rel="preload" href="assets/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/js/site.js"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -56,33 +56,21 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="env env--static" aria-hidden="true">
-    <div class="env__layer env__layer--sky"><div class="env__sky"></div></div>
-    <div class="env__layer env__layer--stars"><div class="env__stars"></div></div>
-    <div class="env__layer env__layer--sun"><div class="env__sun"></div></div>
-    <div class="env__vignette"></div>
-  </div>
-  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="assets/brand/logo-96.webp" width="32" height="32" alt="">
-      <span>NorthStar <b>Studioz</b></span>
-    </a>
-    <nav aria-label="Pages">
-      <div class="pagelinks">
-        <a href="./">Home</a>
-        <a href="games">Explore</a>
-        <a href="about" aria-current="page">About</a>
-        <a href="press">Press</a>
-      </div>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/brand/wordmark.svg" width="158" height="36" alt="NorthStar Studioz"></a>
+    <nav class="links" aria-label="Main">
+      <a href="games">Games</a>
+      <a href="about" aria-current="page">Studio</a>
+      <a href="press">Press</a>
+      <a href="./#contact">Contact</a>
+      <button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button>
     </nav>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" data-menu>Menu<i aria-hidden="true"></i></button>
   </header>
 
   <main id="main" class="legal">
-    <article class="window legal__window">
+    <article class="legal__window">
       <header class="legal__head">
-        <p class="label">About</p>
         <h1>About the studio</h1>
         <div class="legal__meta">
           <span>Mumbai, India</span>
@@ -121,7 +109,7 @@
         </ul>
 
         <h2>How this site is made</h2>
-        <p>Some of the decorative backdrop imagery on this site was generated with ChatGPT: the star-field and tabletop background pictures. The <strong>Little Leviathans</strong> game icon was also made with ChatGPT. The social banner is built from the studio emblem centred on a dark starry night sky drawn in code. The headset in the intro screen and the dusk horizon scene are drawn in code, and all <strong>Rollsong</strong> gameplay stills are unedited in-engine captures from Unity.</p>
+        <p>The tabletop picture on the home and Rollsong pages was generated with ChatGPT. The <strong>Little Leviathans</strong> game icon was also made with ChatGPT. The social banner is built from the studio emblem centred on a dark starry night sky drawn in code. The night summit on the home page is a frame from our studio film, and the headset on the Rollsong page is drawn in code. The <strong>Rollsong</strong> gameplay pictures and clips are in-engine captures from Unity. The full-screen ones are cropped and cleaned of image noise, and the large picture at the top of the Rollsong page also has its lettering redrawn. The <strong>Little Leviathans</strong> pictures and clips are taken from the two films recorded in the game.</p>
 
         <h2>Get in touch</h2>
         <p>Beta testers can apply or send playtest notes via the <a href="beta">Beta page</a>. Press and partners can write to <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> or visit the <a href="press">press kit</a>.</p>
@@ -129,17 +117,24 @@
     </article>
   </main>
 
-  <footer class="foot foot--page">
-    <nav aria-label="Footer">
-      <ul class="foot__links">
-        <li><a href="games">Games</a></li>
-        <li><a href="beta">Beta</a></li>
-        <li><a href="about" aria-current="page">About</a></li>
-        <li><a href="press">Press kit</a></li>
-        <li><a href="privacy">Privacy</a></li>
-        <li><a href="terms">Terms</a></li>
-      </ul>
-    </nav>
+  <footer class="foot">
+    <div class="foot__row">
+      <img class="foot__mark" src="assets/brand/wordmark.svg" width="300" height="68" alt="" loading="lazy" decoding="async">
+      <nav aria-label="Footer">
+        <ul class="foot__links">
+          <li><a href="games">Games</a></li>
+          <li><a href="rollsong">Rollsong</a></li>
+          <li><a href="little-leviathans">Little Leviathans</a></li>
+          <li><a href="beta">Beta</a></li>
+          <li><a href="about" aria-current="page">About</a></li>
+          <li><a href="press">Press kit</a></li>
+          <li><a href="privacy">Privacy</a></li>
+          <li><a href="terms">Terms</a></li>
+          <li><a href="https://github.com/VIKAS9793/NorthStarStudioz" rel="noopener">GitHub</a></li>
+          <li><button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button></li>
+        </ul>
+      </nav>
+    </div>
     <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</p>
   </footer>
 </body>

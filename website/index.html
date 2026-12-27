@@ -3,50 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a956IF2JD4n3mfB3ojFUvlqZbI/PwLRgukc7UHLeFns=' 'sha256-TlfcMxRu2UspRr7tp/uV1MPYT8UmK5ULwPic0lwjUbg=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' 'sha256-TlfcMxRu2UspRr7tp/uV1MPYT8UmK5ULwPic0lwjUbg=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NorthStar Studioz | VR, Mixed Reality and Android Game Studio</title>
   <meta name="description" content="NorthStar Studioz is an independent game studio in Mumbai making VR and mixed reality games for Meta Quest and calm games for Android.">
   <link rel="canonical" href="https://northstarstudioz.space/">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
 
-  <!-- Intro gate: shown once per session, never for reduced-motion users, deep links, or visitors arriving from search and AI engines. Runs before first paint to avoid a flash.
-       Large screens get the live 3D headset; phones and small tablets get a light version (a still of the headset, no 3D download). -->
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try {
-        // A saved Quiet choice, like the system's reduced-motion setting, keeps the page still and skips the intro.
-        var quiet = localStorage.getItem('ns-quiet-motion') === '1';
-        if (quiet || matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.calm = 'true';
-        // Visitors arriving from a search or AI engine land straight on the content
-        // (no full-screen overlay between a search result and the page).
-        var fromSearch = /(^|\.)(google|bing|duckduckgo|yahoo|yandex|baidu|ecosia|brave|startpage|qwant|perplexity|chatgpt|openai|claude|copilot|gemini|you)\.[a-z.]+$/i
-          .test((document.referrer.match(/^https?:\/\/([^/]+)/) || [])[1] || '');
-        if (!fromSearch && !quiet && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ns-gate') && !location.hash) {
-          d.classList.add('gate-on');
-          var lite = matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse) and (max-width: 1180px)').matches;
-          if (lite) d.classList.add('gate-lite');
-          var add = function (rel, href, as) {
-            var l = document.createElement('link');
-            l.rel = rel; l.href = href;
-            if (as) { l.as = as; if (as === 'font') { l.type = 'font/woff2'; l.crossOrigin = ''; } }
-            document.head.appendChild(l);
-          };
-          add('preload', 'assets/fonts/unbounded.woff2', 'font');
-          var img = document.createElement('link');
-          img.rel = 'preload'; img.as = 'image'; img.href = 'assets/brand/headset.webp';
-          img.imageSrcset = 'assets/brand/headset.webp 1x, assets/brand/headset@2x.webp 2x';
-          document.head.appendChild(img);
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-  <link rel="preload" href="assets/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 600px) and (min-aspect-ratio: 3/5), (orientation: landscape)" imagesrcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" href="assets/img/scenes/summit-sky-tall-660.avif" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/js/site.js"></script>
 
@@ -141,7 +110,7 @@
           {
             "@type": "Question",
             "name": "What games are you making?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Two so far: Rollsong for Meta Quest 3 and 3S, and Little Leviathans for Android. Each game has its own page under Explore." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Two so far: Rollsong for Meta Quest 3 and 3S, and Little Leviathans for Android. Each game has its own page under Games." }
           },
           {
             "@type": "Question",
@@ -176,221 +145,122 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===================== Intro gate ===================== -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate__sky" aria-hidden="true"><span class="gate__star"></span></div>
-    <canvas class="gate__data" aria-hidden="true"></canvas>
-    <div class="gate__hud" aria-hidden="true">
-      <svg class="gate__callout gate__callout--left" viewBox="0 0 220 140">
-        <text x="6" y="18">HAND TRACKING</text>
-        <path d="M6 24h72l52 34" />
-        <text x="6" y="98">000.00</text>
-        <path d="M54 94h76" /><circle class="gate__node" cx="54" cy="94" r="2.5" />
-        <g class="gate__rings"><circle cx="176" cy="70" r="40" /><path d="M176 18a52 52 0 0 1 45 26M176 122a52 52 0 0 1-45-26" /><circle cx="176" cy="70" r="24" /></g>
-      </svg>
-      <svg class="gate__callout gate__callout--right" viewBox="0 0 220 140">
-        <g class="gate__rings"><circle cx="44" cy="70" r="40" /><path d="M44 18a52 52 0 0 0-45 26M44 122a52 52 0 0 0 45-26" /><circle cx="44" cy="70" r="24" /></g>
-        <path d="M90 52l40-28h84" />
-        <text x="214" y="18" text-anchor="end">AR CALIBRATION</text>
-        <path d="M90 94h46" /><circle class="gate__node" cx="136" cy="94" r="2.5" />
-        <text x="214" y="98" text-anchor="end">6DOF 0.000</text>
-        <text x="80" y="128">LD</text>
-      </svg>
-    </div>
-    <img class="gate__still" src="assets/brand/headset.webp" srcset="assets/brand/headset.webp 1x, assets/brand/headset@2x.webp 2x" width="641" height="318" alt="" aria-hidden="true" decoding="async">
-    <canvas class="gate__canvas" aria-hidden="true"></canvas>
-
-    <p class="gate__title" id="gate-title">
-      <span class="gate__word gate__word--north" data-text="NorthStar">NorthStar</span>
-      <span class="gate__word gate__word--studio" data-text="Studioz">Studioz</span>
-    </p>
-
-    <div class="gate__foot">
-      <p class="gate__tag">Independent game studio · VR &amp; Android</p>
-      <svg class="gate__trail" viewBox="0 0 360 200" aria-hidden="true"><path d="M2 196C120 190 250 130 356 4" /><path d="M2 186C130 176 248 118 346 2" /></svg>
-      <button class="gate__enter" type="button" data-gate-enter>
-        <span>Enter the studio</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <p class="gate__hint">Best experienced on a laptop or desktop screen</p>
-    </div>
-    <button class="gate__skip" type="button" data-gate-skip>Skip intro</button>
-    <div class="gate__flash" aria-hidden="true"></div>
-  </div>
-
-  <!-- ===================== Environment (decorative) ===================== -->
-  <div class="env" aria-hidden="true">
-    <div class="env__layer env__layer--sky"><div class="env__sky"></div></div>
-    <div class="env__layer env__layer--stars"><div class="env__stars"></div><div class="env__polaris"></div></div>
-    <div class="env__layer env__layer--sun"><div class="env__sun"></div></div>
-    <div class="env__layer env__layer--rocket">
-      <div class="env__rocket">
-        <svg viewBox="0 0 24 48"><path class="env__rocket-body" d="M12 1c4.5 4 6.5 10 6.5 17.5V31l3.5 4v6l-5-2.5h-10L2 41v-6l3.5-4V18.5C5.5 11 7.5 5 12 1zm0 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path class="env__rocket-flame" d="M8.5 39.5h7L12 47z"/></svg>
-      </div>
-    </div>
-    <div class="env__layer env__layer--far">
-      <svg class="env__ridge env__ridge--far" viewBox="0 0 1600 240" preserveAspectRatio="none"><path d="M0 240V150l70-24 60 18 90-56 70 30 80-62 60 22 50-30 110 70 70-18 90 40 80-66 70 26 60-30 100 72 80-20 70 34 90-48 70 22 80-30 70 44 80-26v158z"/></svg>
-    </div>
-    <div class="env__layer env__layer--near">
-      <svg class="env__ridge env__ridge--near" viewBox="0 0 1600 240" preserveAspectRatio="none"><path d="M0 240V176l110-30 90 26 120-64 80 40 70-20 130 66 90-36 110 52 90-22 120-58 90 44 100-18 90 32 110-46 200 40v78z"/></svg>
-    </div>
-    <div class="env__floor"><div class="env__grid"></div></div>
-    <div class="env__layer env__layer--blocks"><canvas class="env__blocks"></canvas></div>
-    <div class="env__vignette"></div>
-  </div>
-
-  <!-- HUD frame -->
-  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <!-- ===================== Top bar ===================== -->
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="assets/brand/logo-96.webp" width="32" height="32" alt="">
-      <span>NorthStar <b>Studioz</b></span>
-    </a>
-    <div class="status">
-      <button class="status__item status__toggle" type="button" aria-pressed="false" data-passthrough><span class="status__led"></span>Passthrough</button>
-      <button class="status__item status__toggle status__quiet" type="button" aria-pressed="false" data-quiet>Quiet</button>
-      <span class="status__item status__clock" data-clock aria-hidden="true">--:--</span>
-    </div>
+  <header class="top">
+    <a class="brand" href="./" aria-current="page"><img src="assets/brand/wordmark.svg" width="158" height="36" alt="NorthStar Studioz"></a>
+    <nav class="links" aria-label="Main">
+      <a href="games">Games</a>
+      <a href="about">Studio</a>
+      <a href="press">Press</a>
+      <a href="./#contact">Contact</a>
+      <button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button>
+    </nav>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" data-menu>Menu<i aria-hidden="true"></i></button>
   </header>
 
   <main id="main" data-home>
-    <!-- ===================== Hero ===================== -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__copy">
-        <p class="tag"><span class="tag__led"></span>VR &amp; mixed reality · Android · Mumbai, India</p>
-        <h1 id="hero-title" class="hero__title" tabindex="-1">Games for your headset<br>and your phone.</h1>
-        <p class="hero__lede">NorthStar Studioz is an independent game studio. We make hands-first VR and mixed reality games for Meta Quest, and calm games for Android.</p>
-        <div class="hero__cta">
+    <!-- ===================== The summit ===================== -->
+    <section class="summit" id="top" aria-labelledby="hero-title" data-summit>
+      <div class="summit__layer summit__sky" aria-hidden="true"><picture><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/scenes/summit-sky-tall-660.avif"><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/scenes/summit-sky-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-sky-1280.webp" srcset="assets/img/scenes/summit-sky-1280.webp 1280w, assets/img/scenes/summit-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture></div>
+      <h1 id="hero-title" class="summit__title">
+        <span><span class="mask"><span>Games for</span></span> <span class="mask"><span>your headset</span></span></span>
+        <span><span class="mask"><span>and your</span></span> <span class="mask"><span>phone.</span></span></span>
+      </h1>
+      <div class="summit__layer summit__peak" aria-hidden="true"><picture><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/scenes/summit-peak-tall-660.avif"><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/scenes/summit-peak-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/summit-peak-1280.avif 1280w, assets/img/scenes/summit-peak-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-peak-1280.webp" srcset="assets/img/scenes/summit-peak-1280.webp 1280w, assets/img/scenes/summit-peak-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture></div>
+      <div class="summit__veil" aria-hidden="true"></div>
+      <div class="summit__foot">
+        <div class="acts">
           <a class="btn" href="games">Explore our games</a>
           <a class="btn btn--ghost" href="#studio">Meet the studio</a>
         </div>
+        <p class="summit__place">VR &amp; mixed reality · Android<br>Mumbai, India</p>
       </div>
-
-      <ul class="arc arc--hero" aria-label="Studio highlights">
-        <li class="arc__slot"><div class="window window--chip"><span class="label">VR &amp; mixed reality</span><strong><span class="tag__led"></span>Meta Quest 3 &amp; 3S</strong></div></li>
-        <li class="arc__slot"><div class="window window--chip"><span class="label">Android</span><strong>Calm, offline-first games</strong></div></li>
-        <li class="arc__slot"><div class="window window--chip"><span class="label">Studio</span><strong>Independent · Mumbai, India</strong></div></li>
-      </ul>
-      <p class="hero__hint" aria-hidden="true"><span></span>Scroll to see our games</p>
     </section>
 
-    <!-- ===================== A film from each game ===================== -->
-    <section class="zone" id="films" aria-labelledby="films-title">
-      <header class="zone__head">
-        <p class="label">01 · From our games</p>
-        <h2 id="films-title" class="zone__title">One for your phone.<br>One for your hands.</h2>
-      </header>
-      <div class="slots slots--two">
-        <article class="window slot film">
-          <a class="film__stage" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="Little Leviathans, From egg to Guardian" data-game="Little Leviathans">
-            <picture>
-              <source type="image/avif" srcset="assets/img/games/little-leviathans-film-carapax-640.avif 640w, assets/img/games/little-leviathans-film-carapax-960.avif 960w" sizes="(max-width: 860px) 92vw, 560px">
-              <img src="assets/img/games/little-leviathans-film-carapax-960.webp" srcset="assets/img/games/little-leviathans-film-carapax-640.webp 640w, assets/img/games/little-leviathans-film-carapax-960.webp 960w" sizes="(max-width: 860px) 92vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="A baby sea turtle with big amber eyes floats above its open emerald eggshell, on old stone stairs under water.">
-            </picture>
-            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: Little Leviathans, From egg to Guardian</span></span>
-          </a>
-          <span class="slot__id">Android · 52 seconds</span>
-          <h3>Little Leviathans</h3>
-          <p>Something behind the old fountains is warm. A cozy 3D game about raising small sea Guardians, still being built.</p>
-          <a class="film__go" href="little-leviathans">Meet the reef</a>
-        </article>
-        <article class="window slot film">
-          <a class="film__stage" href="https://youtu.be/wtiZQoTONY4" target="_blank" rel="noopener" data-film="wtiZQoTONY4" data-title="Rollsong, V0.2 trailer" data-game="Rollsong">
-            <picture>
-              <source type="image/avif" srcset="assets/img/rollsong/rollsong-rails-768.avif 768w, assets/img/rollsong/rollsong-rails-1280.avif 1280w" sizes="(max-width: 860px) 92vw, 560px">
-              <img src="assets/img/rollsong/rollsong-rails-1280.webp" srcset="assets/img/rollsong/rollsong-rails-768.webp 768w, assets/img/rollsong/rollsong-rails-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 560px" width="1280" height="720" loading="lazy" decoding="async" alt="Two outlined hands above a wooden board with curved brass rails, coloured bells and a rolling steel marble.">
-            </picture>
-            <span class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play<span class="sr-only"> the video: Rollsong, V0.2 trailer</span></span>
-          </a>
-          <span class="slot__id">Meta Quest 3 &amp; 3S · 46 seconds</span>
-          <h3>Rollsong</h3>
-          <p>Build a track on your own table with your bare hands, then hear the marble play it. In closed beta now.</p>
-          <a class="film__go" href="rollsong">See Rollsong and its beta</a>
-        </article>
-      </div>
-      <p class="film__note">The videos play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
+    <section class="statement" aria-label="What we make">
+      <div class="wrap"><p class="lit" data-lit>NorthStar Studioz is an independent game studio. We make hands-first VR and mixed reality games for Meta Quest, and calm games for Android.</p></div>
     </section>
 
-    <!-- ===================== Design principles ===================== -->
-    <section class="zone" id="play" aria-labelledby="play-title">
-      <header class="zone__head">
-        <p class="label">02 · How we make games</p>
-        <h2 id="play-title" class="zone__title">Made for your hands.<br>Played at your pace.</h2>
-      </header>
-      <div class="monitor">
-        <div class="monitor__screen" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Design principles: scroll sideways for more">
-          <ol class="monitor__track">
-          <li class="monitor__pane">
-            <article class="window prompt">
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 26V12a3 3 0 0 1 6 0v11m0-1V9a3 3 0 0 1 6 0v13m0-1v-8a3 3 0 0 1 6 0v15c0 8-5 13-12 13-5 0-8-2-11-7l-5-8a3 3 0 0 1 5-3l2 3"/></svg>
-              <h3>Reach in.</h3>
-              <p>On the headset, your hands are the controller. You pinch, grab, turn and press things directly, and controllers stay optional.</p>
-              <span class="prompt__step">Principle 01 / 06</span>
-            </article>
-          </li>
-          <li class="monitor__pane">
-            <article class="window prompt">
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30 24 21l18 9-18 9z"/><path d="M6 30v4l18 9 18-9v-4"/><circle cx="24" cy="12" r="4"/><path d="M24 16v9"/></svg>
-              <h3>Use the room.</h3>
-              <p>In our mixed reality games, play sits on the real table in front of you, so your room stays in view the whole time.</p>
-              <span class="prompt__step">Principle 02 / 06</span>
-            </article>
-          </li>
-          <li class="monitor__pane">
-            <article class="window prompt" data-materials>
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8m8-14v20m8-26v32m8-26v20m8-14v8"/></svg>
-              <h3>Hear it land.</h3>
-              <p>Wood clicks, brass rings, ceramic chimes. We design sound around real materials, so every piece answers when you touch it.</p>
-              <span class="prompt__step">Principle 03 / 06</span>
-            </article>
-          </li>
-          <li class="monitor__pane">
-            <article class="window prompt">
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8v6m0 20v6M8 24h6m20 0h6"/><circle cx="24" cy="24" r="3"/></svg>
-              <h3>Play at your pace.</h3>
-              <p>Short sessions or long ones, on a headset or a phone. Our games wait for you and never rush you.</p>
-              <span class="prompt__step">Principle 04 / 06</span>
-            </article>
-          </li>
-          <li class="monitor__pane">
-            <article class="window prompt">
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-6 0-11 5-11 11 0 8 11 19 11 19s11-11 11-19c0-6-5-11-11-11z"/><circle cx="24" cy="17" r="4"/><path d="M10 40h28"/></svg>
-              <h3>Keep your progress.</h3>
-              <p>Saves stay on your device, so every session picks up right where you left off.</p>
-              <span class="prompt__step">Principle 05 / 06</span>
-            </article>
-          </li>
-          <li class="monitor__pane">
-            <article class="window prompt">
-              <svg class="prompt__glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="34" r="4"/><path d="M14 34h8l8-14h8"/><circle cx="38" cy="14" r="4"/><path d="m26 8 4 4-4 4"/></svg>
-              <h3>Fair by design.</h3>
-              <p>No forced ads and no pressure to pay. Every player can enjoy the whole game.</p>
-              <span class="prompt__step">Principle 06 / 06</span>
-            </article>
-          </li>
-          </ol>
+    <!-- ===================== One world per game ===================== -->
+    <section class="worlds" id="films" aria-label="From our games">
+      <div class="worlds__stack">
+      <article class="world world--reef w-reef" aria-labelledby="world-reef">
+        <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-night-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-night-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
+        <div class="world__copy">
+          <h2 class="world__title" id="world-reef"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="1125" height="74" alt="Little Leviathans" loading="lazy" decoding="async"></h2>
+          <p class="world__line">One for your phone.</p>
+          <p class="lede">Something behind the old fountains is warm. A cozy 3D game about raising small sea Guardians, still being built.</p>
+          <div class="acts">
+            <a class="btn" href="little-leviathans">Meet the reef</a>
+            <a class="play" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="Little Leviathans, From egg to Guardian" data-game="Little Leviathans"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the film<span class="sr-only">: Little Leviathans, From egg to Guardian</span><small>Android · 52 seconds</small></span></a>
+          </div>
         </div>
-        <div class="monitor__controls">
-          <button class="monitor__btn" type="button" data-monitor="prev" aria-label="Previous panels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="monitor__progress" aria-hidden="true"><span></span></div>
-          <button class="monitor__btn" type="button" data-monitor="next" aria-label="Next panels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </article>
+      <article class="world world--rollsong w-rollsong" aria-labelledby="world-rollsong">
+        <div class="art"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-run-1280.avif 1280w, assets/img/scenes/rollsong-run-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/rollsong-run-1280.webp" srcset="assets/img/scenes/rollsong-run-1280.webp 1280w, assets/img/scenes/rollsong-run-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-run"></video></div>
+        <div class="world__copy">
+          <h2 class="world__title" id="world-rollsong"><img class="vt-rollsong" src="assets/img/titles/rollsong.svg" width="630" height="94" alt="Rollsong" loading="lazy" decoding="async"></h2>
+          <p class="world__line">One for your hands.</p>
+          <p class="lede">Build a track on your own table with your bare hands, then hear the marble play it. In closed beta now.</p>
+          <div class="acts">
+            <a class="btn" href="rollsong">See Rollsong and its beta</a>
+            <a class="play" href="https://youtu.be/wtiZQoTONY4" target="_blank" rel="noopener" data-film="wtiZQoTONY4" data-title="Rollsong, V0.2 trailer" data-game="Rollsong"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the trailer<span class="sr-only">: Rollsong, V0.2 trailer</span><small>Meta Quest 3 &amp; 3S · 46 seconds</small></span></a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <p class="world__note note wrap">The films play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
+    </section>
+
+    <!-- ===================== How we make games ===================== -->
+    <section class="craft" id="play" aria-labelledby="play-title">
+      <div class="wrap">
+        <h2 id="play-title" class="display" data-rise>Made for your hands.<br>Played at your pace.</h2>
+        <div class="craft__grid">
+          <div class="craft__art" aria-hidden="true" data-craft-art>
+          <picture class="is-on"><source type="image/avif" srcset="assets/img/scenes/rollsong-snap-1090.avif 1090w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/rollsong-snap-1090.webp" srcset="assets/img/scenes/rollsong-snap-1090.webp 1090w" sizes="(max-width: 899px) 100vw, 50vw" width="1090" height="613" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/tabletop-768.avif 768w, assets/img/tabletop-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/tabletop-1280.webp" srcset="assets/img/tabletop-768.webp 768w, assets/img/tabletop-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/scenes/rollsong-marble-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/rollsong-marble-1280.webp" srcset="assets/img/scenes/rollsong-marble-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/scenes/reef-manta-1280.avif 1280w, assets/img/scenes/reef-manta-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-manta-1280.webp" srcset="assets/img/scenes/reef-manta-1280.webp 1280w, assets/img/scenes/reef-manta-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/scenes/reef-egg-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-egg-1280.webp" srcset="assets/img/scenes/reef-egg-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/img/scenes/reef-coral-1280.avif 1280w, assets/img/scenes/reef-coral-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-coral-1280.webp" srcset="assets/img/scenes/reef-coral-1280.webp 1280w, assets/img/scenes/reef-coral-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+          </div>
+          <div class="craft__list" data-craft>
+          <details name="craft" open>
+            <summary><h3>Reach in.</h3></summary>
+            <div class="craft__body"><p>On the headset, your hands are the controller. You pinch, grab, turn and press things directly, and controllers stay optional.</p></div>
+          </details>
+          <details name="craft">
+            <summary><h3>Use the room.</h3></summary>
+            <div class="craft__body"><p>In our mixed reality games, play sits on the real table in front of you, so your room stays in view the whole time.</p></div>
+          </details>
+          <details name="craft" data-materials>
+            <summary><h3>Hear it land.</h3></summary>
+            <div class="craft__body"><p>Wood clicks, brass rings, ceramic chimes. We design sound around real materials, so every piece answers when you touch it.</p></div>
+          </details>
+          <details name="craft">
+            <summary><h3>Play at your pace.</h3></summary>
+            <div class="craft__body"><p>Short sessions or long ones, on a headset or a phone. Our games wait for you and never rush you.</p></div>
+          </details>
+          <details name="craft">
+            <summary><h3>Keep your progress.</h3></summary>
+            <div class="craft__body"><p>Saves stay on your device, so every session picks up right where you left off.</p></div>
+          </details>
+          <details name="craft">
+            <summary><h3>Fair by design.</h3></summary>
+            <div class="craft__body"><p>No forced ads and no pressure to pay. Every player can enjoy the whole game.</p></div>
+          </details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== Studio ===================== -->
-    <section class="zone" id="studio" aria-labelledby="studio-title">
-      <header class="zone__head">
-        <p class="label">03 · The studio</p>
-        <h2 id="studio-title" class="zone__title">One developer.<br>Two kinds of play.</h2>
-      </header>
-      <div class="window founder">
-        <img src="assets/brand/logo-320.webp" width="120" height="120" alt="" loading="lazy" decoding="async">
-        <div class="founder__copy">
-          <p>NorthStar Studioz is <strong>Vikas Sahani</strong>, building from Mumbai, India. He works in finance by day and founded the studio in October 2026 to make VR and mixed reality games you can touch, and calm games for Android.</p>
-          <p class="founder__meta"><span>Founder · Developer</span><span>Founded October 2026</span><a href="games">Explore our games</a><a href="about">About the studio</a><a href="press">Press kit</a></p>
+    <!-- ===================== The studio ===================== -->
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio__head">
+        <h2 id="studio-title" class="display" data-rise>One developer.<br>Two kinds of play.</h2>
+        <div class="studio__copy" data-rise>
+          <p class="lede">NorthStar Studioz is <strong>Vikas Sahani</strong>, building from Mumbai, India. He works in finance by day and founded the studio in October 2026 to make VR and mixed reality games you can touch, and calm games for Android.</p>
+          <p class="acts"><a class="go" href="about">About the studio</a> <a class="go" href="press">Press kit</a></p>
         </div>
       </div>
       <figure class="reel" data-reel>
@@ -399,74 +269,53 @@
           <video class="reel__video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
           <button class="reel__btn" type="button" data-state="paused" hidden><svg class="reel__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/><path class="i-replay" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span class="reel__label">Play film</span></button>
         </div>
-        <figcaption class="reel__cap">NorthStar Studioz · VR, mixed reality and Android games · Mumbai, India<span class="sr-only">. Studio film, 10 seconds, no sound: a figure on a night summit follows a ribbon of light to the North Star, and the studio logo appears.</span></figcaption>
+        <figcaption class="sr-only">Studio film, 10 seconds, no sound: a figure on a night summit follows a ribbon of light to the North Star, and the studio logo appears.</figcaption>
       </figure>
     </section>
 
-    <!-- ===================== FAQ ===================== -->
-    <section class="zone" id="faq" aria-labelledby="faq-title">
-      <header class="zone__head">
-        <p class="label">04 · Questions</p>
-        <h2 id="faq-title" class="zone__title">Quick answers.</h2>
-      </header>
-      <div class="faq">
-        <article class="window faq__item">
-          <h3>Who is NorthStar Studioz?</h3>
-          <p>An independent game studio based in Mumbai, India, founded in October 2026 by Vikas Sahani. We make VR and mixed reality games for Meta Quest and games for Android. More on the <a href="about">About page</a>.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>What games are you making?</h3>
-          <p>Two so far: <a href="rollsong">Rollsong</a> for Meta Quest 3 and 3S, and <a href="little-leviathans">Little Leviathans</a> for Android. Each game has its own page under <a href="games">Explore</a>.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>Can I try a game early?</h3>
-          <p>Yes. Rollsong has a closed beta on Meta Quest 3 and 3S, and you can apply from <a href="rollsong">its page</a>. Little Leviathans is still being built, and <a href="little-leviathans#join">its page</a> shows how to join the people we will ask first.</p>
-        </article>
-        <article class="window faq__item">
-          <h3>How can press or partners get in touch?</h3>
-          <p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, videos of both games, screenshots and logos.</p>
-        </article>
+    <!-- ===================== Questions ===================== -->
+    <section class="answers" id="faq" aria-labelledby="faq-title">
+      <div class="wrap answers__grid">
+        <h2 id="faq-title" class="display" data-rise>Quick answers.</h2>
+        <div class="answers__list">
+          <article><h3>Who is NorthStar Studioz?</h3><p>An independent game studio based in Mumbai, India, founded in October 2026 by Vikas Sahani. We make VR and mixed reality games for Meta Quest and games for Android. More on the <a href="about">About page</a>.</p></article>
+          <article><h3>What games are you making?</h3><p>Two so far: <a href="rollsong">Rollsong</a> for Meta Quest 3 and 3S, and <a href="little-leviathans">Little Leviathans</a> for Android. Each game has its own page under <a href="games">Games</a>.</p></article>
+          <article><h3>Can I try a game early?</h3><p>Yes. Rollsong has a closed beta on Meta Quest 3 and 3S, and you can apply from <a href="rollsong">its page</a>. Little Leviathans is still being built, and <a href="little-leviathans#join">its page</a> shows how to join the people we will ask first.</p></article>
+          <article><h3>How can press or partners get in touch?</h3><p>Email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>. The <a href="press">press kit</a> has a fact sheet, videos of both games, screenshots and logos.</p></article>
+        </div>
       </div>
     </section>
 
     <!-- ===================== Contact ===================== -->
-    <section class="zone zone--contact" id="contact" aria-labelledby="contact-title">
-      <p class="label">05 · Contact</p>
-      <h2 id="contact-title" class="contact__title">Inbox open.</h2>
-      <p class="contact__lede">Press, partnerships or questions about our VR and Android games:</p>
-      <a class="btn btn--big btn--ghost" href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>
-      <p class="contact__lede"><a href="https://northstarstudioz.space/">northstarstudioz.space</a></p>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-sky-1280.webp" srcset="assets/img/scenes/summit-sky-1280.webp 1280w, assets/img/scenes/summit-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="wrap">
+        <h2 id="contact-title" class="contact__title">Inbox open.</h2>
+        <p class="lede">Press, partnerships or questions about our VR and Android games:</p>
+        <a class="contact__mail" href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <nav aria-label="Footer">
-      <ul class="foot__links">
-        <li><a href="games">Games</a></li>
-        <li><a href="beta">Beta</a></li>
-        <li><a href="about">About</a></li>
-        <li><a href="press">Press kit</a></li>
-        <li><a href="privacy">Privacy</a></li>
-        <li><a href="terms">Terms</a></li>
-        <li><a href="https://github.com/VIKAS9793/NorthStarStudioz" rel="noopener">GitHub</a></li>
-        <li><button class="foot__quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button></li>
-      </ul>
-    </nav>
+    <div class="foot__row">
+      <img class="foot__mark" src="assets/brand/wordmark.svg" width="300" height="68" alt="" loading="lazy" decoding="async">
+      <nav aria-label="Footer">
+        <ul class="foot__links">
+          <li><a href="games">Games</a></li>
+          <li><a href="rollsong">Rollsong</a></li>
+          <li><a href="little-leviathans">Little Leviathans</a></li>
+          <li><a href="beta">Beta</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="press">Press kit</a></li>
+          <li><a href="privacy">Privacy</a></li>
+          <li><a href="terms">Terms</a></li>
+          <li><a href="https://github.com/VIKAS9793/NorthStarStudioz" rel="noopener">GitHub</a></li>
+          <li><button class="quiet" type="button" aria-pressed="false" data-quiet>Quiet motion</button></li>
+        </ul>
+      </nav>
+    </div>
     <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</p>
   </footer>
-
-  <!-- ===================== Dock (primary navigation) ===================== -->
-  <nav class="dock" aria-label="Sections">
-    <ul>
-      <li><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
-      <li><a href="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Explore</span></a></li>
-      <li><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13V6a1.5 1.5 0 0 1 3 0v5.5m0-1V4.5a1.5 1.5 0 0 1 3 0v6.5m0-.5V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3.5L3.5 13a1.5 1.5 0 0 1 2.5-1.5l1 1.5"/></svg><span>Craft</span></a></li>
-      <li><a href="#studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.5 9l6.5 1.5-5 4.5 1.3 6.5L12 18l-5.3 3.5L8 15 3 10.5 9.5 9z"/></svg><span>Studio</span></a></li>
-      <li><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.01"/></svg><span>FAQ</span></a></li>
-      <li><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span>Contact</span></a></li>
-    </ul>
-  </nav>
-
-  <div class="reticle" aria-hidden="true"><span class="reticle__label">Pinch</span></div>
 </body>
 </html>

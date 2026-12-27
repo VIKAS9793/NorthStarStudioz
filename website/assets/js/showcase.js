@@ -5,6 +5,10 @@
 const showcase = document.querySelector('[data-showcase]');
 if (showcase) initShowcase(showcase);
 
+// Closed panels stay searchable (find in page) where the browser supports it; elsewhere they are simply hidden.
+const CLOSED = 'onbeforematch' in document.documentElement ? 'until-found' : '';
+if (CLOSED) document.documentElement.classList.add('can-find');
+
 function initShowcase(root) {
   const tablist = root.querySelector('[role="tablist"]');
   const tabs = [...root.querySelectorAll('[role="tab"]')];
@@ -26,7 +30,7 @@ function initShowcase(root) {
       if (selected) {
         panel.removeAttribute('hidden');
       } else {
-        panel.setAttribute('hidden', 'until-found');
+        panel.setAttribute('hidden', CLOSED);
       }
     });
 
@@ -71,6 +75,8 @@ const chimeStatus = document.querySelector('[data-chime-status]');
 if (chimeBtn) {
   let audioCtx = null;
   let playingTimer = 0;
+  let noteTimers = [];
+  const notes = [...document.querySelectorAll('[data-score] li')];
 
   // Track 5 "Rollsong": C5(b0), D5(b1), E5(b4), D5(b6), C5(b8), A4(b9) at 0.3s per beat.
   const MOTIF = [
@@ -111,8 +117,16 @@ if (chimeBtn) {
     }
 
     clearTimeout(playingTimer);
+    noteTimers.forEach(clearTimeout);
+    noteTimers = MOTIF.map(([, , beat], i) => setTimeout(() => {
+      const note = notes[i];
+      if (!note) return;
+      note.classList.remove('is-on');
+      void note.offsetWidth; // restart the ring when a note is struck again
+      note.classList.add('is-on');
+    }, 30 + beat * BEAT_S * 1000));
     chimeBtn.setAttribute('aria-pressed', 'true');
-    if (chimeStatus) chimeStatus.textContent = 'Playing Track 5 motif: C5 -> D5 -> E5 -> D5 -> C5 -> A4';
+    if (chimeStatus) chimeStatus.textContent = 'Playing Track 5 motif: C5, D5, E5, D5, C5, A4';
     playingTimer = setTimeout(() => {
       chimeBtn.setAttribute('aria-pressed', 'false');
       if (chimeStatus) chimeStatus.textContent = '';

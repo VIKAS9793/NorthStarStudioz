@@ -31,13 +31,14 @@ const PRESETS = [
 ];
 
 const TYPES = {
+  '.mp4': 'video/mp4', '.svg': 'image/svg+xml',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2',
   '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json',
 };
 
 // Text is compressed as Cloudflare does; fonts and images are already compressed.
-const COMPRESS = new Set(['.html', '.css', '.js', '.xml', '.txt', '.webmanifest']);
+const COMPRESS = new Set(['.svg', '.html', '.css', '.js', '.xml', '.txt', '.webmanifest']);
 function send(req, res, status, file) {
   const type = TYPES[extname(file)] || 'application/octet-stream';
   let body = readFileSync(file);
