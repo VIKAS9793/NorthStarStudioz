@@ -214,7 +214,7 @@ if (kit && finePointer && innerWidth >= 900 && !calm() && !slow()) {
     if (visible && !loading) {
       loading = true;
       try {
-        const { createHeadset } = await import('./gate-3d.js');
+        const { createHeadset } = await import('./gate-3d.js?v=7a5f2f94cf');
         scene = createHeadset(kit.querySelector('canvas'));
         if (scene && await scene.ready) kit.classList.add('is-3d');
       } catch { /* the still picture stays */ }

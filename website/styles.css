@@ -13,6 +13,7 @@
 @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Cinzel"; src: url("assets/fonts/cinzel-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rollsong Display"; src: url("assets/fonts/rollsong-display-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
 :root {
@@ -50,7 +51,7 @@
 /* Each game's world */
 .w-rollsong {
   --bg: #0b0908; --accent: #f0c465; --ember: #d9a441; --line: rgba(250, 226, 178, 0.17); --line-strong: rgba(250, 226, 178, 0.4);
-  --head: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "Noto Serif", Georgia, serif;
+  --head: "Rollsong Display", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
   --head-track: -0.018em; --head-lead: 1.02;
 }
 .w-reef {

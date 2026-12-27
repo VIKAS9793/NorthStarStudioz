@@ -7,12 +7,14 @@
 //  - the CSP allows unsafe-inline / unsafe-eval / wildcards
 //  - a page loads a script, stylesheet, font, image or frame from another origin
 //  - our own JavaScript uses DOM APIs that turn strings into code or markup
+//  - a stylesheet or script link does not carry the version of the file it points to
 //
-// Pass --fix-hashes to rewrite the CSP hashes after you intentionally edit an inline script.
+// Pass --fix-hashes to rewrite the CSP hashes and the versions after you intentionally
+// edit an inline script, a stylesheet or a script.
 
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const SITE = 'website';
 const fix = process.argv.includes('--fix-hashes');
@@ -20,6 +22,41 @@ const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
 const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'));
+
+// Styles and scripts are linked as file.css?v=<hash of its contents>, so a browser that kept
+// an old copy fetches the new one as soon as the page asks for it. Line endings are ignored:
+// Windows and CI must agree on the version.
+const REMEDY = '(run: npm run verify -- --fix-hashes)';
+const versions = new Map();
+function stamp(path, name, text, pattern, resolve) {
+  const next = text.replace(pattern, (whole, before, target, query, after) => {
+    const file = resolve(target);
+    if (!file || !existsSync(file)) return whole; // missing files are reported below
+    const wanted = `?v=${versionOf(file)}`;
+    if (query !== wanted && !fix) fail(name, `${target} is linked without its current version ${REMEDY}`);
+    return `${before}${target}${wanted}${after}`;
+  });
+  if (fix && next !== text) {
+    writeFileSync(path, next);
+    console.log(`${name}: versions updated`);
+  }
+  return fix ? next : text;
+}
+function versionOf(path) {
+  if (!versions.has(path)) {
+    let text = readFileSync(path, 'utf8');
+    // A script's version includes the versions of the scripts it imports.
+    if (path.endsWith('.js')) {
+      text = stamp(path, path, text, /((?:\bimport\s*\(?|\bfrom)\s*['"])(\.\/[\w.-]+\.js)(\?[^'"]*)?(['"])/g, (target) => join(dirname(path), target));
+    }
+    versions.set(path, createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex').slice(0, 10));
+  }
+  return versions.get(path);
+}
+for (const page of pages) {
+  const path = join(SITE, page);
+  stamp(path, page, readFileSync(path, 'utf8'), /(<(?:script|link)\b[^>]*\b(?:src|href)=")([^"?#]+\.(?:css|js))(\?[^"]*)?(")/g, (target) => (/^(?:[a-z]+:)?\/\//i.test(target) ? null : join(SITE, target)));
+}
 
 for (const page of pages) {
   const path = join(SITE, page);
@@ -117,7 +154,6 @@ for (const page of pages) {
 // Our own scripts must not turn strings into code or HTML.
 const ownScripts = [
   join(SITE, 'assets/js/site.js'),
-  join(SITE, 'assets/js/ambient.js'),
   join(SITE, 'assets/js/beta.js'),
   join(SITE, 'assets/js/showcase.js'),
   'src/gate/headset.js',

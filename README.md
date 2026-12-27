@@ -68,16 +68,15 @@ Some of the site's background imagery is generated with ChatGPT. It is labelled 
 
 | Asset | Where it is used |
 | --- | --- |
-| `website/assets/img/stars.avif`, `stars.webp` | Star-field picture (ChatGPT). No page uses it at the moment |
 | `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim room behind "Three kinds of Quest player" on the Rollsong page (ChatGPT) |
-| `website/assets/img/games/little-leviathans-icon-*`, `little-leviathans-share.jpg` | Little Leviathans game icon and its first share picture (icon made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
+| `website/assets/img/games/little-leviathans-icon-*` | Little Leviathans game icon (made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
 The headset on the Rollsong page (`src/gate/headset.js`) and the social banner night sky are drawn in code, not generated.
 
 The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
 
-Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body text uses Instrument Sans. All three are under the SIL Open Font License and are served from `website/assets/fonts/`. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
+Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body text uses Instrument Sans. All three are under the SIL Open Font License. Rollsong headings use Rollsong Display, a smaller, renamed copy of TeX Gyre Pagella Bold under the GUST Font License (see `rollsong-display-LICENSE.txt`). All are served from `website/assets/fonts/`. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
 
 ### Local development
 
@@ -88,7 +87,7 @@ npm run verify          # check CSP hashes, third-party loads and unsafe DOM sin
 npx serve website       # serve locally, then open http://localhost:3000
 ```
 
-After editing an inline `<script>` in any page, run `npm run verify -- --fix-hashes` to update that page's Content Security Policy. CI fails if the committed bundle differs from a fresh build or if any security check fails.
+After editing a stylesheet, a script or an inline `<script>`, run `npm run verify -- --fix-hashes`. It updates each page's Content Security Policy and the version in every style and script link (`styles.css?v=...`), so returning visitors never get new pages with old styles. CI fails if the committed bundle differs from a fresh build or if any security check fails.
 
 Every commit must be authored by the owner, with no AI co-author trailers, "Generated with" lines or session links. Dependabot is the only exception, and only for dependency and workflow files. CI checks every new commit and will not deploy otherwise. To catch problems before pushing, enable the local hooks once per clone:
 
