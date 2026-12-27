@@ -13,8 +13,8 @@
   <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
   <link rel="preload" href="assets/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=eb0cfd7f20">
-  <script type="module" src="assets/js/site.js?v=9eab20df8e"></script>
+  <link rel="stylesheet" href="styles.css?v=b30a19dc83">
+  <script type="module" src="assets/js/site.js?v=07cc4ec24d"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -140,9 +140,9 @@
   <main id="main">
     <!-- ===================== Cover ===================== -->
     <section class="cover cover--reef" id="top" aria-labelledby="game-title">
-      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-night-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-night-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
+      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-loop-tall-648.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-loop-tall-648.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
       <div class="cover__name">
-        <h1 id="game-title" class="cover__title"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="908" height="74" alt="Little Leviathans"></h1>
+        <h1 id="game-title" class="cover__title"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="1125" height="74" alt="Little Leviathans"></h1>
         <p class="cover__tag">Raise them small. Awaken the unknown.</p>
         <p class="lede">A cozy 3D game about seven sea Guardians who fell asleep, the reef that went quiet without them, and one egg that is still warm.</p>
         <div class="acts">
@@ -157,7 +157,7 @@
     <section class="dark" id="night" aria-labelledby="night-title">
       <div class="art drift"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-coral-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-coral-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-coral-1280.avif 1280w, assets/img/scenes/reef-coral-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-coral-1280.webp" srcset="assets/img/scenes/reef-coral-1280.webp 1280w, assets/img/scenes/reef-coral-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Tall pink coral glows on the sea floor at night while a small green sea dragon swims past, with an old stone temple lit behind." loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
-        <h2 id="night-title" class="display" data-rise>When the light goes,<br>the reef makes its own.</h2>
+        <h2 id="night-title" class="display" data-reveal="lines">When the light goes,<br>the reef makes its own.</h2>
         <p class="lede">Every stone, leaf and fin in its own colour. And someone small who is still awake.</p>
         <a class="play" href="https://youtu.be/d7XZHyZlCHA" target="_blank" rel="noopener" data-film="d7XZHyZlCHA" data-title="The reef at night" data-game="Little Leviathans"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the second film<span class="sr-only">: The reef at night</span><small>The reef at night · 48 seconds</small></span></a>
         <p class="note">The films play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
@@ -181,12 +181,12 @@
     <!-- ===================== What you do ===================== -->
     <section class="bay" id="play" aria-labelledby="play-title">
       <div class="wrap">
-        <h2 id="play-title" class="display care__head" data-rise>Care first.<br>The reef answers.</h2>
+        <h2 id="play-title" class="display care__head">Care first.<br>The reef answers.</h2>
         <ol class="care">
-          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-hatching-1280.avif 1280w, assets/img/scenes/reef-hatching-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 62vw"><img src="assets/img/scenes/reef-hatching-1280.webp" srcset="assets/img/scenes/reef-hatching-1280.webp 1280w, assets/img/scenes/reef-hatching-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 62vw" width="1280" height="720" alt="Light bursts from an emerald egg on stone stairs, the shell flies apart and a tiny sea turtle floats out with its eyes closed." loading="lazy" decoding="async"></picture></div><p class="care__verb">Hatch</p><h3>Tap the warm egg</h3><p>It cracks, and someone small looks up at you. From that day on, it follows you.</p></li>
-          <li data-rise><div class="care__pic"><img src="assets/img/games/little-leviathans-play-tend-960.webp" srcset="assets/img/games/little-leviathans-play-tend-640.webp 640w, assets/img/games/little-leviathans-play-tend-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="540" loading="lazy" decoding="async" alt="Five dark stones sit in a row of old shell-shaped stone fountains on the sand."></div><p class="care__verb">Tend</p><h3>Use your hands</h3><p>Brush the silt from the coral. Set the kelp upright again. Roll the stones out of the fountains. When a corner of the reef can breathe, an egg appears there.</p></li>
-          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-young-1280.avif 1280w, assets/img/scenes/reef-carapax-young-1920.avif 1920w" sizes="(max-width: 899px) 180vw, 75vw"><img src="assets/img/scenes/reef-carapax-young-1280.webp" srcset="assets/img/scenes/reef-carapax-young-1280.webp 1280w, assets/img/scenes/reef-carapax-young-1920.webp 1920w" sizes="(max-width: 899px) 180vw, 75vw" width="1280" height="720" alt="The baby sea turtle up close, smiling, with big amber eyes and patterned flippers." loading="lazy" decoding="async"></picture></div><p class="care__verb">Raise</p><h3>Let it take its time</h3><p>Feed it when it is hungry, then go and live your day. It is in no hurry, and you do not have to be either.</p></li>
-          <li data-rise><div class="care__pic"><picture><source type="image/avif" srcset="assets/img/scenes/reef-wake-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 60vw"><img src="assets/img/scenes/reef-wake-1280.webp" srcset="assets/img/scenes/reef-wake-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" width="1280" height="720" alt="The same turtle, now large and old, glows green as it swims up over the reef, with a golden fish and a small golden dragon close by." loading="lazy" decoding="async"></picture></div><p class="care__verb">Wake</p><h3>Watch a corner come back</h3><p>A grown Guardian wakes, and its part of the reef wakes with it. Light returns to the arches. The grass starts to sway.</p></li>
+          <li><div class="care__pic" data-reveal="open"><picture><source type="image/avif" srcset="assets/img/scenes/reef-hatching-1280.avif 1280w, assets/img/scenes/reef-hatching-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 62vw"><img src="assets/img/scenes/reef-hatching-1280.webp" srcset="assets/img/scenes/reef-hatching-1280.webp 1280w, assets/img/scenes/reef-hatching-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 62vw" width="1280" height="720" alt="Light bursts from an emerald egg on stone stairs, the shell flies apart and a tiny sea turtle floats out with its eyes closed." loading="lazy" decoding="async"></picture></div><p class="care__verb">Hatch</p><h3>Tap the warm egg</h3><p>It cracks, and someone small looks up at you. From that day on, it follows you.</p></li>
+          <li><div class="care__pic" data-reveal="open"><img src="assets/img/games/little-leviathans-play-tend-960.webp" srcset="assets/img/games/little-leviathans-play-tend-640.webp 640w, assets/img/games/little-leviathans-play-tend-960.webp 960w" sizes="(max-width: 899px) 100vw, 40vw" width="960" height="540" loading="lazy" decoding="async" alt="Five dark stones sit in a row of old shell-shaped stone fountains on the sand."></div><p class="care__verb">Tend</p><h3>Use your hands</h3><p>Brush the silt from the coral. Set the kelp upright again. Roll the stones out of the fountains. When a corner of the reef can breathe, an egg appears there.</p></li>
+          <li><div class="care__pic" data-reveal="open"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-young-1280.avif 1280w, assets/img/scenes/reef-carapax-young-1920.avif 1920w" sizes="(max-width: 899px) 180vw, 75vw"><img src="assets/img/scenes/reef-carapax-young-1280.webp" srcset="assets/img/scenes/reef-carapax-young-1280.webp 1280w, assets/img/scenes/reef-carapax-young-1920.webp 1920w" sizes="(max-width: 899px) 180vw, 75vw" width="1280" height="720" alt="The baby sea turtle up close, smiling, with big amber eyes and patterned flippers." loading="lazy" decoding="async"></picture></div><p class="care__verb">Raise</p><h3>Let it take its time</h3><p>Feed it when it is hungry, then go and live your day. It is in no hurry, and you do not have to be either.</p></li>
+          <li><div class="care__pic" data-reveal="open"><picture><source type="image/avif" srcset="assets/img/scenes/reef-wake-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 60vw"><img src="assets/img/scenes/reef-wake-1280.webp" srcset="assets/img/scenes/reef-wake-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" width="1280" height="720" alt="The same turtle, now large and old, glows green as it swims up over the reef, with a golden fish and a small golden dragon close by." loading="lazy" decoding="async"></picture></div><p class="care__verb">Wake</p><h3>Watch a corner come back</h3><p>A grown Guardian wakes, and its part of the reef wakes with it. Light returns to the arches. The grass starts to sway.</p></li>
         </ol>
       </div>
     </section>
@@ -196,7 +196,7 @@
       <div class="art drift"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-grown-1280.avif 1280w, assets/img/scenes/reef-carapax-grown-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-carapax-grown-1280.webp" srcset="assets/img/scenes/reef-carapax-grown-1280.webp 1280w, assets/img/scenes/reef-carapax-grown-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Daylight in the reef: a large sea turtle, a golden fish and a small golden dragon among kelp and old stone arches." loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
         <div class="seven__copy">
-          <h2 id="seven-title" class="display" data-rise>You will learn<br>who is who.</h2>
+          <h2 id="seven-title" class="display" data-reveal="lines">You will learn<br>who is who.</h2>
           <p>One peeks out from behind the kelp, then folds its wings over its face. One naps in the same spot every day. One collects small shells and holds them up for you to see. One hums back when you tap.</p>
 <p>You can meet Carapax in <a href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="From egg to Guardian" data-game="Little Leviathans">the first film</a>. The others would rather introduce themselves.</p>
         </div>
@@ -206,7 +206,7 @@
     <!-- ===================== One question, answered by the visitor ===================== -->
     <section class="ask" id="ask" aria-labelledby="ask-title">
       <div class="wrap ask__grid">
-        <h2 id="ask-title" class="display" data-rise>Just another<br>aquarium?</h2>
+        <h2 id="ask-title" class="display">Just another<br>aquarium?</h2>
         <div class="ask__body" data-ask="little-leviathans">
         <p>Fair question. Here is what you will not find in it:</p>
         <ul class="ask__list">
@@ -271,7 +271,7 @@
     <!-- ===================== At a glance ===================== -->
     <section id="facts" aria-labelledby="facts-title">
       <div class="wrap sheet">
-        <h2 id="facts-title" class="display" data-rise>The facts so far.</h2>
+        <h2 id="facts-title" class="display">The facts so far.</h2>
         <dl class="specs">
           <div><dt>Platform</dt><dd>Android</dd></div>
           <div><dt>Status</dt><dd>In development</dd></div>
@@ -288,7 +288,7 @@
     <!-- ===================== Questions ===================== -->
     <section class="answers" id="faq" aria-labelledby="faq-title">
       <div class="wrap answers__grid">
-        <h2 id="faq-title" class="display" data-rise>Quick answers.</h2>
+        <h2 id="faq-title" class="display">Quick answers.</h2>
         <div class="answers__list">
           <article><h3>Is it just another aquarium game?</h3><p>It looks like one at first: a reef, and fish to look after. But it is about seven creatures you raise from the egg, each with its own place, voice and habits, and about a reef that wakes up with them.</p></article>
           <article><h3>When can I play it?</h3><p>It has no release date yet. <a href="#join">The steps on the way there</a> are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens.</p></article>
@@ -325,7 +325,7 @@
         </ul>
       </nav>
     </div>
-    <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</p>
+    <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is the independent, one-person project of Vikas Sahani and is not affiliated with or endorsed by Meta, Google or any other company.</p>
   </footer>
 </body>
 </html>

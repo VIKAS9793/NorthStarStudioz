@@ -24,7 +24,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-**Official Contact for Licensing & Partnerships:**  
+**Contact for licensing questions:**  
 Vikas Sahani &bull; NorthStar Studioz  
 Email: [studioznorthstar@gmail.com](mailto:studioznorthstar@gmail.com)  
 GitHub: [@VIKAS9793](https://github.com/VIKAS9793)

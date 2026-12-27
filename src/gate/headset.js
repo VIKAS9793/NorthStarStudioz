@@ -13,9 +13,8 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const easeOutBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
-const easeOutCubic = (t) => 1 - (1 - t) ** 3;
-const clamp01 = (t) => Math.min(1, Math.max(0, t));
+// Gives the page a turn between two heavy steps, so building the headset never blocks a scroll.
+const breathe = () => globalThis.scheduler?.yield?.() ?? new Promise((next) => { setTimeout(next); });
 
 // ---- Geometry helpers -------------------------------------------------
 
@@ -151,7 +150,7 @@ function buildHeadset() {
   return { group: g, glass };
 }
 
-export function createHeadset(canvas) {
+export async function createHeadset(canvas) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -163,10 +162,12 @@ export function createHeadset(canvas) {
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = SRGBColorSpace;
 
+  await breathe();
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.55;
+  await breathe();
 
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
   const CAM_Z = 7.4;
@@ -178,6 +179,7 @@ export function createHeadset(canvas) {
   const rimV = new PointLight(0xffb45e, 26, 12); rimV.position.set(3.4, -0.8, -2.2); scene.add(rimV);
 
   const { group: headset, glass } = buildHeadset();
+  await breathe();
   // The visor reflects its own environment: a black room lit only by a few
   // neon strips, so it reads as dark glass with coloured streaks rather than
   // mirroring the grey studio used to light the shell.
@@ -198,6 +200,7 @@ export function createHeadset(canvas) {
   // Since three r163, envMapIntensity only scales a material's own envMap.
   glass.envMap = glassEnv;
   glass.envMapIntensity = 1;
+  await breathe();
   const rig = new Group();
   rig.add(headset);
   scene.add(rig);
@@ -210,7 +213,7 @@ export function createHeadset(canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(h, 1);
     // Keep the headset a sensible size on tall/narrow screens.
-    camera.fov = camera.aspect < 0.8 ? 46 : 27;
+    camera.fov = camera.aspect < 0.8 ? 34 : 19.6; // the same size as the still picture it replaces
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);
@@ -229,7 +232,7 @@ export function createHeadset(canvas) {
   const hit = new Vector3();
   const lookEuler = new Euler(0, 0, 0, 'YXZ');
   const lookTarget = new Quaternion();
-  const facing = new Quaternion(); // identity: looking at the viewer
+  const facing = new Quaternion().setFromEuler(new Euler(0.03, 0.3, 0, 'YXZ')); // at rest: the pose of the still picture
   let hasPointer = false;
 
   const onMove = (e) => {
@@ -252,6 +255,7 @@ export function createHeadset(canvas) {
     return lookTarget.setFromEuler(lookEuler.set(-pitch, yaw, 0));
   }
 
+  rig.quaternion.copy(facing);
   let t0 = performance.now();
   let last = t0;
 
@@ -262,17 +266,14 @@ export function createHeadset(canvas) {
     // Frame-rate independent smoothing: responsive, but never jittery.
     const follow = 1 - Math.exp(-dt * 9);
 
-    // Entrance: spin in two full turns and settle, then track the cursor.
-    const k = clamp01((t - 0.2) / 1.6);
-    rig.scale.setScalar(Math.max(easeOutBack(clamp01((t - 0.2) / 1.1)), 0.0001));
-    headset.rotation.y = -Math.PI * 4 * (1 - easeOutCubic(k));
+    // No entrance of its own: it dissolves in where the still picture was, then turns to the cursor.
     rig.position.y = Math.sin(t * 1.3) * 0.05;
     rig.quaternion.slerp(aim(), follow);
     renderer.render(scene, camera);
   }
   // Compile every shader before the first frame. With KHR_parallel_shader_compile
   // this happens off the main thread, so the page stays responsive; the headset
-  // starts its entrance only once it can render without a hitch.
+  // appears only once it can render without a hitch.
   let started = false;
   let running = true;
   let disposed = false;

@@ -14,9 +14,9 @@
   <link rel="preload" href="assets/fonts/rollsong-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/svg+xml" href="assets/img/titles/rollsong.svg">
-  <link rel="stylesheet" href="styles.css?v=eb0cfd7f20">
-  <script type="module" src="assets/js/site.js?v=9eab20df8e"></script>
-  <script type="module" src="assets/js/showcase.js?v=a372c12c93"></script>
+  <link rel="stylesheet" href="styles.css?v=b30a19dc83">
+  <script type="module" src="assets/js/site.js?v=07cc4ec24d"></script>
+  <script type="module" src="assets/js/showcase.js?v=a6f369b33f"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -57,7 +57,7 @@
           "https://northstarstudioz.space/assets/img/rollsong/rollsong-share-1280.webp"
         ],
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Meta Horizon OS, Android",
+        "operatingSystem": "Meta Horizon OS",
         "gamePlatform": ["Meta Quest 3", "Meta Quest 3S"],
         "playMode": "SinglePlayer",
         "softwareVersion": "0.2.0",
@@ -149,7 +149,7 @@
     <section class="bay" id="highlights" aria-labelledby="highlights-title">
       <div class="wrap">
         <div class="demo__head">
-          <h2 id="highlights-title" class="display" data-rise>Your table<br>is the level.</h2>
+          <h2 id="highlights-title" class="display" data-reveal="lines">Your table<br>is the level.</h2>
           <ul class="tags" aria-label="Rollsong at a glance"><li>5 musical tracks</li><li>Bare hands or controllers</li><li>Seated tabletop mixed reality</li><li>First 10 verified testers credited</li></ul>
         </div>
         <div data-showcase>
@@ -210,8 +210,8 @@
       <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-bells-1100.avif 1100w" sizes="100vw"><img src="assets/img/scenes/rollsong-bells-1100.webp" srcset="assets/img/scenes/rollsong-bells-1100.webp 1100w" sizes="100vw" width="1100" height="470" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap tune__grid">
         <div class="tune__copy">
-          <h2 id="tune-title" class="display" data-rise>Track 5, on the bells.</h2>
-          <button class="btn" type="button" aria-pressed="false" data-rollsong-chime>Hear Track 5 bell chime</button>
+          <h2 id="tune-title" class="display">Track 5, on the bells.</h2>
+          <button class="btn" type="button" data-rollsong-chime>Hear Track 5 bell chime</button>
           <p class="chime-status" role="status" data-chime-status></p>
         </div>
         <ol class="score" aria-hidden="true" data-score><li class="n-c5 b0"></li><li class="n-d5 b1"></li><li class="n-e5 b4"></li><li class="n-d5 b6"></li><li class="n-c5 b8"></li><li class="n-a4 b9"></li></ol>
@@ -221,7 +221,7 @@
     <!-- ===================== The closed beta ===================== -->
     <section class="bay" id="join" aria-labelledby="join-title">
       <div class="wrap">
-        <h2 id="join-title" class="display" data-rise>Play for a week.<br>Shape the launch.</h2>
+        <h2 id="join-title" class="display">Play for a week.<br>Shape the launch.</h2>
         <ol class="week" aria-label="How the closed beta works">
           <li><h3 class="title">One tester per headset</h3><p>Apply with your Meta email (aged 18+ for Private Meta channels). One Quest headset and account per slot.</p></li>
           <li><h3 class="title">7 days, 15+ minutes daily</h3><p>Play all five tracks daily on your table and test bare-hand chime placement, snapping, and Table Height.</p></li>
@@ -258,7 +258,7 @@
           <canvas></canvas>
         </div>
         <div>
-          <h2 id="tech-title" class="display" data-rise>Built for the headset.<br>No PC in the loop.</h2>
+          <h2 id="tech-title" class="display">Built for the headset.<br>No PC in the loop.</h2>
           <dl class="specs">
           <div><dt>Runtime</dt><dd>Meta Horizon OS (Standalone)</dd></div>
           <div><dt>Devices</dt><dd>Meta Quest 3 &amp; Quest 3S</dd></div>
@@ -281,7 +281,7 @@
     <!-- ===================== Questions ===================== -->
     <section class="answers" id="faq" aria-labelledby="faq-title">
       <div class="wrap answers__grid">
-        <h2 id="faq-title" class="display" data-rise>Quick answers.</h2>
+        <h2 id="faq-title" class="display">Quick answers.</h2>
         <div class="answers__list">
           <article><h3>Which headsets does Rollsong support?</h3><p>Meta Quest 3 and Meta Quest 3S, running standalone on the headset with bare hands or optional Touch controllers and no PC.</p></article>
           <article><h3>How does the Founding 10 Playtester Credit work?</h3><p>Each slot covers <strong>one person, one Meta Horizon account, and one Quest 3 or 3S headset</strong> (18+ for Private Meta channels). Credits go to the first 10 verified testers who play for <strong>7 days (15+ min/day)</strong> and submit feedback plus in-headset proof—reserving a queue spot alone does not lock a credit.</p></article>
@@ -295,7 +295,7 @@
     <section class="last" id="feedback" aria-labelledby="feedback-title">
       <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-snap-1090.avif 1090w" sizes="100vw"><img src="assets/img/scenes/rollsong-snap-1090.webp" srcset="assets/img/scenes/rollsong-snap-1090.webp 1090w" sizes="100vw" width="1090" height="613" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
-        <h2 id="feedback-title" class="display" data-rise>Play it. Tell us.</h2>
+        <h2 id="feedback-title" class="display">Play it. Tell us.</h2>
         <p class="lede">Submit playtest notes straight from Quest Browser, or request a rolling 18+ Closed Beta invite.</p>
         <div class="acts">
           <a class="btn" href="beta#feedback-builder">Open 9-question feedback</a>
@@ -324,7 +324,7 @@
         </ul>
       </nav>
     </div>
-    <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</p>
+    <p class="foot__legal">© 2026 NorthStar Studioz. Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is the independent, one-person project of Vikas Sahani and is not affiliated with or endorsed by Meta, Google or any other company.</p>
   </footer>
 </body>
 </html>

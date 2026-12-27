@@ -17,7 +17,12 @@ function initShowcase(root) {
 
   function activate(nextTab, { focus = false, scroll = true } = {}) {
     const idx = tabs.indexOf(nextTab);
+    const from = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
     if (idx < 0) return;
+    if (idx !== from) {
+      root.classList.add('is-turning'); // the first panel is simply there; only a change moves
+      root.classList.toggle('is-back', idx < from);
+    }
 
     tabs.forEach((tab, i) => {
       const selected = i === idx;
@@ -27,6 +32,7 @@ function initShowcase(root) {
 
     panels.forEach((panel, i) => {
       const selected = i === idx;
+      panel.classList.toggle('was', i === from && idx !== from); // its picture stays until the new one covers it
       if (selected) {
         panel.removeAttribute('hidden');
       } else {
@@ -41,6 +47,8 @@ function initShowcase(root) {
       nextTab.focus();
     }
   }
+
+  root.addEventListener('animationend', (e) => { if (e.animationName === 'gone') e.target.classList.remove('was'); });
 
   tablist.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
@@ -63,6 +71,30 @@ function initShowcase(root) {
     activate(tabs[nextIdx], { focus: true });
   });
 
+  // Closed panels do not load their pictures by themselves. Fetch them once the showcase is on screen,
+  // so a turn never opens onto an empty frame.
+  if (!navigator.connection?.saveData) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      root.querySelectorAll('.rs-media img').forEach((img) => { img.loading = 'eager'; });
+    }).observe(tablist);
+  }
+
+  // On touch screens a sideways swipe on the picture turns to the next panel. The tabs stay the main
+  // control, and up and down always belong to the page (touch-action in styles.css).
+  let startX = null;
+  const stage = root.querySelector('.rs-stage');
+  stage.addEventListener('pointerdown', (e) => { startX = e.pointerType === 'touch' && e.isPrimary && e.target.closest('.rs-media') ? e.clientX : null; });
+  stage.addEventListener('pointercancel', () => { startX = null; });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const moved = e.clientX - startX;
+    startX = null;
+    const next = tabs[tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true') - Math.sign(moved)];
+    if (Math.abs(moved) > 44 && next) activate(next, { scroll: false });
+  });
+
   // Sync tab selection when find-in-page opens a hidden="until-found" panel.
   panels.forEach((panel, i) => {
     panel.addEventListener('beforematch', () => activate(tabs[i], { scroll: true }));
@@ -76,6 +108,7 @@ if (chimeBtn) {
   let audioCtx = null;
   let playingTimer = 0;
   let noteTimers = [];
+  let sounding = [];
   const notes = [...document.querySelectorAll('[data-score] li')];
 
   // Track 5 "Rollsong": C5(b0), D5(b1), E5(b4), D5(b6), C5(b8), A4(b9) at 0.3s per beat.
@@ -102,6 +135,7 @@ if (chimeBtn) {
       osc.connect(gain).connect(ctx.destination);
       osc.start(t);
       osc.stop(t + decay + 0.05);
+      sounding.push(osc);
     }
   }
 
@@ -111,6 +145,8 @@ if (chimeBtn) {
     audioCtx ??= new Ctx();
     audioCtx.resume?.();
 
+    sounding.forEach((osc) => osc.stop()); // pressed again: start over instead of playing twice
+    sounding = [];
     const start = audioCtx.currentTime + 0.03;
     for (const [, midi, beat] of MOTIF) {
       triggerBell(audioCtx, start + beat * BEAT_S, midi);
@@ -125,10 +161,8 @@ if (chimeBtn) {
       void note.offsetWidth; // restart the ring when a note is struck again
       note.classList.add('is-on');
     }, 30 + beat * BEAT_S * 1000));
-    chimeBtn.setAttribute('aria-pressed', 'true');
     if (chimeStatus) chimeStatus.textContent = 'Playing Track 5 motif: C5, D5, E5, D5, C5, A4';
     playingTimer = setTimeout(() => {
-      chimeBtn.setAttribute('aria-pressed', 'false');
       if (chimeStatus) chimeStatus.textContent = '';
     }, 3400);
   });

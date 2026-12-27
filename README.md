@@ -5,7 +5,7 @@
 <h1 align="center">NorthStar Studioz</h1>
 
 <p align="center">
-  An independent game studio making hand-tracked VR and mixed reality games for Meta Quest, and games for Android.
+  One person’s independent game project, making hand-tracked VR and mixed reality games for Meta Quest, and games for Android.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ## About
 
-NorthStar Studioz is an independent game studio based in India, founded by Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)). Its first in-house game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is officially in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
+NorthStar Studioz is the independent, self-funded passion project of Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)), based in Mumbai, India. One person makes the games. There is no physical studio, no employees, no outside funding and no commercial partners, and there are no open roles. Its first game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
 
 This repository contains the studio website and its public policies. Game source code, design documents and roadmaps are kept private.
 
@@ -97,7 +97,7 @@ git config core.hooksPath .githooks   # commit-msg and pre-push ownership checks
 
 ## Contact
 
-Email [studioznorthstar@gmail.com](mailto:studioznorthstar@gmail.com) for questions, partnerships or press. See [SUPPORT.md](SUPPORT.md) for other ways to reach us.
+Email [studioznorthstar@gmail.com](mailto:studioznorthstar@gmail.com) for press enquiries or questions about the games. See [SUPPORT.md](SUPPORT.md) for other ways to reach us.
 
 ## Policies
 
@@ -106,4 +106,4 @@ Email [studioznorthstar@gmail.com](mailto:studioznorthstar@gmail.com) for questi
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report issues and suggest changes
 - [CODEOWNERS](.github/CODEOWNERS)
 
-<sub>Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with or endorsed by Meta.</sub>
+<sub>Meta, Meta Quest and Meta Horizon OS are trademarks of Meta Platforms, Inc. NorthStar Studioz is an independent developer and is not affiliated with, sponsored by or endorsed by Meta, Google or any other company.</sub>

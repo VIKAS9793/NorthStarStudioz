@@ -1,11 +1,11 @@
-# Support & Community
+# Support
 
-Welcome to the **NorthStar Studioz** community and developer support portal.
+**NorthStar Studioz** is one person’s independent project, so every message goes to the founder.
 
 ## Getting Help
 
-### 1. Official Email Support
-For inquiries, bug reports, or partnership opportunities, contact:
+### 1. Email
+For general enquiries, press questions, bug reports or questions about the games, contact:
 * **Email:** [studioznorthstar@gmail.com](mailto:studioznorthstar@gmail.com)
 * **Response Time:** Typically within 24–48 hours.
 

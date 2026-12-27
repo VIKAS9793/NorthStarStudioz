@@ -2,7 +2,7 @@
 // the film theatre, the studio film, and opt-in analytics.
 
 const root = document.documentElement;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -13,18 +13,44 @@ const el = (tag, props = {}, ...children) => {
 /* ---------- Quiet motion: one switch that calms everything, remembered on this device ---------- */
 const QUIET_KEY = 'ns-quiet-motion';
 let quiet = false;
-try { quiet = localStorage.getItem(QUIET_KEY) === '1'; } catch { /* storage blocked: the switch still works for this visit */ }
+const readQuiet = () => { try { quiet = localStorage.getItem(QUIET_KEY) === '1'; } catch { /* storage blocked: the switch still works for this visit */ } };
+readQuiet();
 /** True when movement should stay off: the visitor chose Quiet, or the system asks for reduced motion. */
-const calm = () => reduceMotion || quiet;
+const calm = () => reduceMotion.matches || quiet;
 function setQuiet(on, save) {
   quiet = on;
   root.dataset.calm = String(calm());
-  document.querySelectorAll('[data-quiet]').forEach((button) => button.setAttribute('aria-pressed', String(on)));
+  document.querySelectorAll('[data-quiet]').forEach(showQuiet);
   if (save) { try { localStorage.setItem(QUIET_KEY, on ? '1' : '0'); } catch { /* see above */ } }
   dispatchEvent(new Event('ns-calm-change'));
 }
+/** The switch shows what is true. When the system already asks for stillness there is nothing to switch. */
+function showQuiet(button) {
+  button.setAttribute('aria-pressed', String(calm()));
+  button.disabled = reduceMotion.matches;
+}
 setQuiet(quiet, false);
-document.querySelectorAll('[data-quiet]').forEach((button) => button.addEventListener('click', () => setQuiet(!quiet, true)));
+reduceMotion.addEventListener('change', () => setQuiet(quiet, false));
+document.querySelectorAll('[data-quiet]').forEach((button) => button.addEventListener('click', () => {
+  root.classList.add('is-settled'); // the opening has been seen: turning motion back on does not replay it
+  setQuiet(!quiet, true);
+}));
+// A page kept ready by the browser, or open in another tab, may have missed a change.
+const recheckQuiet = () => { readQuiet(); setQuiet(quiet, false); };
+addEventListener('pageshow', (e) => { if (e.persisted) recheckQuiet(); });
+addEventListener('storage', (e) => { if (e.key === QUIET_KEY) recheckQuiet(); });
+document.addEventListener('prerenderingchange', recheckQuiet, { once: true });
+
+/** Plays an element's way out (.is-leaving in styles.css), then finishes. Asking twice does nothing. */
+async function leave(node, finish) {
+  if (node.classList.contains('is-leaving')) return;
+  node.classList.add('is-leaving');
+  await Promise.allSettled(node.getAnimations().map((animation) => animation.finished));
+  finish();
+  node.classList.remove('is-leaving');
+}
+// Safari shows :active on touch only when the page listens for touches.
+document.addEventListener('touchstart', () => {}, { passive: true });
 
 /* ---------- Moved sections: the games left the home page, so old shared links open the game's own page ---------- */
 if (document.querySelector('[data-home]')) {
@@ -46,8 +72,11 @@ if (topBar) {
   let last = scrollY;
   const update = () => {
     const y = scrollY;
-    topBar.classList.toggle('is-solid', y > innerHeight * 0.75 && y < last);
-    if (Math.abs(y - last) > 6) { topBar.classList.toggle('is-away', y > last && y > 160); last = y; }
+    if (Math.abs(y - last) > 6) { // a small nudge changes nothing
+      topBar.classList.toggle('is-solid', y > innerHeight * 0.75 && y < last);
+      topBar.classList.toggle('is-away', y > last && y > 160);
+      last = y;
+    }
     if (y < 80) topBar.classList.remove('is-solid', 'is-away');
   };
   addEventListener('scroll', update, { passive: true });
@@ -70,7 +99,7 @@ function buildMenu() {
     .forEach((entry, i) => { const li = el('li', {}, link(entry)); li.style.setProperty('--n', i); list.append(li); });
   const still = el('button', { type: 'button', textContent: 'Quiet motion' });
   still.className = 'quiet';
-  still.setAttribute('aria-pressed', String(quiet));
+  showQuiet(still);
   still.dataset.quiet = '';
   still.addEventListener('click', () => setQuiet(!quiet, true));
   const small = el('div', { className: 'menu__small' }, link(['beta', 'Rollsong beta']), link(['privacy', 'Privacy']), link(['terms', 'Terms']), still);
@@ -80,21 +109,42 @@ function buildMenu() {
   const dialog = el('dialog', { className: 'menu' }, art, el('div', { className: 'menu__bar' }, mark, close), el('nav', {}, list), small);
   dialog.setAttribute('aria-label', 'Menu');
   dialog.querySelector('nav').setAttribute('aria-label', 'Site');
-  const leave = () => {
-    if (calm()) { dialog.close(); return; }
-    dialog.classList.add('is-leaving');
-    setTimeout(() => { dialog.classList.remove('is-leaving'); dialog.close(); }, 380);
-  };
-  close.addEventListener('click', leave);
-  dialog.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
-  dialog.addEventListener('click', (e) => { if (e.target.closest('a')) dialog.close(); });
+  const shut = () => leave(dialog, () => dialog.close());
+  close.addEventListener('click', shut);
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  // A place on this page: go there behind the menu, then lift the menu off it. Another page: the menu
+  // stays until that page takes over.
+  dialog.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    const place = a?.hash && a.pathname === location.pathname && document.querySelector(a.hash);
+    if (!place || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    place.scrollIntoView({ behavior: 'instant' });
+    shut();
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted) dialog.close(); }); // back from that page
   document.body.append(dialog);
   return dialog;
 }
 
+/* ---------- Between pages: a game's title travels to the top of its page ----------
+   Only when it is the title being opened, and only when the visitor can see it. Otherwise the pages
+   simply dissolve (styles.css). */
+addEventListener('pageswap', (e) => {
+  if (!e.viewTransition || !e.activation) return;
+  const to = new URL(e.activation.entry.url).pathname.replace(/^\/|\.html$/g, '');
+  const title = document.querySelector({ rollsong: 'h2 .vt-rollsong', 'little-leviathans': 'h2 .vt-reef' }[to] ?? ':not(*)');
+  if (!title) return;
+  const box = title.getBoundingClientRect();
+  const seen = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+  if (seen && box.top >= 0 && title.closest('h2').contains(seen)) title.classList.add('is-travelling');
+});
+addEventListener('pageshow', () => document.querySelector('.is-travelling')?.classList.remove('is-travelling'));
+
 /* ---------- Summit: the layers part a little as the pointer moves ---------- */
 const summit = document.querySelector('[data-summit]');
-if (summit && finePointer && !reduceMotion) {
+if (summit && finePointer) {
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
   const step = () => {
     x += (tx - x) * 0.06;
@@ -121,45 +171,79 @@ document.querySelectorAll('[data-lit]').forEach((p) => {
   }));
 });
 
-/* ---------- Reveals: only what is still below the fold is ever hidden ---------- */
-if (!calm()) {
+/* ---------- Reveals: a few headlines, titles and pictures (data-reveal, see styles.css) ----------
+   Only what is still below the fold is ever hidden, and each one plays once. */
+const reveals = calm() ? [] : [...document.querySelectorAll('[data-reveal]')].filter((node) => node.getBoundingClientRect().top >= innerHeight);
+if (reveals.length) {
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      io.unobserve(target);
+      // A picture opens once it is there. On a slow connection it opens anyway, a moment later.
+      const pictures = Promise.allSettled([...target.querySelectorAll('img')].map((img) => img.decode()));
+      Promise.race([pictures, new Promise((done) => setTimeout(done, 400))]).then(() => target.classList.add('is-in'));
+    }
   }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('[data-rise]').forEach((node) => {
-    if (node.getBoundingClientRect().top < innerHeight) return;
-    node.classList.add('will-rise');
+  for (const node of reveals) {
+    fetchEarly(node);
+    if (node.dataset.reveal === 'lines') maskLines(node);
+    node.classList.add('will-reveal');
     io.observe(node);
-  });
+  }
+}
+/** Browsers do not load a lazy picture that is clipped away, so ask for it when its scene is a screen or two off. */
+function fetchEarly(node) {
+  const pictures = node.querySelectorAll('img[loading="lazy"]');
+  if (!pictures.length) return;
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    observer.disconnect();
+    pictures.forEach((img) => { img.loading = 'eager'; });
+  }, { rootMargin: '1200px 0px' }).observe(node);
+}
+/** Puts each written line of a heading (split at <br>) behind its own edge. The words stay real text. */
+function maskLines(heading) {
+  const lines = [[]];
+  for (const node of [...heading.childNodes]) { if (node.nodeName === 'BR') lines.push([]); else lines.at(-1).push(node); }
+  heading.replaceChildren(...lines.flatMap((nodes, n) => {
+    const mask = el('span', { className: 'mask' }, el('span', {}, ...nodes));
+    mask.style.setProperty('--n', n);
+    return n ? [' ', mask] : [mask];
+  }));
 }
 
 /* ---------- Scene loops: short silent clips from the games ----------
-   The still is always there. The clip loads when its scene comes near, plays only while it is on
-   screen, and never loads for Quiet motion, reduced motion, data saver or a slow connection. */
+   The still is always there. The clip loads when its scene comes near and plays only while its scene
+   is the one in front: two at once would halve the frame rate and split the attention. It never loads
+   for Quiet motion, reduced motion, data saver or a slow connection. */
 const slow = () => navigator.connection?.saveData || /(^|-)[23]g$/.test(navigator.connection?.effectiveType || '');
 const loops = [...document.querySelectorAll('video[data-loop]')];
 if (loops.length) {
-  const onScreen = new Set();
-  const start = (video) => {
-    if (calm() || slow() || !onScreen.has(video)) return;
-    if (!video.src) {
-      video.addEventListener('playing', () => video.classList.add('is-live'), { once: true });
-      // Tall screens get a clip cut to their shape, so they never download the sides they would not see.
-      const size = innerWidth < 900 && innerHeight > innerWidth ? 'tall' : innerWidth * Math.min(devicePixelRatio, 2) > 1500 ? 1920 : 1280;
-      video.src = `assets/media/${video.dataset.loop}-${size}.mp4`;
-    }
-    video.play().catch(() => {});
+  const share = new Map(); // how much of each clip is inside the screen
+  const load = (video) => {
+    if (video.src) return;
+    video.addEventListener('playing', () => { if (!calm()) video.classList.add('is-live'); }, { once: true });
+    // Tall screens get a clip cut to their shape, so they never download the sides they would not see.
+    const size = innerWidth < 900 && innerHeight > innerWidth ? 'tall' : innerWidth * Math.min(devicePixelRatio, 2) > 1500 ? 1920 : 1280;
+    video.preload = 'auto';
+    video.src = `assets/media/${video.dataset.loop}-${size}.mp4`;
+  };
+  const direct = () => {
+    const near = calm() || slow() ? [] : loops.filter((video) => share.get(video) >= 0.15);
+    const front = near.findLast((video) => share.get(video) >= 0.5) ?? near[0]; // a later scene covers the one before
+    near.forEach(load);
+    loops.forEach((video) => { if (video === front) video.play().catch(() => {}); else video.pause(); });
   };
   const io = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) { onScreen.add(target); start(target); } else { onScreen.delete(target); target.pause(); }
-    }
-  }, { threshold: 0.15 });
+    for (const { target, intersectionRatio } of entries) share.set(target, intersectionRatio);
+    direct();
+  }, { threshold: [0, 0.15, 0.5] });
   const begin = () => loops.forEach((video) => io.observe(video));
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
-  addEventListener('ns-calm-change', () => loops.forEach((video) => {
-    if (calm()) { video.pause(); video.classList.remove('is-live'); } else { if (video.src) video.classList.add('is-live'); start(video); }
-  }));
+  addEventListener('ns-calm-change', () => {
+    loops.forEach((video) => video.classList.toggle('is-live', !calm() && video.currentTime > 0));
+    direct();
+  });
 }
 
 /* ---------- Reef and table: on wide screens the table slides over the pinned reef (see styles.css).
@@ -175,6 +259,7 @@ const craft = document.querySelector('[data-craft]');
 if (craft) {
   const lines = [...craft.querySelectorAll('details')];
   const pictures = [...document.querySelectorAll('[data-craft-art] picture')];
+  fetchEarly(document.querySelector('[data-craft-art]'));
   lines.forEach((line, i) => {
     line.addEventListener('toggle', () => { if (line.open) pictures.forEach((p, j) => p.classList.toggle('is-on', j === i)); });
     // One line stays open, so the picture always has its words.
@@ -186,10 +271,18 @@ if (craft) {
 const room = document.querySelector('[data-room]');
 const roomSwitch = document.querySelector('[data-passthrough]');
 if (room && roomSwitch) {
+  const view = room.querySelector('.art');
+  addEventListener('resize', () => room.style.removeProperty('--reach'), { passive: true }); // back to "everything" (styles.css)
   const setRoom = (on) => {
+    // The circle is just large enough for the farthest corner, so closing shows from the first frame.
     const a = roomSwitch.getBoundingClientRect(), b = room.getBoundingClientRect();
-    room.style.setProperty('--px', `${Math.round(a.left - b.left + 25)}px`);
-    room.style.setProperty('--py', `${Math.round(a.top - b.top + a.height / 2)}px`);
+    const x = a.left - b.left + 25, y = a.top - b.top + a.height / 2;
+    view.style.transition = 'none';
+    room.style.setProperty('--px', `${Math.round(x)}px`);
+    room.style.setProperty('--py', `${Math.round(y)}px`);
+    room.style.setProperty('--reach', `${Math.ceil(Math.hypot(Math.max(x, b.width - x), Math.max(y, b.height - y)))}px`);
+    void view.offsetWidth;
+    view.style.transition = '';
     room.classList.toggle('is-void', !on);
     roomSwitch.setAttribute('aria-pressed', String(on));
   };
@@ -209,19 +302,32 @@ if (room && roomSwitch) {
 const kit = document.querySelector('[data-headset]');
 if (kit && finePointer && innerWidth >= 900 && !calm() && !slow()) {
   let scene = null, loading = false, visible = false;
-  const io = new IntersectionObserver(async (entries) => {
-    visible = entries[entries.length - 1].isIntersecting;
-    if (visible && !loading) {
+  // Building it keeps the page busy for about half a second, whatever we do. So it is built a few screens
+  // ahead and only while the visitor is reading, not moving. If they never pause, the still picture stays.
+  const pause = () => new Promise((done) => {
+    let timer = 0;
+    const signs = ['scroll', 'pointerdown', 'keydown'];
+    const again = () => { clearTimeout(timer); timer = setTimeout(() => { signs.forEach((s) => removeEventListener(s, again)); done(); }, 500); };
+    signs.forEach((s) => addEventListener(s, again, { passive: true }));
+    again();
+  });
+  new IntersectionObserver(async (entries, observer) => {
+    if (entries.some((e) => e.isIntersecting) && !loading) {
       loading = true;
+      observer.disconnect();
       try {
-        const { createHeadset } = await import('./gate-3d.js?v=7a5f2f94cf');
-        scene = createHeadset(kit.querySelector('canvas'));
+        const { createHeadset } = await import('./gate-3d.js?v=89e906915e');
+        await pause();
+        scene = await createHeadset(kit.querySelector('canvas'));
+        scene?.run(visible && !calm());
         if (scene && await scene.ready) kit.classList.add('is-3d');
       } catch { /* the still picture stays */ }
     }
+  }, { rootMargin: '2600px 0px' }).observe(kit);
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
     scene?.run(visible && !calm());
-  }, { rootMargin: '120px 0px' });
-  io.observe(kit);
+  }, { rootMargin: '120px 0px' }).observe(kit);
   addEventListener('ns-calm-change', () => scene?.run(visible && !calm()));
 }
 
@@ -264,6 +370,8 @@ function initReel(reel) {
     else video.pause();
   });
 
+  addEventListener('ns-calm-change', () => { if (calm()) { autoPaused = false; started = true; video.pause(); } });
+
   if (frugal) return; // the visitor starts it with the button
   new IntersectionObserver((entries, observer) => {
     if (entries.some((e) => e.isIntersecting)) { load(); observer.disconnect(); }
@@ -292,8 +400,11 @@ document.querySelectorAll('a[data-film]').forEach((link) => link.addEventListene
     el('div', { className: 'theatre__bar' }, el('p', { textContent: link.dataset.title }), close),
     el('div', { className: 'theatre__stage' }, player));
   theatre.setAttribute('aria-label', link.dataset.title);
-  close.addEventListener('click', () => theatre.close());
-  theatre.addEventListener('click', (event) => { if (event.target.matches('.theatre__stage')) theatre.close(); });
+  const shut = () => leave(theatre, () => theatre.close());
+  close.addEventListener('click', shut);
+  theatre.addEventListener('cancel', (event) => { event.preventDefault(); shut(); });
+  theatre.addEventListener('click', (event) => { if (event.target.matches('.theatre__stage')) shut(); });
+  player.addEventListener('load', () => player.parentElement?.classList.add('is-ready'), { once: true });
   theatre.addEventListener('close', () => { theatre.remove(); link.focus({ preventScroll: true }); });
   document.body.append(theatre);
   theatre.showModal();
@@ -497,6 +608,7 @@ function askLater() {
 
 function showConsent() {
   if (document.querySelector('.consent')) return;
+  const opener = document.activeElement;
   const box = document.createElement('div');
   box.className = 'consent';
   box.setAttribute('role', 'region');
@@ -515,7 +627,10 @@ function showConsent() {
     saveChoice(value);
     if (value === 'granted') { loadGA4(); startSteps(); } else revokeGA4();
     document.dispatchEvent(new Event('ns:analytics-choice'));
-    box.remove();
+    // The keyboard goes back to where it was, not to the top of the page.
+    const back = opener && opener !== document.body ? opener : document.querySelector('main');
+    if (box.contains(document.activeElement)) { if (back.matches('main')) back.tabIndex = -1; back.focus({ preventScroll: true }); }
+    leave(box, () => box.remove());
   };
   for (const [label, value, cls] of [['Allow', 'granted', 'btn'], ['No thanks', 'denied', 'btn btn--ghost']]) {
     const b = document.createElement('button');

@@ -3,12 +3,12 @@
 Thank you for your interest in **NorthStar Studioz**!
 
 ## Project Nature
-NorthStar Studioz is an independent game studio founded and led by **Vikas Sahani**, making VR and mixed reality games for the **Meta Horizon Store** and games for Android. While this repository hosts the official studio web portal, legal policies, and platform assets, all internal game design documents, roadmap plans, and proprietary game source code remain private.
+NorthStar Studioz is an independent, one-person game project founded and run by **Vikas Sahani**, making VR and mixed reality games for Meta Quest and games for Android. While this repository hosts the website, its legal policies and its assets, all game design documents, roadmap plans, and proprietary game source code remain private.
 
 ## How You Can Contribute
 * **Bug Reports:** If you spot an issue on the web portal or public guidelines, please open a detailed issue under [Issues](https://github.com/VIKAS9793/NorthStarStudioz/issues).
 * **Feature Suggestions:** Share spatial ideas, accessibility recommendations, or feedback in GitHub Discussions or Issues.
-* **Pull Requests:** Improvements to the web portal, styling, or accessibility are welcomed!
+* **Pull Requests:** This is a one-person project, so pull requests are not accepted. Please open an issue instead.
 
 ## Code of Conduct
-Please maintain a respectful, constructive, and collaborative tone in all interactions within this community.
+Please maintain a respectful and constructive tone in issues and discussions.

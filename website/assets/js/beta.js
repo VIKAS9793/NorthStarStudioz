@@ -519,6 +519,7 @@ function wireEdgeForm({
     const origLabel = submitBtn?.dataset.defaultLabel || submitBtn?.textContent || '';
     if (submitBtn) {
       submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-busy', 'true');
       submitBtn.textContent = 'Verifying & Saving...';
     }
     setStatus(status, 'Verifying request...');
@@ -562,6 +563,7 @@ function wireEdgeForm({
       submitting = false;
       if (submitBtn) {
         submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
         submitBtn.textContent = submitBtn.dataset.defaultLabel || origLabel;
       }
       const widgetId = turnstileWidgets.get(turnstileSlotId);
