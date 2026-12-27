@@ -15,6 +15,7 @@ Key facts:
 - Current status: Rollsong (`V0.2.0`) is live in **Private Alpha & 18+ Closed Beta** rolling waves on Meta Quest 3 and Quest 3S -> Release Candidate (RC) -> planned **Meta Horizon Early Access** release (`$9.99 USD` planned per Draft v1, no Store link or release date until RC passes Store Review). Strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot / max 1 Founding Credit (requires 1-week / 7-day x min 15 min/day playtest + verified `/beta#feedback-builder` report + in-headset proof).
 - Content Rating (rated through IARC): ESRB Everyone (E) / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Private Alpha/Beta tester eligibility strictly requires age 18+)
 - Platforms: Meta Quest 3 and 3S (Meta Horizon OS, standalone) for Rollsong; Android for Little Leviathans
+- Little Leviathans phone requirements: Android 7.1 or newer, 6 GB of RAM or more, a 64-bit processor with Vulkan 1.1 graphics, at least 1 GB of free space, played in landscape. A mid-range to high-end phone with 8 GB of RAM or more is recommended for the best gameplay and graphics. Not available for iPhone or PC, or for phones with 4 GB of RAM or less
 - Focus: VR and mixed reality games for bare hands with no artificial movement (Meta Quest), and calm, offline-first games for Android
 - Rollsong gameplay trailers:
   - V0.2 Trailer: https://youtu.be/wtiZQoTONY4

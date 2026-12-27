@@ -13,7 +13,7 @@
   <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
   <link rel="preload" href="assets/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8aa1fc7912">
+  <link rel="stylesheet" href="styles.css?v=88dfed95df">
   <script type="module" src="assets/js/site.js?v=07cc4ec24d"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -48,7 +48,10 @@
         "url": "https://northstarstudioz.space/little-leviathans",
         "image": "https://northstarstudioz.space/assets/img/games/little-leviathans-icon-320.webp",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Android",
+        "operatingSystem": "Android 7.1 or newer",
+        "processorRequirements": "64-bit processor with Vulkan 1.1 graphics",
+        "memoryRequirements": "6 GB RAM or more",
+        "storageRequirements": "At least 1 GB of free space",
         "gamePlatform": "Android",
         "genre": ["Cozy", "Creature raising"],
         "playMode": "SinglePlayer",
@@ -92,6 +95,11 @@
             "@type": "Question",
             "name": "When can I play it?",
             "acceptedAnswer": { "@type": "Answer", "text": "It has no release date yet. The steps on the way there are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it run on my phone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It needs an Android phone with: Android 7.1 or newer. 6 GB of RAM or more. A 64-bit processor and Vulkan 1.1 graphics. At least 1 GB of free space. For the best gameplay and graphics, we recommend a mid-range to high-end phone with 8 GB of RAM or more. You play with the phone held sideways. It is not available for iPhone or PC, or for phones with 4 GB of RAM or less." }
           },
           {
             "@type": "Question",
@@ -273,7 +281,7 @@
       <div class="wrap sheet">
         <h2 id="facts-title" class="display">The facts so far.</h2>
         <dl class="specs">
-          <div><dt>Platform</dt><dd>Android</dd></div>
+          <div><dt>Platform</dt><dd>Android 7.1 or newer. <a href="#phone">Will it run on my phone?</a></dd></div>
           <div><dt>Status</dt><dd>In development</dd></div>
           <div><dt>Style</dt><dd>Cozy 3D game</dd></div>
           <div><dt>Connection</dt><dd>Offline-first</dd></div>
@@ -292,6 +300,15 @@
         <div class="answers__list">
           <article><h3>Is it just another aquarium game?</h3><p>It looks like one at first: a reef, and fish to look after. But it is about seven creatures you raise from the egg, each with its own place, voice and habits, and about a reef that wakes up with them.</p></article>
           <article><h3>When can I play it?</h3><p>It has no release date yet. <a href="#join">The steps on the way there</a> are on this page, with a mark on the one we are on now. People in our Google Group are asked first when the closed test opens.</p></article>
+          <article id="phone"><h3>Will it run on my phone?</h3>
+            <p>It needs an Android phone with:</p>
+            <ul>
+              <li>Android 7.1 or newer.</li>
+              <li>6 GB of RAM or more.</li>
+              <li>A 64-bit processor and Vulkan 1.1 graphics.</li>
+              <li>At least 1 GB of free space.</li>
+            </ul>
+            <p>For the best gameplay and graphics, we recommend a mid-range to high-end phone with 8 GB of RAM or more. You play with the phone held sideways. It is not available for iPhone or PC, or for phones with 4 GB of RAM or less.</p></article>
           <article><h3>Do I need to be online?</h3><p>No. It is an offline-first game, so you can play without a connection.</p></article>
           <article><h3>What if I stop playing for a while?</h3><p>Nothing dies and nothing expires. Your reef waits for you.</p></article>
           <article><h3>Are there forced ads?</h3><p>No. There are no forced ads.</p></article>
