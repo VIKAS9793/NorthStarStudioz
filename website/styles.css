@@ -298,7 +298,6 @@ main > section { position: relative; }
 .contact .lede { margin-top: clamp(14px, 2.6vw, 48px); color: var(--bone); }
 .contact__title { font: 600 clamp(3.4rem, 12.4vw, 15rem)/0.9 var(--font-display); letter-spacing: -0.06em; margin-left: -0.05em; }
 .contact__mail { justify-self: start; font: 600 clamp(1.3rem, 5.4vw, 3.2rem)/1.2 var(--font-display); letter-spacing: -0.035em; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
-.contact__note { max-width: 46em; color: var(--dim); }
 
 .foot { position: relative; padding: clamp(44px, 5vw, 80px) var(--gutter) 36px; border-top: 1px solid var(--line); background: var(--bg); }
 .foot__row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 32px 64px; }
