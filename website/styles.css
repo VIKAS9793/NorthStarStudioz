@@ -330,6 +330,7 @@ main > section { position: relative; }
 .moments li:nth-child(3) { grid-column: 1 / 9; } .moments li:nth-child(4) { grid-column: 9 / 13; align-self: end; }
 .moments picture { overflow: clip; margin-bottom: 12px; }
 .moments img { width: 100%; }
+.moments__note { margin-top: clamp(36px, 4vw, 64px); }
 .moments p { max-width: 30em; color: var(--dim); font-size: 1.1rem; }
 @keyframes lift { from { opacity: 0; translate: 0 var(--shift); } }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 500; font-size: 0.98rem; }
