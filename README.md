@@ -72,7 +72,7 @@ The Little Leviathans game icon is made with ChatGPT and the studio film with Go
 
 The social banner night sky is drawn in code, not generated.
 
-The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures were captured in Unity on a PC with Meta XR Simulator, not on a headset. They are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
+The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong ones were filmed in the game's own engine, Unity, on a PC, not on a headset. The board, pieces and marble run are the game's own; film lighting, a stand-in table and a posed hand model were added for filming. The Little Leviathans ones come from the two films recorded in the game. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
 
 Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body text uses Instrument Sans. All three are under the SIL Open Font License. Rollsong headings use Rollsong Display, a smaller, renamed copy of TeX Gyre Pagella Bold under the GUST Font License (see `rollsong-display-LICENSE.txt`). All are served from `website/assets/fonts/`. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
 

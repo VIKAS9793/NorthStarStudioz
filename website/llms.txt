@@ -27,7 +27,7 @@ Key facts:
 
 NorthStar Studioz is an independent developer and is not affiliated with, sponsored by or endorsed by Meta, Google or any other company.
 
-Imagery: the Little Leviathans game icon was made with ChatGPT; the studio film, and the night summit frames taken from it, were made with Google Flow; the social banner uses the studio emblem centred on a code-drawn dark starry sky; the Rollsong screenshots in the press kit are unedited captures from Unity on a PC with Meta XR Simulator, not on a headset, while the full-screen Rollsong pictures are cropped and cleaned of image noise, and the largest one has its lettering redrawn.
+Imagery: the Little Leviathans game icon was made with ChatGPT; the studio film, and the night summit frames taken from it, were made with Google Flow; the social banner uses the studio emblem centred on a code-drawn dark starry sky; the Rollsong screenshots in the press kit are unedited captures from Unity on a PC with Meta XR Simulator, not on a headset, while the large Rollsong pictures and clips on the home, games and Rollsong pages were filmed in the game's own engine, Unity, on a PC, not on a headset, with added film lighting, a stand-in table and a posed hand model.
 
 ## Pages
 

@@ -132,7 +132,7 @@ function buildMenu() {
 
 /* ---------- Between pages: a game's title travels to the top of its page ----------
    Only when it is the title being opened, and only when the visitor can see it. Otherwise the pages
-   simply dissolve (styles.css). */
+   cut from one to the next along the edge (styles.css). */
 addEventListener('pageswap', (e) => {
   if (!e.viewTransition || !e.activation) return;
   const to = new URL(e.activation.entry.url).pathname.replace(/^\/|\.html$/g, '');
@@ -214,35 +214,54 @@ function maskLines(heading) {
   }));
 }
 
-/* ---------- Scene loops: short silent clips from the games ----------
-   The still is always there. The clip loads when its scene comes near and plays only while its scene
-   is the one in front: two at once would halve the frame rate and split the attention. It never loads
-   for Quiet motion, reduced motion, data saver or a slow connection. */
+/* ---------- Scene clips: short silent clips from the games ----------
+   The still is always there. A clip loads when its scene comes near, and only one plays at a time:
+   two at once would halve the frame rate and split the attention. A clip without [loop] plays once and
+   holds its last frame, so clips side by side take turns in reading order. Nothing loads for Quiet
+   motion, reduced motion, data saver or a slow connection. */
 const slow = () => navigator.connection?.saveData || /(^|-)[23]g$/.test(navigator.connection?.effectiveType || '');
 const loops = [...document.querySelectorAll('video[data-loop]')];
 if (loops.length) {
   const share = new Map(); // how much of each clip is inside the screen
+  const seen = (video) => share.get(video) ?? 0;
+  let asked = null; // a finished clip the visitor pointed at
   const load = (video) => {
     if (video.src) return;
-    video.addEventListener('playing', () => { if (!calm()) video.classList.add('is-live'); }, { once: true });
+    // A clip that plays once shows its first frame before it scrolls in, so it never jumps back from its last.
+    video.addEventListener(video.loop ? 'playing' : 'loadeddata', () => { if (!calm() && (video.loop || seen(video) < 0.5)) video.classList.add('is-live'); }, { once: true });
+    video.addEventListener('playing', () => { if (!calm()) video.classList.add('is-live'); });
+    video.addEventListener('ended', () => { if (asked === video) asked = null; direct(); });
     // Tall screens get a clip cut to their shape, so they never download the sides they would not see.
     const size = innerWidth < 900 && innerHeight > innerWidth ? 'tall' : innerWidth * Math.min(devicePixelRatio, 2) > 1500 ? 1920 : 1280;
     video.preload = 'auto';
-    video.src = `assets/media/${video.dataset.loop}-${size}.mp4`;
+    video.src = `assets/media/${video.dataset.loop}${'one' in video.dataset ? '' : `-${size}`}.mp4`;
   };
   const direct = () => {
-    const near = calm() || slow() ? [] : loops.filter((video) => share.get(video) >= 0.15);
-    const front = near.findLast((video) => share.get(video) >= 0.5) ?? near[0]; // a later scene covers the one before
+    const off = calm() || slow();
+    const near = off ? [] : loops.filter((video) => seen(video) >= 0.15);
+    const once = near.find((video) => !video.loop && !video.ended && seen(video) >= 0.6);
+    const looping = near.filter((video) => video.loop);
+    const front = (!off && asked) || once || (looping.findLast((video) => seen(video) >= 0.5) ?? looping[0]); // a later scene covers the one before
     near.forEach(load);
-    loops.forEach((video) => { if (video === front) video.play().catch(() => {}); else video.pause(); });
+    loops.forEach((video) => { if (video === front) video.play().catch(() => { if (!video.loop) video.classList.remove('is-live'); }); else video.pause(); });
   };
   const io = new IntersectionObserver((entries) => {
     for (const { target, intersectionRatio } of entries) share.set(target, intersectionRatio);
     direct();
-  }, { threshold: [0, 0.15, 0.5] });
-  const begin = () => loops.forEach((video) => io.observe(video));
+  }, { threshold: [0, 0.15, 0.5, 0.6] });
+  const ahead = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) if (isIntersecting && !calm() && !slow()) load(target);
+  }, { rootMargin: '60% 0px' });
+  const begin = () => loops.forEach((video) => { io.observe(video); if (!video.loop) ahead.observe(video); });
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // Pointing at a finished moment, or tapping it, plays it again.
+  loops.filter((video) => 'one' in video.dataset).forEach((video) => {
+    const again = () => { if (video.ended && !calm()) { asked = video; direct(); } };
+    video.closest('li')?.addEventListener('pointerenter', again);
+    video.closest('li')?.addEventListener('click', again);
+  });
   addEventListener('ns-calm-change', () => {
+    asked = null;
     loops.forEach((video) => video.classList.toggle('is-live', !calm() && video.currentTime > 0));
     direct();
   });

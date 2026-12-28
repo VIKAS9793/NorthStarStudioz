@@ -156,6 +156,7 @@ const ownScripts = [
   join(SITE, 'assets/js/site.js'),
   join(SITE, 'assets/js/beta.js'),
   join(SITE, 'assets/js/showcase.js'),
+  join(SITE, 'assets/js/titles.js'),
   'src/edge/beta-core.js',
   'functions/api/beta-status.js',
   'functions/api/beta-apply.js',

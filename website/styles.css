@@ -196,18 +196,29 @@ main > section { position: relative; }
 /* ---------- Home: two games, one edge ----------
    The reef takes about two thirds. The seam runs from 70% at the top to 57.4% at the bottom, and the
    words below start on it (--seam). Pictures end on hard edges, so no scrim is needed under the type. */
+/* Home opens with moving sheets: without this the browser would hold on to one of them and end up scrolled. */
+:root:has(.duo) { overflow-anchor: none; }
+@property --give { syntax: "<number>"; inherits: true; initial-value: 0; }
 .duo { --seam: 57.4%; display: grid; grid-template-rows: minmax(300px, 1fr) auto auto; min-height: max(100svh, 620px); overflow: clip; background: var(--night); }
-.duo__art { position: relative; }
+.duo__art { position: relative; overflow: clip; transition: --give var(--d-move) var(--inout); }
 .duo__pane { position: absolute; inset-block: 0; overflow: clip; }
-.duo__pane picture, .duo__pane img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.duo__pane img { object-fit: cover; }
+.duo__pane picture, .duo__pane img, .duo__pane video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.duo__pane img, .duo__pane video { object-fit: cover; }
+.duo__pane video { inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); max-width: none; opacity: 0; transition: opacity var(--d-base); }
+.duo__pane video.is-live { opacity: 1; }
 .duo__pane picture { inset: -12px; width: auto; height: auto; }
-.duo__pane--reef { left: 0; width: 70%; clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
+/* Both panes are wider than their share, so the edge can give either game room (--give, in % of the page).
+   --ex/--ey is the edge's direction in each pane's own size: the panes slide along it, so it never opens. */
+.duo__pane--reef { --ex: -17.03%; --ey: 100%; left: 0; width: 74%; clip-path: polygon(0 0, calc(94.595% + var(--give) * 1.3514%) 0, calc(77.568% + var(--give) * 1.3514%) 100%, 0 100%); }
 .duo__pane--reef img { object-position: 42% 46%; }
 .duo__pane--reef picture { translate: calc(var(--lx, 0) * -5px) calc(var(--ly, 0) * -4px); }
-.duo__pane--table { right: 0; width: 42.6%; clip-path: polygon(29.6% 0, 100% 0, 100% 100%, 0 100%); }
-.duo__pane--table img { object-position: 20% 0; }
-.duo__pane--table picture { translate: calc(var(--lx, 0) * 7px) calc(var(--ly, 0) * 4px); }
+.duo__pane--table { --ex: 27.04%; --ey: -100%; right: 0; width: 46.6%; clip-path: polygon(calc(35.622% + var(--give) * 2.1459%) 0, 100% 0, 100% 100%, calc(8.584% + var(--give) * 2.1459%) 100%); }
+.duo__pane--table :is(img, video) { object-position: 30% 50%; }
+.duo__pane--table :is(picture, video) { translate: calc(var(--lx, 0) * 7px) calc(var(--ly, 0) * 4px); }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .duo:has(.duo__pane--reef:hover, .duo__foot > :first-child :is(:hover, :focus-visible)) .duo__art { --give: 4; }
+  .duo:has(.duo__pane--table:hover, .duo__foot > :last-child :is(:hover, :focus-visible)) .duo__art { --give: -4; }
+}
 .duo__title, .duo__foot { display: grid; grid-template-columns: var(--seam) minmax(0, 1fr); }
 .duo__title { padding-top: clamp(22px, 3.6svh, 44px); font: 600 clamp(2.6rem, 5.7vw, 7.6rem)/1 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; }
 .duo__title > :first-child, .duo__foot > :first-child { padding-left: var(--gutter); }
@@ -316,7 +327,7 @@ main > section { position: relative; }
 
 /* ---------- Rollsong ---------- */
 .cover--rollsong { grid-template-rows: auto 1fr; }
-.cover--rollsong .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 58%, rgba(11, 9, 8, 0.7) 86%, var(--bg)), radial-gradient(70% 78% at 88% 92%, rgba(11, 9, 8, 0.94) 30%, transparent); }
+.cover--rollsong .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg) 6%, transparent 34%, transparent 66%, rgba(11, 9, 8, 0.6) 88%, var(--bg)), radial-gradient(58% 66% at 88% 92%, rgba(11, 9, 8, 0.92) 34%, transparent); }
 .cover--rollsong .art img { object-position: 42% 100%; }
 .cover--rollsong .cover__name { position: relative; justify-self: center; display: grid; justify-items: center; gap: 22px; width: min(78vw, 860px, 92svh); padding-top: clamp(104px, 15svh, 170px); text-align: center; }
 .cover--rollsong .cover__foot { position: relative; align-self: end; justify-self: end; display: grid; gap: 22px; width: min(100% - 2 * var(--gutter), 470px); margin: 30svh var(--gutter) clamp(36px, 6.4svh, 72px) 0; }
@@ -328,7 +339,9 @@ main > section { position: relative; }
 .moments li { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; }
 .moments li:nth-child(1) { grid-column: 1 / 6; align-self: end; } .moments li:nth-child(2) { grid-column: 6 / 13; }
 .moments li:nth-child(3) { grid-column: 1 / 9; } .moments li:nth-child(4) { grid-column: 9 / 13; align-self: end; }
-.moments picture { overflow: clip; margin-bottom: 12px; }
+.moments__pic { position: relative; overflow: clip; margin-bottom: 12px; }
+.moments__pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--d-quick); }
+.moments__pic video.is-live { opacity: 1; }
 .moments img { width: 100%; }
 .moments__note { margin-top: clamp(36px, 4vw, 64px); }
 .moments p { max-width: 30em; color: var(--dim); font-size: 1.1rem; }
@@ -338,13 +351,14 @@ main > section { position: relative; }
 .tags li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); translate: 0 -0.18em; }
 
 /* Track 5, drawn from its own score: each bar stands at its beat and rises with its pitch. */
-.tune { position: relative; overflow: clip; padding: calc(var(--bay) * 1.15) 0; }
-.tune .art img { object-position: 50% 40%; }
-.tune .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 9, 8, 0.92) 18%, rgba(11, 9, 8, 0.7)); }
+.tune { position: relative; overflow: clip; padding: 0 0 var(--bay); }
+.tune .art { inset: 0 0 auto auto; width: 68%; height: auto; aspect-ratio: 16 / 9; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); }
+.tune .art video { transition-duration: var(--d-quick); }
+.tune .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 76%, var(--bg)); }
 .tune__grid { position: relative; }
-.tune__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px clamp(32px, 6vw, 120px); align-items: end; }
+.tune__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 40px clamp(32px, 5vw, 100px); align-items: end; }
 .tune__copy { display: grid; justify-items: start; gap: 22px; }
-.score { display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; height: clamp(220px, 27vw, 430px); border-bottom: 1px solid var(--line-strong); }
+.score { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; height: clamp(170px, 17vw, 300px); margin-top: 37vw; border-bottom: 1px solid var(--line-strong); }
 .score li { position: relative; grid-row: 1; justify-self: center; width: 3px; background: linear-gradient(var(--accent), rgba(217, 164, 65, 0.12)); }
 .score li::before { content: ""; position: absolute; left: 50%; top: 0; width: clamp(20px, 2.6vw, 44px); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle at 34% 28%, #fff6dd, #f0c465 34%, #a06a24 78%); }
 .score li::after { content: ""; position: absolute; left: 50%; top: 0; width: clamp(20px, 2.6vw, 44px); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; border: 1.5px solid var(--accent); opacity: 0; }
@@ -389,7 +403,7 @@ main > section { position: relative; }
 .rules { display: grid; gap: 12px; margin-top: 26px; color: var(--dim); }
 
 .last { position: relative; overflow: clip; display: grid; align-items: center; min-height: min(92svh, 900px); padding: var(--bay) 0; }
-.last .art { left: 40%; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+.last .art { left: 47%; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 .last .art img { object-position: 100% 50%; }
 .last .wrap { position: relative; }
 .last .lede { max-width: 24em; }
@@ -403,7 +417,8 @@ main > section { position: relative; }
 .cover--reef .acts { justify-content: center; margin-top: 10px; }
 
 .dark { min-height: 100svh; overflow: clip; display: grid; align-items: end; }
-.dark .art img { object-position: 60% 50%; }
+.dark .art img { object-position: 50% 60%; }
+.dark__day { display: none; }
 .dark .display { max-width: 8.4em; font-size: clamp(2.35rem, 4.5vw, 5.6rem); }
 .dark .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 19, 27, 0.94) 14%, transparent 60%); }
 .dark .wrap { position: relative; display: grid; gap: 24px; justify-items: start; padding: 200px 0 clamp(60px, 9svh, 120px); }
@@ -494,7 +509,7 @@ main > section { position: relative; }
    Studio pages: about, press, privacy, terms, beta, 404
    ========================================================= */
 .legal { background: linear-gradient(transparent 260px, var(--night) 720px), url("assets/img/scenes/summit-sky-1280.webp") 50% 0 / max(100%, 1280px) auto no-repeat; }
-.w-rollsong .legal { background: linear-gradient(rgba(11, 9, 8, 0.6), rgba(11, 9, 8, 0.42) 180px, rgba(11, 9, 8, 0.9) 470px, var(--bg) 640px), url("assets/img/scenes/rollsong-table-1920.webp") 50% 0 / max(100%, 1280px) auto no-repeat; }
+.w-rollsong .legal { background: linear-gradient(rgba(11, 9, 8, 0.6), rgba(11, 9, 8, 0.42) 180px, rgba(11, 9, 8, 0.9) 470px, var(--bg) 640px), url("assets/img/scenes/rollsong-cover-1920.webp") 50% 0 / max(100%, 1280px) auto no-repeat; }
 .legal__window { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; padding: clamp(150px, 19vw, 290px) 0 var(--bay); min-width: 0; }
 .legal__head { display: grid; gap: 20px; padding-bottom: clamp(40px, 5vw, 76px); }
 .legal__head h1 { font: 600 clamp(2.9rem, 7.8vw, 7.4rem)/0.96 var(--font-display); letter-spacing: -0.052em; margin-left: -0.03em; }
@@ -542,22 +557,24 @@ main > section { position: relative; }
 @media screen and (prefers-reduced-motion: no-preference) {
   :root:not([data-calm="true"]) {
     /* Covers: the picture comes to rest, the title arrives, the words follow. */
-    &:not(.is-settled) .duo__pane img, &:not(.is-settled) .cover .art picture { animation: settle var(--d-settle) var(--out) both; }
+    &:not(.is-settled) .cover .art picture { animation: settle var(--d-settle) var(--out) both; }
     &:not(.is-settled) .duo__title .mask > span { animation: line-up var(--d-scene) var(--out) both; animation-delay: calc(var(--n, 1) * var(--step)); }
     & .duo__title > :last-child { --n: 2.5; }
-    &:not(.is-settled) .cover__title { animation: unveil var(--d-scene) var(--out) var(--step) both; }
+    /* Home: two sheets, slipped apart, slide along the edge until it locks. The turtle keeps floating behind it. */
+    &:not(.is-settled) .duo__pane { animation: slip-in 1.1s var(--out) both; }
+    & .duo__pane--reef img { animation: float 9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+    /* A game's title waits for its title sequence (titles.js). If that never comes, the title shows by itself. */
+    &:not(.is-settled) .cover__title:not(.is-told) { animation: await-title 0.9s step-end both; }
+    & .will-tell > img { opacity: 0; }
     &:not(.is-settled) :is(.duo__foot > *, .cover__name > :not(.cover__title), .cover__foot) { animation: lift var(--d-scene) var(--out) 0.35s both; }
 
     /* Reveals, once each. site.js adds .will-reveal, so nothing is ever hidden without it. */
     & .will-reveal {
       &[data-reveal="lines"] .mask > span { translate: 0 114%; }
       &[data-reveal="lines"].is-in .mask > span { translate: 0 0; transition: translate var(--d-scene) var(--out) calc(var(--n, 0) * var(--step)); }
-      &[data-reveal="light"] { clip-path: inset(-10% 50%); opacity: 0; }
-      &[data-reveal="roll"] { clip-path: inset(-10% 100% -10% -2%); }
       &[data-reveal="open"] { clip-path: inset(0 0 100% 0); }
-      &:is([data-reveal="light"], [data-reveal="roll"]).is-in { clip-path: inset(-10% -2%); opacity: 1; }
       &[data-reveal="open"].is-in { clip-path: inset(0); }
-      &:is([data-reveal="light"], [data-reveal="roll"], [data-reveal="open"]).is-in { transition: clip-path var(--d-scene) var(--out), opacity var(--d-base); }
+      &[data-reveal="open"].is-in { transition: clip-path var(--d-scene) var(--out); }
     }
 
     & .menu[open] { animation: menu-in var(--d-move) var(--inout); }
@@ -572,8 +589,15 @@ main > section { position: relative; }
   @supports (animation-timeline: view()) {
     :root:not([data-calm="true"]) {
       & .lit > span { animation: light linear both; animation-timeline: view(); animation-range: cover calc(16% + var(--i, 0) * 1.1%) cover calc(30% + var(--i, 0) * 1.1%); }
+      /* Leaving Home, the sheets slip apart again along the same edge. */
+      & .duo { view-timeline: --duo; }
+      &:not(.is-settled) .duo__pane { animation: slip-in 1.1s var(--out) both, slip-out linear forwards; animation-timeline: auto, --duo; animation-range: normal, exit 0% exit 90%; }
+      &.is-settled .duo__pane { animation: slip-out linear forwards; animation-timeline: --duo; animation-range: exit 0% exit 90%; }
+      /* Night comes in along the same slant, over the same view of the reef. */
+      & .dark { view-timeline: --dark; }
+      & .dark__day { display: block; position: absolute; inset: 0; animation: nightfall linear both; animation-timeline: --dark; animation-range: entry 55% cover 56%; }
       & .drift > :is(img, picture, video) { animation: drift linear both; animation-timeline: view(); }
-      & .care__pic img, & .moments img { animation: drift-in linear both; animation-timeline: view(); }
+      & .care__pic img { animation: drift-in linear both; animation-timeline: view(); }
       & .tale h2 { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
       & .contact__title { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
     }
@@ -582,6 +606,7 @@ main > section { position: relative; }
       :root:not([data-calm="true"]) {
         & .worlds { timeline-scope: --table; }
         & .world--rollsong { view-timeline: --table; }
+        & .world--rollsong { animation: lay-down linear both; animation-timeline: --table; animation-range: entry 0% entry 100%; }
         & .world--reef::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--night); opacity: 0; animation: dusk linear both; animation-timeline: --table; animation-range: entry 10% entry 100%; }
       }
     }
@@ -593,9 +618,15 @@ main > section { position: relative; }
   .world--reef .world__copy { margin-top: 0; }
   .world--rollsong { z-index: 1; }
 }
+@keyframes slip-in { from { translate: calc(var(--ex) * 0.14) calc(var(--ey) * 0.14); } }
+@keyframes slip-out { to { translate: calc(var(--ex) * var(--slip, 0.2)) calc(var(--ey) * var(--slip, 0.2)); } }
+@keyframes float { from { transform: translate(-0.7%, 0.9%) scale(1.045) rotate(-0.35deg); } to { transform: translate(0.7%, -0.9%) scale(1.045) rotate(0.35deg); } }
+@keyframes nightfall { from { clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%); } to { clip-path: polygon(0 0, 0 0, -22% 100%, 0 100%); } }
+@keyframes lay-down { from { clip-path: polygon(0 0, 100% 16svh, 100% 100%, 0 100%); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes await-title { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edge-wipe { from { clip-path: polygon(-24% 0, 0 0, -24% 100%, -24% 100%); } to { clip-path: polygon(-24% 0, 124% 0, 100% 100%, -24% 100%); } }
 @keyframes settle { from { transform: scale(1.12); } }
 @keyframes line-up { from { translate: 0 112%; } }
-@keyframes unveil { from { clip-path: inset(-10% 50%); opacity: 0.2; } to { clip-path: inset(-10% -2%); } }
 @keyframes light { from { color: #7b7d88; } to { color: var(--bone); } }
 @keyframes drift { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
 @keyframes drift-in { from { scale: 1.16; } to { scale: 1; } }
@@ -608,13 +639,26 @@ main > section { position: relative; }
 @keyframes dusk { to { opacity: 0.72; } }
 @keyframes spin { to { rotate: 1turn; } }
 
-/* Between pages: a short dissolve, and a game's title travels to the top of its page. */
+/* Title sequences (titles.js): slices of the title artwork, and the marble that strikes them. */
+.has-stage { position: relative; }
+.title-stage { position: absolute; z-index: 1; pointer-events: none; }
+.is-staged { opacity: 0; }
+.slice, .slice > * { position: absolute; inset: 0; }
+.slice:not(.slice--water), .slice__gold { background: var(--art) 0 0 / 100% 100% no-repeat; }
+.slice__flash, .slice__deep { background: #fffaf0; -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat; mask: var(--art) 0 0 / 100% 100% no-repeat; opacity: 0; }
+.slice__deep { background: #1f8f98; opacity: 1; }
+.marble, .marble__ball { position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); }
+.marble__ball { border-radius: 50%; background: radial-gradient(circle at 34% 24%, #fff 0 7%, transparent 22%), radial-gradient(circle at 62% 84%, rgba(224, 160, 84, 0.75), transparent 34%), linear-gradient(#e9edf0 8%, #a7afb6 40%, #4a5057 56%, #7d8389 78%, #a5a19a); box-shadow: inset 0 0 calc(var(--size) * 0.16) rgba(10, 10, 12, 0.6); }
+
+/* Between pages: the next page is cut in along the edge, and a game's title travels to the top of its page. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .cover__title .vt-rollsong, .vt-rollsong.is-travelling { view-transition-name: rollsong; }
 .cover__title .vt-reef, .vt-reef.is-travelling { view-transition-name: little-leviathans; }
 .top { view-transition-name: top; }
 ::view-transition-group(*) { animation-duration: var(--d-move); animation-timing-function: var(--inout); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--d-base); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: edge-wipe 0.55s var(--inout) both; }
 
 /* Quiet motion also stops the travel between pages. */
 :root[data-calm="true"]::view-transition-group(*), :root[data-calm="true"]::view-transition-old(*), :root[data-calm="true"]::view-transition-new(*) { animation: none !important; }
@@ -646,9 +690,10 @@ main > section { position: relative; }
   .week, .trio { grid-template-columns: minmax(0, 1fr); }
   .duo__art { min-height: 52svh; }
   .duo__pane { inset-inline: 0; width: auto; }
-  .duo__pane--reef { bottom: 38%; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
-  .duo__pane--table { top: 52.1%; clip-path: polygon(0 20.7%, 100% 0, 100% 100%, 0 100%); }
-  .duo__pane--table img { object-position: 40% 30%; }
+  .duo__pane { --slip: 0.16; }
+  .duo__pane--reef { --ex: -100%; --ey: 16%; bottom: 38%; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+  .duo__pane--table { --ex: 100%; --ey: -20.7%; top: 52.1%; clip-path: polygon(0 20.7%, 100% 0, 100% 100%, 0 100%); }
+  .duo__pane--table :is(img, video) { object-position: 40% 60%; }
   .duo__title { grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); font-size: clamp(2.6rem, 13vw, 5.6rem); }
   .duo__title > :is(:first-child, :last-child) { padding-inline: 0; }
   .duo__foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-inline: var(--gutter); }
@@ -657,7 +702,11 @@ main > section { position: relative; }
   .duo__foot > div { grid-template-rows: 1fr auto; }
   .duo__foot .btn { width: 100%; min-height: 64px; padding-inline: 12px; }
   .moments li:nth-child(n) { grid-column: 1 / -1; }
-  .moments picture { margin-inline: calc(-1 * var(--gutter)); }
+  .tune .art { position: relative; width: 100%; aspect-ratio: 9 / 10; clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  .tune .art::after { content: none; }
+  .tune__grid { padding-top: 28px; }
+  .score { margin-top: 24px; }
+  .moments__pic { margin-inline: calc(-1 * var(--gutter)); }
   .dark .art { bottom: 24%; }
   .dark .art::after { background: linear-gradient(transparent 26%, rgba(2, 19, 27, 0.72) 62%, var(--bg)); }
   .seven { align-items: end; }
@@ -688,8 +737,8 @@ main > section { position: relative; }
   .duo__foot > :last-child { padding-right: var(--gutter); }
   .duo__foot > div { gap: 10px; }
   .duo__foot .btn { width: auto; min-height: 48px; padding-block: 8px; }
-  .duo__pane--reef { inset: 0 auto 0 0; width: 70%; clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
-  .duo__pane--table { inset: 0 0 0 auto; width: 42.6%; clip-path: polygon(29.6% 0, 100% 0, 100% 100%, 0 100%); }
+  .duo__pane--reef { --ex: -18%; --ey: 100%; inset: 0 auto 0 0; width: 70%; clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
+  .duo__pane--table { --ex: 29.6%; --ey: -100%; inset: 0 0 0 auto; width: 42.6%; clip-path: polygon(29.6% 0, 100% 0, 100% 100%, 0 100%); }
   .duo__title { grid-template-columns: var(--seam) minmax(0, 1fr); padding: 14px 0 0; font-size: 5.4vw; }
   .duo__title > :first-child { padding-left: var(--gutter); }
   .world--reef .art::after { background: linear-gradient(rgba(2, 19, 27, 0.2), rgba(2, 19, 27, 0.86) 62%, var(--bg)); }
@@ -699,13 +748,13 @@ main > section { position: relative; }
   .tale__sky { aspect-ratio: auto; height: 420px; }
   .tale__sky img { width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
   .legal__window { padding-top: 186px; }
-  .w-rollsong .legal { background-image: linear-gradient(rgba(11, 9, 8, 0.6), rgba(11, 9, 8, 0.74) 180px, var(--bg) 460px), url("assets/img/scenes/rollsong-table-1920.webp"); }
+  .w-rollsong .legal { background-image: linear-gradient(rgba(11, 9, 8, 0.6), rgba(11, 9, 8, 0.74) 180px, var(--bg) 460px), url("assets/img/scenes/rollsong-cover-1920.webp"); }
   .care li:nth-child(n) { grid-column: 1 / -1; }
   .care__pic { margin-inline: calc(-1 * var(--gutter)) !important; }
   .cover--rollsong .cover__name { width: 86vw; }
   .cover--rollsong .cover__foot { justify-self: start; gap: 16px; margin: 27svh var(--gutter) 32px; }
-  .cover--rollsong .art { bottom: auto; height: 68svh; }
-  .cover--rollsong .art::after { background: linear-gradient(transparent 62%, var(--bg) 97%); }
+  .cover--rollsong .art { top: 17svh; bottom: auto; height: 54svh; }
+  .cover--rollsong .art::after { background: linear-gradient(var(--bg), transparent 30%, transparent 58%, var(--bg) 94%); }
   .acts .btn { flex: 1 1 auto; }
   .foot__links { gap: 2px 48px; }
 }

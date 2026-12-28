@@ -13,8 +13,9 @@
   <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
   <link rel="preload" href="assets/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=b5daef99c4">
-  <script type="module" src="assets/js/site.js?v=95f775f879"></script>
+  <link rel="stylesheet" href="styles.css?v=4b92061483">
+  <script type="module" src="assets/js/site.js?v=7dd9417291"></script>
+  <script type="module" src="assets/js/titles.js?v=1a255aa14d"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -150,7 +151,7 @@
     <section class="cover cover--reef" id="top" aria-labelledby="game-title">
       <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-loop-tall-648.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-loop-tall-648.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
       <div class="cover__name">
-        <h1 id="game-title" class="cover__title"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="1125" height="74" alt="Little Leviathans"></h1>
+        <h1 id="game-title" class="cover__title" data-title-play="reef"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="1125" height="74" alt="Little Leviathans"></h1>
         <p class="cover__tag">Raise them small. Awaken the unknown.</p>
         <p class="lede">A cozy 3D game about seven sea Guardians who fell asleep, the reef that went quiet without them, and one egg that is still warm.</p>
         <div class="acts">
@@ -163,7 +164,7 @@
 
     <!-- ===================== After dark ===================== -->
     <section class="dark" id="night" aria-labelledby="night-title">
-      <div class="art drift"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-coral-tall-660.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-coral-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/reef-coral-1280.avif 1280w, assets/img/scenes/reef-coral-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-coral-1280.webp" srcset="assets/img/scenes/reef-coral-1280.webp 1280w, assets/img/scenes/reef-coral-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Tall pink coral glows on the sea floor at night while a small green sea dragon swims past, with an old stone temple lit behind." loading="lazy" decoding="async"></picture></div>
+      <div class="art"><picture><source type="image/avif" srcset="assets/img/scenes/reef-dark-1280.avif 1280w, assets/img/scenes/reef-dark-1920.avif 1920w" sizes="(max-aspect-ratio: 21/9) 235vh, 100vw"><img src="assets/img/scenes/reef-dark-1280.webp" srcset="assets/img/scenes/reef-dark-1280.webp 1280w, assets/img/scenes/reef-dark-1920.webp 1920w" sizes="(max-aspect-ratio: 21/9) 235vh, 100vw" width="1920" height="820" alt="" loading="lazy" decoding="async"></picture><div class="dark__day" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-day-1280.avif 1280w, assets/img/scenes/reef-day-1920.avif 1920w" sizes="(max-aspect-ratio: 21/9) 235vh, 100vw"><img src="assets/img/scenes/reef-day-1280.webp" srcset="assets/img/scenes/reef-day-1280.webp 1280w, assets/img/scenes/reef-day-1920.webp 1920w" sizes="(max-aspect-ratio: 21/9) 235vh, 100vw" width="1920" height="820" alt="" loading="lazy" decoding="async"></picture></div></div>
       <div class="wrap">
         <h2 id="night-title" class="display" data-reveal="lines">When the light goes,<br>the reef makes its own.</h2>
         <p class="lede">Every stone, leaf and fin in its own colour. And someone small who is still awake.</p>
@@ -316,7 +317,7 @@
       </div>
     </section>
     <div class="closing">
-      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-egg-1280.avif 1280w, assets/img/scenes/reef-egg-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-egg-1280.webp" srcset="assets/img/scenes/reef-egg-1280.webp 1280w, assets/img/scenes/reef-egg-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-nest-1280.avif 1280w, assets/img/scenes/reef-nest-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-nest-1280.webp" srcset="assets/img/scenes/reef-nest-1280.webp 1280w, assets/img/scenes/reef-nest-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-hatch"></video></div>
       <div class="wrap">
         <p>One egg is still warm.</p>
         <a class="btn" href="#join">Show your interest</a>

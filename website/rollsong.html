@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Rollsong | Mixed Reality Marble Puzzle for Meta Quest 3 and 3S</title>
   <meta name="description" content="Rollsong is a seated mixed reality musical marble puzzle for Meta Quest 3 and 3S. Testers wanted: play it at your own table and say what works.">
@@ -14,9 +14,10 @@
   <link rel="preload" href="assets/fonts/rollsong-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/svg+xml" href="assets/img/titles/rollsong.svg">
-  <link rel="stylesheet" href="styles.css?v=b5daef99c4">
-  <script type="module" src="assets/js/site.js?v=95f775f879"></script>
-  <script type="module" src="assets/js/showcase.js?v=049c4ad734"></script>
+  <link rel="stylesheet" href="styles.css?v=4b92061483">
+  <script type="module" src="assets/js/site.js?v=7dd9417291"></script>
+  <script type="module" src="assets/js/titles.js?v=1a255aa14d"></script>
+  <script type="module" src="assets/js/showcase.js?v=9d90b9b3b4"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -130,9 +131,9 @@
   <main id="main">
     <!-- ===================== Cover ===================== -->
     <section class="cover cover--rollsong" id="top" aria-labelledby="game-title">
-      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/rollsong-table-tall-810.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/rollsong-table-tall-810.webp"><source type="image/avif" srcset="assets/img/scenes/rollsong-table-1280.avif 1280w, assets/img/scenes/rollsong-table-1920.avif 1920w, assets/img/scenes/rollsong-table-2560.avif 2560w" sizes="100vw"><img src="assets/img/scenes/rollsong-table-1280.webp" srcset="assets/img/scenes/rollsong-table-1280.webp 1280w, assets/img/scenes/rollsong-table-1920.webp 1920w, assets/img/scenes/rollsong-table-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high" decoding="async"></picture></div>
+      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/rollsong-cover-tall-810.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/rollsong-cover-tall-810.webp"><source type="image/avif" srcset="assets/img/scenes/rollsong-cover-1280.avif 1280w, assets/img/scenes/rollsong-cover-1920.avif 1920w, assets/img/scenes/rollsong-cover-2560.avif 2560w" sizes="100vw"><img src="assets/img/scenes/rollsong-cover-1280.webp" srcset="assets/img/scenes/rollsong-cover-1280.webp 1280w, assets/img/scenes/rollsong-cover-1920.webp 1920w, assets/img/scenes/rollsong-cover-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-cover"></video></div>
       <div class="cover__name">
-        <h1 id="game-title" class="cover__title"><img class="vt-rollsong" src="assets/img/titles/rollsong.svg" width="630" height="94" alt="Rollsong"></h1>
+        <h1 id="game-title" class="cover__title" data-title-play="rollsong"><img class="vt-rollsong" src="assets/img/titles/rollsong.svg" width="630" height="94" alt="Rollsong"></h1>
         <p class="cover__tag">A marble puzzle that needs your hands.</p>
       </div>
       <div class="cover__foot">
@@ -153,18 +154,18 @@
           <ul class="tags" aria-label="Rollsong at a glance"><li>5 musical tracks</li><li>Bare hands or controllers</li><li>Seated tabletop mixed reality</li><li>First 10 verified testers credited</li></ul>
         </div>
         <ol class="moments">
-          <li><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pinch-640.avif"><img src="assets/img/scenes/rollsong-pinch-640.webp" width="640" height="410" alt="Two outlined hands reach over the wooden board, with a brass rail lifted above it." loading="lazy" decoding="async"></picture><h3 class="title">Pinch</h3><p>Pick up a brass piece with your fingers. A quick pinch turns it.</p></li>
-          <li><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-ghost-800.avif"><img src="assets/img/scenes/rollsong-ghost-800.webp" width="800" height="450" alt="A see-through green rail shows where the piece will land on the board." loading="lazy" decoding="async"></picture><h3 class="title">Snap</h3><p>Green shows where it will land. Let go and it drops into place.</p></li>
-          <li><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-roll-900.avif"><img src="assets/img/scenes/rollsong-roll-900.webp" width="900" height="506" alt="The steel marble rolls down a curved brass rail past a red bell." loading="lazy" decoding="async"></picture><h3 class="title">Roll</h3><p>Send the marble off and follow it round your track.</p></li>
-          <li><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-ring-370.avif"><img src="assets/img/scenes/rollsong-ring-370.webp" width="370" height="435" alt="Gold sparks fly from a yellow bell as the marble goes by, with green and gold bells next in line." loading="lazy" decoding="async"></picture><h3 class="title">Ring</h3><p>Every bell it reaches plays its note.</p></li>
+          <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pinch-800.avif 800w, assets/img/scenes/rollsong-pinch-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 40vw"><img src="assets/img/scenes/rollsong-pinch-800.webp" srcset="assets/img/scenes/rollsong-pinch-800.webp 800w, assets/img/scenes/rollsong-pinch-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="820" alt="A hand pinches a curved wooden rail out of the tray of pieces beside the board." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-pinch" data-one></video></div><h3 class="title">Pinch</h3><p>Pick up a brass piece with your fingers. A quick pinch turns it.</p></li>
+          <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-snap-960.avif 960w, assets/img/scenes/rollsong-snap-1600.avif 1600w" sizes="(max-width: 899px) 100vw, 56vw"><img src="assets/img/scenes/rollsong-snap-960.webp" srcset="assets/img/scenes/rollsong-snap-960.webp 960w, assets/img/scenes/rollsong-snap-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 56vw" width="1600" height="900" alt="A hand holds a curved rail over the board, and a see-through green copy shows where it will land." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-snap" data-one></video></div><h3 class="title">Snap</h3><p>Green shows where it will land. Let go and it drops into place.</p></li>
+          <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-roll-1080.avif 1080w, assets/img/scenes/rollsong-roll-1800.avif 1800w" sizes="(max-width: 899px) 100vw, 64vw"><img src="assets/img/scenes/rollsong-roll-1080.webp" srcset="assets/img/scenes/rollsong-roll-1080.webp 1080w, assets/img/scenes/rollsong-roll-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 64vw" width="1800" height="1012" alt="The steel marble rolls round a curved brass rail, past a large green bell." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-roll" data-one></video></div><h3 class="title">Roll</h3><p>Send the marble off and follow it round your track.</p></li>
+          <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-ring-600.avif 600w, assets/img/scenes/rollsong-ring-1110.avif 1110w" sizes="(max-width: 899px) 100vw, 31vw"><img src="assets/img/scenes/rollsong-ring-600.webp" srcset="assets/img/scenes/rollsong-ring-600.webp 600w, assets/img/scenes/rollsong-ring-1110.webp 1110w" sizes="(max-width: 899px) 100vw, 31vw" width="1110" height="1305" alt="The marble strikes a green bell, and small sparks fly off." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-ring" data-one></video></div><h3 class="title">Ring</h3><p>Every bell it reaches plays its note.</p></li>
         </ol>
-        <p class="note moments__note">Pictures on this page were captured in Meta XR Simulator on a PC, not on a headset.</p>
+        <p class="note moments__note">Pictures and clips on this page were filmed in the game’s own engine, Unity, on a PC, not on a headset. For them I added film lighting, a stand-in table and a posed model of a hand.</p>
       </div>
     </section>
 
     <!-- ===================== The tune ===================== -->
     <section class="tune" id="tune" aria-labelledby="tune-title">
-      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-bells-1100.avif 1100w" sizes="100vw"><img src="assets/img/scenes/rollsong-bells-1100.webp" srcset="assets/img/scenes/rollsong-bells-1100.webp 1100w" sizes="100vw" width="1100" height="470" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="art" aria-hidden="true"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/rollsong-tune-tall-810.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/rollsong-tune-tall-810.webp"><source type="image/avif" srcset="assets/img/scenes/rollsong-tune-960.avif 960w, assets/img/scenes/rollsong-tune-1600.avif 1600w" sizes="(max-width: 899px) 100vw, 68vw"><img src="assets/img/scenes/rollsong-tune-960.webp" srcset="assets/img/scenes/rollsong-tune-960.webp 960w, assets/img/scenes/rollsong-tune-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 68vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-cue="rollsong-tune"></video></div>
       <div class="wrap tune__grid">
         <div class="tune__copy">
           <h2 id="tune-title" class="display">Track 5, on the bells.</h2>
@@ -194,7 +195,7 @@
 
     <!-- ===================== Who it's for ===================== -->
     <section class="room" id="players" aria-labelledby="players-title" data-room>
-      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-run-1280.avif 1280w, assets/img/scenes/rollsong-run-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/rollsong-run-1280.webp" srcset="assets/img/scenes/rollsong-run-1280.webp 1280w, assets/img/scenes/rollsong-run-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-home-960.avif 960w, assets/img/scenes/rollsong-home-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/rollsong-home-960.webp" srcset="assets/img/scenes/rollsong-home-960.webp 960w, assets/img/scenes/rollsong-home-1920.webp 1920w" sizes="100vw" width="1920" height="1766" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
         <div class="room__head">
           <h2 id="players-title" class="display">Three things only<br>you can tell me.</h2>
@@ -246,7 +247,7 @@
 
     <!-- ===================== Alpha and feedback ===================== -->
     <section class="last" id="feedback" aria-labelledby="feedback-title">
-      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-snap-1090.avif 1090w" sizes="100vw"><img src="assets/img/scenes/rollsong-snap-1090.webp" srcset="assets/img/scenes/rollsong-snap-1090.webp 1090w" sizes="100vw" width="1090" height="613" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pieces-1280.avif 1280w, assets/img/scenes/rollsong-pieces-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 60vw"><img src="assets/img/scenes/rollsong-pieces-1280.webp" srcset="assets/img/scenes/rollsong-pieces-1280.webp 1280w, assets/img/scenes/rollsong-pieces-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 60vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
         <h2 id="feedback-title" class="display">Got a Quest 3 or 3S?</h2>
         <p class="lede">Invites go out in small waves. Already testing? Send your notes straight from Quest Browser.</p>
