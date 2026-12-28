@@ -62,16 +62,17 @@ A **Quiet** switch (header on wide screens, footer everywhere) turns all movemen
 
 ### AI-generated assets
 
-The Little Leviathans game icon is made with ChatGPT. It is labelled on the site (About and the press kit) and listed here:
+The Little Leviathans game icon is made with ChatGPT and the studio film with Google Flow. Both are labelled on the site (About and the press kit) and listed here:
 
 | Asset | Where it is used |
 | --- | --- |
 | `website/assets/img/games/little-leviathans-icon-*` | Little Leviathans game icon (made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
+| `website/assets/media/film*`, `website/assets/img/scenes/summit-*` | Studio film on About (made with Google Flow), its poster, and the night summit frames cut from it |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
 The social banner night sky is drawn in code, not generated.
 
-The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
+The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures were captured in Unity on a PC with Meta XR Simulator, not on a headset. They are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
 
 Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body text uses Instrument Sans. All three are under the SIL Open Font License. Rollsong headings use Rollsong Display, a smaller, renamed copy of TeX Gyre Pagella Bold under the GUST Font License (see `rollsong-display-LICENSE.txt`). All are served from `website/assets/fonts/`. The site is built with AI-assisted development; the owner reviews and is responsible for every change.
 
