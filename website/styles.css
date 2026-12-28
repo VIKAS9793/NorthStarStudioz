@@ -344,6 +344,7 @@ main > section { position: relative; }
 .moments__pic video.is-live { opacity: 1; }
 .moments img { width: 100%; }
 .moments__note { margin-top: clamp(36px, 4vw, 64px); }
+.bay .acts + .note { margin-top: 26px; max-width: 44em; }
 .moments p { max-width: 30em; color: var(--dim); font-size: 1.1rem; }
 @keyframes lift { from { opacity: 0; translate: 0 var(--shift); } }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 500; font-size: 0.98rem; }
@@ -523,6 +524,7 @@ main > section { position: relative; }
 .legal__body p, .legal__body li { color: #d3cdc1; overflow-wrap: anywhere; }
 .legal__body code { font-size: 0.92em; overflow-wrap: anywhere; }
 .legal__body ul { display: grid; gap: 12px; padding-left: 1.15em; list-style: disc; }
+.legal__body > ol { display: grid; gap: 12px; padding-left: 1.4em; list-style: decimal; }
 .legal__body li::marker { color: var(--accent); }
 .legal__body strong { color: var(--bone); }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -607,15 +609,15 @@ main > section { position: relative; }
         & .worlds { timeline-scope: --table; }
         & .world--rollsong { view-timeline: --table; }
         & .world--rollsong { animation: lay-down linear both; animation-timeline: --table; animation-range: entry 0% entry 100%; }
-        & .world--reef::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--night); opacity: 0; animation: dusk linear both; animation-timeline: --table; animation-range: entry 10% entry 100%; }
+        & .worlds .world--reef::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--night); opacity: 0; animation: dusk linear both; animation-timeline: --table; animation-range: entry 10% entry 100%; }
       }
     }
   }
 }
 /* The reef holds still while the table slides over it. */
 @media (min-width: 900px) and (min-height: 680px) {
-  .world--reef { position: sticky; top: 0; height: 100svh; margin-bottom: 55svh; }
-  .world--reef .world__copy { margin-top: 0; }
+  .worlds .world--reef { position: sticky; top: 0; height: 100svh; margin-bottom: 55svh; }
+  .worlds .world--reef .world__copy { margin-top: 0; }
   .world--rollsong { z-index: 1; }
 }
 @keyframes slip-in { from { translate: calc(var(--ex) * 0.14) calc(var(--ey) * 0.14); } }

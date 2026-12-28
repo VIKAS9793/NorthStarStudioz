@@ -18,7 +18,7 @@
 
 ## About
 
-NorthStar Studioz is the independent, self-funded passion project of Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)), based in Mumbai, India. One person makes the games. There is no physical studio, no employees, no outside funding and no commercial partners. Its first game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is in **V0.2 Closed Alpha** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
+NorthStar Studioz is the independent, self-funded passion project of Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)), based in Mumbai, India. One person makes the games. There is no physical studio, no employees, no outside funding and no commercial partners. Its first game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is in **V0.2 Open Alpha** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
 
 This repository contains the studio website and its public policies. Game source code, design documents and roadmaps are kept private.
 

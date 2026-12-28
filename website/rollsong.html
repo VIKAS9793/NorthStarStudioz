@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Rollsong | Mixed Reality Marble Puzzle for Meta Quest 3 and 3S</title>
-  <meta name="description" content="Rollsong is a seated mixed reality musical marble puzzle for Meta Quest 3 and 3S. Testers wanted: play it at your own table and say what works.">
+  <meta name="description" content="Rollsong is a seated mixed reality musical marble puzzle for Meta Quest 3 and 3S. The alpha is open and free: play it at your own table, 18+.">
   <link rel="canonical" href="https://northstarstudioz.space/rollsong">
   <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/fonts/rollsong-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/svg+xml" href="assets/img/titles/rollsong.svg">
-  <link rel="stylesheet" href="styles.css?v=4b92061483">
+  <link rel="stylesheet" href="styles.css?v=148f65cc85">
   <script type="module" src="assets/js/site.js?v=7dd9417291"></script>
   <script type="module" src="assets/js/titles.js?v=1a255aa14d"></script>
   <script type="module" src="assets/js/showcase.js?v=9d90b9b3b4"></script>
@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NorthStar Studioz">
   <meta property="og:title" content="Rollsong | Mixed Reality Marble Puzzle for Meta Quest 3 and 3S">
-  <meta property="og:description" content="A marble puzzle that needs your hands. Got a Meta Quest 3 or 3S? Test Rollsong at your own table before release.">
+  <meta property="og:description" content="A marble puzzle that needs your hands. Got a Meta Quest 3 or 3S? The alpha is open and free to play, 18+.">
   <meta property="og:url" content="https://northstarstudioz.space/rollsong">
   <meta property="og:image" content="https://northstarstudioz.space/assets/img/games/rollsong-share.jpg">
   <meta property="og:image:width" content="1200">
@@ -86,8 +86,13 @@
           },
           {
             "@type": "Question",
-            "name": "How does the Founding 10 Playtester Credit work?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Each slot covers one person, one Meta Horizon account, and one Quest 3 or 3S headset (18+ for Private Meta channels). Credits go to the first 10 verified testers who play for 7 days (15+ min/day) and submit feedback plus in-headset proof—reserving a queue spot alone does not lock a credit." }
+            "name": "How do I play the alpha?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Open Meta’s page for Rollsong, sign in, agree to the terms and press Join. Then install the game on your Quest 3 or 3S. It is free, and there is no daily play time to keep to." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does joining put my name in the credits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The Founding 10 credit is separate, and there will never be more than 10. You apply for a place, play for 7 days, at least 15 minutes a day, then send feedback with proof from your headset. One place per person, Meta account and headset." }
           },
           {
             "@type": "Question",
@@ -97,7 +102,7 @@
           {
             "@type": "Question",
             "name": "How old do I have to be to join the alpha?",
-            "acceptedAnswer": { "@type": "Answer", "text": "18 or older. Meta requires it for private test channels. The details are on the alpha page." }
+            "acceptedAnswer": { "@type": "Answer", "text": "18 or older. Meta requires it for test channels. The details are on the alpha page." }
           }
         ]
       },
@@ -137,10 +142,10 @@
         <p class="cover__tag">A marble puzzle that needs your hands.</p>
       </div>
       <div class="cover__foot">
-        <p class="meta">Alpha testers wanted · Meta Quest 3 &amp; 3S · 18+</p>
+        <p class="meta">Open alpha, free · Meta Quest 3 &amp; 3S · 18+</p>
         <p class="lede">I’m Vikas, and I make Rollsong on my own. I built it in a simulator. Now I need people with a Quest to play it at a real table and tell me what works.</p>
         <div class="acts">
-          <a class="btn" href="beta#apply">Apply to test</a>
+          <a class="btn" href="https://www.meta.com/s/5yKMWJyGp" target="_blank" rel="noopener">Play the alpha</a>
           <a class="play" href="https://youtu.be/wtiZQoTONY4" target="_blank" rel="noopener" data-film="wtiZQoTONY4" data-title="Rollsong, V0.2 trailer" data-game="Rollsong"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the trailer<span class="sr-only">: Rollsong, V0.2 trailer</span><small>46 seconds</small></span></a>
         </div>
       </div>
@@ -151,7 +156,7 @@
       <div class="wrap">
         <div class="demo__head">
           <h2 id="highlights-title" class="display" data-reveal="lines">Your table<br>is the level.</h2>
-          <ul class="tags" aria-label="Rollsong at a glance"><li>5 musical tracks</li><li>Bare hands or controllers</li><li>Seated tabletop mixed reality</li><li>First 10 verified testers credited</li></ul>
+          <ul class="tags" aria-label="Rollsong at a glance"><li>5 musical tracks</li><li>Bare hands or controllers</li><li>Seated tabletop mixed reality</li><li>Free open alpha, 18+</li></ul>
         </div>
         <ol class="moments">
           <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pinch-800.avif 800w, assets/img/scenes/rollsong-pinch-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 40vw"><img src="assets/img/scenes/rollsong-pinch-800.webp" srcset="assets/img/scenes/rollsong-pinch-800.webp 800w, assets/img/scenes/rollsong-pinch-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="820" alt="A hand pinches a curved wooden rail out of the tray of pieces beside the board." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-pinch" data-one></video></div><h3 class="title">Pinch</h3><p>Pick up a brass piece with your fingers. A quick pinch turns it.</p></li>
@@ -177,19 +182,20 @@
       </div>
     </section>
 
-    <!-- ===================== The closed alpha ===================== -->
+    <!-- ===================== The open alpha ===================== -->
     <section class="bay" id="join" aria-labelledby="join-title">
       <div class="wrap">
-        <h2 id="join-title" class="display">Play it for a week.<br>Tell me what’s wrong.</h2>
-        <ol class="week" aria-label="How the closed alpha works">
-          <li><h3 class="title">What you need</h3><p>A Quest 3 or 3S, a clear 60 × 60 cm of table, and a Meta account. You must be 18 or older. One place per person and headset.</p></li>
-          <li><h3 class="title">What you do</h3><p>Play for at least 15 minutes a day for 7 days, then answer nine questions. Criticism helps most.</p></li>
-          <li><h3 class="title">What you get</h3><p>All five tracks before release. The first 10 verified testers to finish the week, with in-headset proof, are named in the game’s credits if they wish.</p></li>
+        <h2 id="join-title" class="display">Play it free.<br>Tell me what’s wrong.</h2>
+        <ol class="week" aria-label="How the open alpha works">
+          <li><h3 class="title">What you need</h3><p>A Quest 3 or 3S, a clear 60 × 60 cm of table, and a Meta account. You must be 18 or older.</p></li>
+          <li><h3 class="title">What you do</h3><p>Join on Meta’s page, install Rollsong on your headset and play whenever you like. Then tell me what to fix. Criticism helps most.</p></li>
+          <li><h3 class="title">What you get</h3><p>All five tracks before release. There are also 10 Founding places, and only 10, for testers who want their name in the credits. Those need <a href="beta#apply">a separate application</a> and a full week of play.</p></li>
         </ol>
         <div class="acts">
-          <a class="btn" href="beta#apply">Apply to test</a>
+          <a class="btn" href="https://www.meta.com/s/5yKMWJyGp" target="_blank" rel="noopener">Play the alpha</a>
           <a class="play" href="https://youtu.be/xe1SDbE6YKI" target="_blank" rel="noopener" data-film="xe1SDbE6YKI" data-title="Rollsong, full 5-level demo" data-game="Rollsong"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Watch the full demo<span class="sr-only">: Rollsong, full 5-level demo</span><small>All five levels</small></span></a>
         </div>
+        <p class="note">The button opens Meta’s page for the alpha. Meta shares the email and alias of your Meta account with me when you join. Places are limited to 200. <a href="privacy#beta">What I do with your details</a></p>
       </div>
     </section>
 
@@ -223,7 +229,7 @@
             <dt>Store Rating</dt>
             <dd>
               ESRB Everyone (E) · PEGI 3 · IARC 3+ · USK 0 · ClassInd L
-              <span>Content descriptors &amp; purchases: None. Private test channels require age 18+.</span>
+              <span>Content descriptors &amp; purchases: None. The alpha requires age 18+.</span>
             </dd>
           </div>
         </dl>
@@ -238,9 +244,24 @@
         <h2 id="faq-title" class="display">Quick answers.</h2>
         <div class="answers__list">
           <article><h3>Which headsets does Rollsong support?</h3><p>Meta Quest 3 and Meta Quest 3S, running standalone on the headset with bare hands or optional Touch controllers and no PC.</p></article>
-          <article><h3>How does the Founding 10 Playtester Credit work?</h3><p>Each slot covers <strong>one person, one Meta Horizon account, and one Quest 3 or 3S headset</strong> (18+ for Private Meta channels). Credits go to the first 10 verified testers who play for <strong>7 days (15+ min/day)</strong> and submit feedback plus in-headset proof—reserving a queue spot alone does not lock a credit.</p></article>
+          <article><h3>How do I play the alpha?</h3><p>Open <a href="https://www.meta.com/s/5yKMWJyGp" target="_blank" rel="noopener">Meta’s page for Rollsong</a>, sign in, agree to the terms and press Join. Then install the game on your Quest 3 or 3S. It is free, and there is no daily play time to keep to.</p></article>
+          <article><h3>Does joining put my name in the credits?</h3><p>No. The Founding 10 credit is separate, and there will never be more than 10. You <a href="beta#apply">apply for a place</a>, play for <strong>7 days, at least 15 minutes a day</strong>, then send feedback with proof from your headset. One place per person, Meta account and headset.</p></article>
           <article><h3>Do I need controllers?</h3><p>No. You can play the whole game with your bare hands. Touch controllers are optional.</p></article>
-          <article><h3>How old do I have to be to join the alpha?</h3><p>18 or older. Meta requires it for private test channels. The details are on the <a href="beta">alpha page</a>.</p></article>
+          <article><h3>How old do I have to be to join the alpha?</h3><p>18 or older. Meta requires it for test channels. The details are on the <a href="beta">alpha page</a>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== The other game ===================== -->
+    <section id="reef" class="world world--reef w-reef" aria-labelledby="reef-title">
+      <div class="art"><picture><source media="(max-width: 899px) and (orientation: portrait)" type="image/avif" srcset="assets/img/scenes/reef-loop-tall-648.avif"><source media="(max-width: 899px) and (orientation: portrait)" type="image/webp" srcset="assets/img/scenes/reef-loop-tall-648.webp"><source type="image/avif" srcset="assets/img/scenes/reef-loop-1280.avif 1280w, assets/img/scenes/reef-loop-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-loop-1280.webp" srcset="assets/img/scenes/reef-loop-1280.webp 1280w, assets/img/scenes/reef-loop-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="reef-night"></video></div>
+      <div class="world__copy">
+        <h2 class="world__title" id="reef-title" data-title-play="reef"><img class="vt-reef" src="assets/img/titles/little-leviathans.svg" width="1125" height="74" alt="Little Leviathans" loading="lazy" decoding="async"></h2>
+        <p class="world__line">No Quest? Meet my other game.</p>
+        <p class="lede">Something behind the old fountains is warm. A cozy 3D game about raising small sea Guardians, still being built.</p>
+        <div class="acts">
+          <a class="btn" href="little-leviathans">Meet the reef</a>
+          <a class="play" href="https://youtu.be/SyZ-wIns9jw" target="_blank" rel="noopener" data-film="SyZ-wIns9jw" data-title="Little Leviathans, From egg to Guardian" data-game="Little Leviathans"><span class="play__disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14l11-7z"/></svg></span><span>Play the film<span class="sr-only">: Little Leviathans, From egg to Guardian</span><small>Android · 52 seconds</small></span></a>
         </div>
       </div>
     </section>
@@ -250,9 +271,9 @@
       <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pieces-1280.avif 1280w, assets/img/scenes/rollsong-pieces-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 60vw"><img src="assets/img/scenes/rollsong-pieces-1280.webp" srcset="assets/img/scenes/rollsong-pieces-1280.webp 1280w, assets/img/scenes/rollsong-pieces-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 60vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
         <h2 id="feedback-title" class="display">Got a Quest 3 or 3S?</h2>
-        <p class="lede">Invites go out in small waves. Already testing? Send your notes straight from Quest Browser.</p>
+        <p class="lede">The alpha is open. Already playing? Send your notes straight from Quest Browser.</p>
         <div class="acts">
-          <a class="btn" href="beta#apply">Apply to test</a>
+          <a class="btn" href="https://www.meta.com/s/5yKMWJyGp" target="_blank" rel="noopener">Play the alpha</a>
           <a class="btn btn--ghost" href="beta#feedback-builder">Send test notes</a>
         </div>
         <p class="note">Anything else about Rollsong: <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a></p>

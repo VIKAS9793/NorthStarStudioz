@@ -89,7 +89,7 @@ function doPost(e) {
         'Edge Verification Signature: ' + p.verifySig,
         'Timestamp: ' + p.createdAt,
         '',
-        'Action: Add ' + p.toEmail + ' to Meta Developer Hub -> Rollsong -> Release channels -> the channel that holds the current build (RC at the time of writing).',
+        'Action: none needed, testers join with the link at https://northstarstudioz.space/beta. If they cannot, add ' + p.toEmail + ' in the Meta dashboard -> Rollsong -> Release channels -> Alpha.',
       ].filter(function (line, idx, arr) { return line !== '' || (idx > 0 && arr[idx - 1] !== ''); }).join('\n');
 
       userSubject = 'You are on the Rollsong test list (' + sanitizeHeader(p.uniqueId) + ')';
@@ -102,11 +102,11 @@ function doPost(e) {
         'Your headset: ' + p.headset,
         '',
         'What happens next:',
-        '1. Watch this inbox for your invite from Meta. Invites go out in small groups, so it may take a little while.',
-        '2. Install Rollsong from the invite and play for 7 days, at least 15 minutes a day.',
+        '1. Open https://northstarstudioz.space/beta and press Play the alpha. Join with the same Meta account you applied with.',
+        '2. Install Rollsong and play for 7 days, at least 15 minutes a day.',
         '3. Send your feedback at https://northstarstudioz.space/beta#feedback-builder with your ticket number and proof from your headset that you played.',
         '',
-        'The first 10 testers to finish earn a launch credit.',
+        'You hold one of the 10 Founding places. The launch credit is yours once you finish and your report is verified.',
         '',
         'NorthStar Studioz',
       ].join('\n');
@@ -134,7 +134,7 @@ function doPost(e) {
         'Your ticket: ' + p.uniqueId,
         'Your headset: ' + p.headset,
         '',
-        'All 10 launch credit places are taken for now, so there is no daily play time to keep to. Watch this inbox for your invite from Meta, play whenever you like, and tell us what you think at https://northstarstudioz.space/beta#feedback-builder. If a place opens up, we may write to you.',
+        'All 10 launch credit places are taken for now, so there is no daily play time to keep to. Join at https://northstarstudioz.space/beta with the Play the alpha button, play whenever you like, and tell us what you think at https://northstarstudioz.space/beta#feedback-builder. If a place opens up, we may write to you.',
         '',
         'NorthStar Studioz',
       ].join('\n');

@@ -6,21 +6,21 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Policy | NorthStar Studioz</title>
-  <meta name="description" content="How NorthStar Studioz games, the Rollsong closed alpha and this website handle your data: local saves, no camera access, and analytics only if you allow it.">
+  <meta name="description" content="How NorthStar Studioz games, the Rollsong open alpha and this website handle your data: local saves, no camera access, and analytics only if you allow it.">
   <link rel="canonical" href="https://northstarstudioz.space/privacy">
   <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
   <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4b92061483">
+  <link rel="stylesheet" href="styles.css?v=148f65cc85">
   <script type="module" src="assets/js/site.js?v=7dd9417291"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NorthStar Studioz">
   <meta property="og:title" content="Privacy Policy | NorthStar Studioz">
-  <meta property="og:description" content="How NorthStar Studioz games, Closed Alpha testing, and this website handle your data: minimal collection, local-first headset storage, and zero camera feed access.">
+  <meta property="og:description" content="How NorthStar Studioz games, Open Alpha testing, and this website handle your data: minimal collection, local-first headset storage, and zero camera feed access.">
   <meta property="og:url" content="https://northstarstudioz.space/privacy">
   <meta property="og:image" content="https://northstarstudioz.space/assets/og_image.jpg">
   <meta property="og:image:width" content="1200">
@@ -72,26 +72,26 @@
         <h1>Privacy Policy</h1>
         <div class="legal__meta">
           <span>NorthStar Studioz</span>
-          <span>Applies to our games, Closed Alpha &amp; website</span>
+          <span>Applies to our games, Open Alpha &amp; website</span>
           <span>Last updated: 28 December 2026</span>
         </div>
       </header>
 
       <div class="legal__body">
         <div class="callout">
-          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics (Google Analytics and Mixpanel) run only if you opt in, and our games never access your headset’s camera feeds. In <strong>Rollsong V0.2 Closed Alpha</strong>, saved progress stays on your headset, and <a href="beta">Alpha submissions</a> use Cloudflare Turnstile plus hashed network protection to keep Alpha access fair.</p>
+          <p><strong>In short:</strong> we collect as little as possible. We never sell your data, we run no advertising, website analytics (Google Analytics and Mixpanel) run only if you opt in, and our games never access your headset’s camera feeds. In <strong>Rollsong V0.2 Open Alpha</strong>, saved progress stays on your headset, and <a href="beta">Alpha submissions</a> use Cloudflare Turnstile plus hashed network protection to keep Alpha access fair.</p>
         </div>
 
         <h2>1. Who we are</h2>
-        <p>This policy covers games developed and published by <strong>NorthStar Studioz</strong>, the independent one-person project of Vikas Sahani in Mumbai, India (“we”, “us”, “our”), including Closed Alpha builds of <strong>Rollsong</strong> (<code>com.northstarstudioz.rollsong</code>) for Meta Horizon OS, and this website. Where an individual game processes data differently, its store listing or in-app notice will say so.</p>
+        <p>This policy covers games developed and published by <strong>NorthStar Studioz</strong>, the independent one-person project of Vikas Sahani in Mumbai, India (“we”, “us”, “our”), including Open Alpha builds of <strong>Rollsong</strong> (<code>com.northstarstudioz.rollsong</code>) for Meta Horizon OS, and this website. Where an individual game processes data differently, its store listing or in-app notice will say so.</p>
 
         <h2>2. Data our games process</h2>
-        <p><strong>Current Rollsong V0.2 (<code>0.2.0</code>) Closed Alpha:</strong> the signed Quest APK removes <code>android.permission.INTERNET</code> completely and makes <strong>zero network requests</strong> from the headset app itself (no background telemetry, no user accounts, no in-app purchases, and no cloud saves). In-game <em>Settings → Privacy Policy</em> opens this page cleanly in Horizon Browser upon user tap, and all progress stays in two local files inside your headset’s private app storage:</p>
+        <p><strong>Current Rollsong V0.2 (<code>0.2.0</code>) Open Alpha:</strong> the signed Quest APK removes <code>android.permission.INTERNET</code> completely and makes <strong>zero network requests</strong> from the headset app itself (no background telemetry, no user accounts, no in-app purchases, and no cloud saves). In-game <em>Settings → Privacy Policy</em> opens this page cleanly in Horizon Browser upon user tap, and all progress stays in two local files inside your headset’s private app storage:</p>
         <ul>
           <li><strong>Local save progress (<code>rollsong_save.json</code>):</strong> unlocked and solved tracks (1–5), Music and Effects volume sliders, Sound mute toggle, Tips toggle, and Table Height offset.</li>
           <li><strong>Optional on-device ratings (<code>rollsong_feedback.ndjson</code>):</strong> if you tap <em>Save Rating</em> in the in-game <em>Share</em> tab, the build appends a non-PII entry locally containing your 1–5 star score, selected tag chips, current level/solved/attempt counts, app version, device model string, and UTC timestamp. This file stays on your device and is never automatically uploaded.</li>
         </ul>
-        <p><strong>Meta Horizon Platform services (test channels &amp; Store releases):</strong> when you redeem a Meta Horizon Alpha invite or install future Store builds that enable platform features, <strong>Meta Platforms, Inc.</strong> may process platform identifiers (such as Meta user ID for entitlement verification, cloud saves, or optional purchase receipts) under Meta’s own privacy policy. We do not receive your payment card details.</p>
+        <p><strong>Meta Horizon Platform services (test channels &amp; Store releases):</strong> when you join the Alpha by link or email invite, or install future Store builds that enable platform features, <strong>Meta Platforms, Inc.</strong> may process platform identifiers (such as Meta user ID for entitlement verification, cloud saves, or optional purchase receipts) under Meta’s own privacy policy. We do not receive your payment card details.</p>
 
         <h2>3. Mixed reality, cameras and spatial data</h2>
         <ul>
@@ -100,14 +100,15 @@
           <li><strong>Spatial anchors:</strong> shared and cloud spatial anchors are disabled in Rollsong V0.2 (<code>sharedAnchorSupport: 0</code>). Room data stays on your device. If a future update adds optional cloud-saved or shared anchors, they will be processed via Meta’s platform services and disclosed before launch.</li>
         </ul>
 
-        <h2 id="beta">4. Closed Alpha testing, anti-abuse protection &amp; playtester feedback</h2>
+        <h2 id="beta">4. Open Alpha testing, anti-abuse protection &amp; playtester feedback</h2>
         <p>We keep Alpha recruitment and feedback minimal, transparent, and protected against multi-account abuse:</p>
         <ul>
-          <li><strong>Serverless intake on <code>/beta</code> (Cloudflare Pages Functions &amp; D1):</strong> when you submit the Alpha Application or 9-Question Feedback form on our <a href="beta">Alpha page</a>, your request is checked by <strong>Cloudflare Turnstile</strong> (<code>challenges.cloudflare.com</code>) to block automated bots and stored in our encrypted Cloudflare D1 Alpha queue database strictly to manage Alpha invites, feedback triage, and Founding 10 Credit verification.</li>
+          <li><strong>Joining by link:</strong> our <strong>Play the alpha</strong> buttons open a page run by <strong>Meta</strong>. This website sends us nothing about you when you press one. If you join, Meta shares the email and alias of your Meta account with us, as its page says before you agree, and may email you about the release channel. We use those details only to run the Alpha: to see who is on the channel, to manage access, and to check Founding 10 applications. Email us if you want to be removed from the channel.</li>
+          <li><strong>Serverless intake on <code>/beta</code> (Cloudflare Pages Functions &amp; D1):</strong> when you submit the Founding 10 application or 9-Question Feedback form on our <a href="beta">Alpha page</a>, your request is checked by <strong>Cloudflare Turnstile</strong> (<code>challenges.cloudflare.com</code>) to block automated bots and stored in our encrypted Cloudflare D1 Alpha queue database strictly to manage applications, feedback triage, and Founding 10 Credit verification.</li>
           <li><strong>Privacy-preserving network deduplication (no raw IP stored):</strong> to enforce our <em>1 person / 1 Meta account</em> rule against multiple burner email IDs, our server computes a keyed one-way cryptographic hash (<code>HMAC-SHA256</code>) of your network IP and coarse subnet prefix. We do <strong>not</strong> store raw plaintext IP addresses in our Alpha database, and all hashed network signatures are <strong>automatically purged within 30 days</strong>.</li>
           <li><strong>In-headset <em>Send Feedback Online</em> button:</strong> tapping <em>Send Feedback Online</em> inside Rollsong opens <code>northstarstudioz.space/beta#feedback-builder</code> directly in Meta Horizon Browser. Opening that link does <strong>not</strong> upload any saved progress or local rating logs from your headset.</li>
-          <li><strong>Information you provide:</strong> your Meta Horizon account email (matching email required to verify ownership), headset model (Quest 3 or Quest 3S), optional region/time zone, optional playtest notes/clip URL, and any preferred credit handle you voluntarily opt into.</li>
-          <li><strong>Consent, Founding 10 credits &amp; privacy:</strong> only testers aged <strong>18+</strong> (strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset per person) may join Closed Alpha waves. Tester emails and playtest reports are stored privately outside our public Git repositories and are never sold, shared with ad networks, or used for profiling. The <strong>Founding 10 Playtester Credit</strong> (max 1 per person) locks strictly on completion for the first 10 verified Quest 3 / 3S testers who complete 1 week (15+ min/day), submit the 9-question report, and include in-headset proof—aliases/handles are welcome, and we never publish footage or credit names without opt-in consent.</li>
+          <li><strong>Information you provide in our forms:</strong> your Meta Horizon account email (matching email required to verify ownership), headset model (Quest 3 or Quest 3S), optional region/time zone, optional playtest notes/clip URL, and any preferred credit handle you voluntarily opt into.</li>
+          <li><strong>Consent, Founding 10 credits &amp; privacy:</strong> only people aged <strong>18+</strong> may join the Alpha, and Founding 10 applications are limited to 1 Meta Horizon account and 1 Quest 3 or 3S headset per person. Tester emails and playtest reports are stored privately outside our public Git repositories and are never sold, shared with ad networks, or used for profiling. The <strong>Founding 10 Playtester Credit</strong> (max 1 per person) locks strictly on completion for the first 10 verified Quest 3 / 3S testers who complete 1 week (15+ min/day), submit the 9-question report, and include in-headset proof—aliases/handles are welcome, and we never publish footage or credit names without opt-in consent.</li>
         </ul>
 
         <h2>5. Sharing and third parties</h2>
@@ -144,7 +145,7 @@
         </ul>
 
         <h2>7. Age requirements &amp; children</h2>
-        <p><strong>Closed Alpha channel (18+):</strong> per Meta Horizon OS release-channel rules, testers invited onto our private invite-only Meta release channels must be aged <strong>18 or older</strong>. We do not issue Private Alpha invites to users under 18.</p>
+        <p><strong>Open Alpha channel (18+):</strong> under Meta’s release-channel rules, everyone who joins our Meta release channel, by link or by email invite, must be aged <strong>18 or older</strong>. If you are under 18, please do not join.</p>
         <p><strong>General website &amp; upcoming Store releases (13+):</strong> this public website and Rollsong’s upcoming public Meta Horizon Store listing are intended for Teens &amp; Adults aged <strong>13 and over</strong> (or the minimum digital consent age required in your country, such as 13–16 in the EEA/UK). We do not knowingly collect personal information from children below the applicable age.</p>
 
         <h2>8. Retention, resetting &amp; deletion</h2>

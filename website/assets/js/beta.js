@@ -1,4 +1,4 @@
-// NorthStar Studioz — Closed Alpha application & playtest feedback handler.
+// NorthStar Studioz — Open Alpha: Founding 10 application & playtest feedback handler.
 // Submits via Cloudflare Pages Functions (/api/beta-status, /api/beta-apply, /api/beta-feedback)
 // with lazy-loaded Turnstile (Trusted Types), strict client/edge validation, and live cohort tracking.
 
@@ -260,20 +260,16 @@ function applyCohortUI(state) {
     const p = document.createElement('p');
     const strong = document.createElement('strong');
     if (cohortState.foundingFull) {
-      strong.textContent = `Founding 10 Cohort Full (${cohortState.foundingLimit}/${cohortState.foundingLimit} Assigned) · General Alpha Welcome:`;
+      strong.textContent = `Founding 10 Cohort Full (${cohortState.foundingLimit}/${cohortState.foundingLimit} Assigned) · The Alpha Is Still Open:`;
       p.append(
         strong,
-        ' all 10 Founding Playtester credit slots are filled, and you are warmly invited to join General Alpha below, play Rollsong V0.2 at your own pace, and share feedback that helps polish the Meta Store launch.',
+        ' all 10 launch credit places are taken, and there will not be more. You can still play Rollsong V0.2 at your own pace with the Play the alpha button above, and your feedback still helps.',
       );
     } else {
       strong.textContent = `Founding 10 Cohort · ${cohortState.foundingRemaining} of ${cohortState.foundingLimit} Slots Open:`;
-      const generalTag = document.createElement('strong');
-      generalTag.textContent = 'General Alpha';
       p.append(
         strong,
-        ' apply below (18+, 1 Meta account & Quest 3/3S per slot) as rolling Closed Alpha waves open. The first 10 verified testers who complete Day 7 with in-headset proof earn a launch credit; once all 10 fill, new signups join ',
-        generalTag,
-        '.',
+        ' there are only 10 launch credits. To earn one, apply below, finish 7 days of play and send feedback with in-headset proof (18+, 1 Meta account & Quest 3/3S per slot). Joining the alpha does not earn a credit by itself.',
       );
     }
     banner.replaceChildren(p);
@@ -327,7 +323,7 @@ function applyCohortUI(state) {
   }
 
   if (submitBtn) {
-    const label = cohortState.foundingFull ? 'Join General Alpha Pool' : 'Reserve Alpha Ticket';
+    const label = cohortState.foundingFull ? 'Join General Alpha Pool' : 'Apply for a Founding Place';
     submitBtn.dataset.defaultLabel = label;
     if (!submitBtn.disabled) submitBtn.textContent = label;
   }
@@ -556,17 +552,17 @@ wireEdgeForm({
       label: 'Your ticket',
       id: res.ticketId,
       steps: [
-        'Watch that inbox for your invite from Meta. Invites go out in small groups, so it may take a little while.',
+        'Join with the Play the alpha button on this page, using this same Meta account, if you have not already.',
         general
-          ? 'Install Rollsong from the invite and play whenever you like.'
-          : 'Install Rollsong from the invite and play for 7 days, at least 15 minutes a day.',
+          ? 'Install Rollsong and play whenever you like.'
+          : 'Install Rollsong and play for 7 days, at least 15 minutes a day.',
         general
           ? 'Tell us what you think with the feedback form below.'
           : 'Send your feedback with the form below, with proof from your headset that you played.',
       ],
       note: general
         ? 'All 10 launch credit places are taken for now, but your feedback still shapes the game. No email after a few minutes? Check your spam folder.'
-        : 'The first 10 testers to finish earn a launch credit. No email after a few minutes? Check your spam folder.',
+        : 'You hold one of the 10 Founding places. The credit is yours once you finish and your report is verified. No email after a few minutes? Check your spam folder.',
     };
   },
 });

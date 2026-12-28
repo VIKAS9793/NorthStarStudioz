@@ -1,4 +1,4 @@
-// POST /api/beta-apply — Closed Alpha intake enforcing Turnstile, canonical email deduplication,
+// POST /api/beta-apply — Open Alpha intake enforcing Turnstile, canonical email deduplication,
 // strict 1-application-per-IP segregation, Founding 10 cohort cap with General Alpha overflow,
 // HMAC ticket verification, and automated confirmation triggers.
 
@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
     return jsonResponse(400, {
       ok: false,
       code: 'CONSENT_REQUIRED',
-      error: 'Confirm you are 18+ (required for private Meta test invites) and accept the Alpha Privacy/Terms before applying.',
+      error: 'Confirm you are 18+ (required by Meta for test channels) and accept the Alpha Privacy/Terms before applying.',
     });
   }
 
@@ -266,7 +266,7 @@ export async function onRequestPost(context) {
 
   const notice =
     cohortTier === 'founding_candidate'
-      ? `You’re on the list. Your ticket is ${ticketId}. Watch ${submittedEmail} for your invite from Meta.`
+      ? `You’re on the list. Your ticket is ${ticketId}. Join with the Play the alpha button at northstarstudioz.space/beta, using the same Meta account.`
       : `You’re on the list. Your ticket is ${ticketId}. All 10 launch credit places are taken for now, but you can test at your own pace.`;
 
   return jsonResponse(201, {
