@@ -90,9 +90,7 @@ export async function onRequestPost(context) {
     return jsonResponse(409, {
       ok: false,
       code: 'DUPLICATE_EMAIL',
-      ticketId: existingEmail.ticket_id,
-      cohortTier: existingEmail.cohort_tier,
-      error: `This Meta Horizon account is already registered under Ticket ${existingEmail.ticket_id} (strictly 1 person / 1 Meta account = 1 application). Duplicate or renamed submissions do not create extra slots.`,
+      error: 'This Meta account has already signed up, so there’s nothing more to do. Your ticket number is in your confirmation email.',
     });
   }
 
@@ -107,7 +105,7 @@ export async function onRequestPost(context) {
     return jsonResponse(429, {
       ok: false,
       code: 'STRICT_IP_SEGREGATION',
-      error: `Strict IP segregation is active: one Alpha application (${existingIp.ticket_id}) has already been submitted from this IP address. Multiple accounts from the same IP cannot claim additional spots. If two separate players share one router with two separate headsets, contact ${STUDIO_EMAIL}.`,
+      error: `Someone on this internet connection has already signed up. If you share it with another player who has their own headset, write to ${STUDIO_EMAIL} and we’ll add you.`,
     });
   }
 
@@ -122,7 +120,7 @@ export async function onRequestPost(context) {
     return jsonResponse(429, {
       ok: false,
       code: 'SUBNET_RATE_LIMIT',
-      error: 'Too many Alpha applications from this network segment in the last hour. Please try again later or email studioznorthstar@gmail.com.',
+      error: `We’ve had several sign-ups from your network in the last hour. Please try again later, or write to ${STUDIO_EMAIL}.`,
     });
   }
 
@@ -159,7 +157,7 @@ export async function onRequestPost(context) {
       return jsonResponse(409, {
         ok: false,
         code: 'DUPLICATE_HANDLE',
-        error: 'That preferred credit name is already claimed on another application. Choose a distinct alias.',
+        error: 'Another tester is already using that credit name. Please choose a different one.',
       });
     }
   }
@@ -203,7 +201,7 @@ export async function onRequestPost(context) {
       return jsonResponse(409, {
         ok: false,
         code: 'CONCURRENT_DUPLICATE',
-        error: 'Strict uniqueness check blocked a duplicate email, handle, or IP submission.',
+        error: 'It looks like you’ve already signed up. Check your inbox for a confirmation email.',
       });
     }
     throw err;
@@ -268,8 +266,8 @@ export async function onRequestPost(context) {
 
   const notice =
     cohortTier === 'founding_candidate'
-      ? `Confirmed! Ticket ${ticketId} is reserved in our Founding 10 Candidate Queue for ${submittedEmail}. Complete 7 days (15+ min/day) + Day-7 report + in-headset proof once invited to lock your Founding Credit.`
-      : `Welcome to General Alpha (${ticketId})! All 10 Founding Playtester credit slots are currently full (10/10), so you are warmly welcome to test Rollsong V0.2 at your own pace and share valuable feedback anytime.`;
+      ? `You’re on the list. Your ticket is ${ticketId}. Watch ${submittedEmail} for your invite from Meta.`
+      : `You’re on the list. Your ticket is ${ticketId}. All 10 launch credit places are taken for now, but you can test at your own pace.`;
 
   return jsonResponse(201, {
     ok: true,
@@ -279,9 +277,6 @@ export async function onRequestPost(context) {
     foundingUsed,
     foundingRemaining,
     generalCount,
-    status: finalStatus,
-    verifySig,
-    canonicalEmail,
     notice,
   });
 }

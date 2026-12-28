@@ -14,9 +14,9 @@
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=4b92061483">
-  <link rel="stylesheet" href="beta.css?v=6bdb0fa69e">
+  <link rel="stylesheet" href="beta.css?v=61a73a9690">
   <script type="module" src="assets/js/site.js?v=7dd9417291"></script>
-  <script type="module" src="assets/js/beta.js?v=760704db46"></script>
+  <script type="module" src="assets/js/beta.js?v=6455061c62"></script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -155,7 +155,7 @@
             <p><strong>Founding 10 Cohort · 9 of 10 Slots Open:</strong> apply below (18+, 1 Meta account &amp; Quest 3/3S per slot) as rolling Closed Alpha waves open. The first 10 verified testers who complete Day 7 with in-headset proof earn a launch credit; once all 10 fill, new signups join General Alpha.</p>
           </div>
           <div class="callout">
-            <p><strong>How verification &amp; privacy work:</strong> this form is run by NorthStar Studioz, not by Meta. Applying reserves a reviewed Ticket ID in our rolling wave queue (credit locks strictly on Day-7 completion). Forms are Turnstile-verified and stored with one-way hashed network checks purged in 30 days (<a href="privacy#beta">Alpha Privacy</a> · <a href="terms#beta">Alpha Terms</a>).</p>
+            <p><strong>Before you apply:</strong> this form is run by NorthStar Studioz, not by Meta. Applying puts you in the queue for the next invites. Launch credits go to testers who finish the full week. We never store your IP address, only a scrambled version that is deleted within 30 days (<a href="privacy#beta">Alpha Privacy</a> · <a href="terms#beta">Alpha Terms</a>).</p>
           </div>
 
           <form id="beta-apply-form" class="beta-form" action="/api/beta-apply" method="post" aria-labelledby="apply-title" novalidate>
@@ -242,19 +242,18 @@
 
             <div class="cta-row">
               <button class="btn btn--big" type="submit" id="apply-submit-btn">Reserve Alpha Ticket</button>
-              <span class="copy-wrap">
-                <button class="btn btn--big btn--ghost" type="button" id="apply-copy-btn" command="--copy" commandfor="apply-preview">Copy Request Text</button>
-                <span class="copy-tip" role="status"></span>
-              </span>
             </div>
             <p id="apply-status" class="form-status" role="status"></p>
-            <p class="field__hint">Instant confirmation: verified submissions generate your Ticket ID (<code>RS-B...</code>) and send an automated confirmation to your Meta email. Separate headsets sharing one Wi-Fi router? Contact <code>studioznorthstar@gmail.com</code>.</p>
-
-            <details class="preview-box">
-              <summary>Preview generated Alpha application summary</summary>
-              <pre role="region" aria-label="Generated alpha application summary text" tabindex="0"><code id="apply-preview"></code></pre>
-            </details>
+            <p class="field__hint">You’ll get a ticket number and a confirmation email straight away. Two players with two headsets on the same Wi-Fi? Write to <code>studioznorthstar@gmail.com</code> and we’ll add you both.</p>
           </form>
+
+          <div class="beta-done" id="apply-done" role="group" tabindex="-1" aria-labelledby="apply-done-title" hidden>
+            <h3 id="apply-done-title"></h3>
+            <p id="apply-done-lede"></p>
+            <p class="beta-done__ticket"><span id="apply-done-label"></span> <strong id="apply-done-id"></strong></p>
+            <ol id="apply-done-steps"></ol>
+            <p id="apply-done-note" class="field__hint"></p>
+          </div>
         </section>
 
         <section class="beta-section" id="feedback" aria-labelledby="feedback-title">
@@ -452,19 +451,18 @@
 
             <div class="cta-row">
               <button class="btn btn--big" type="submit" id="fb-submit-btn">Submit Feedback Report</button>
-              <span class="copy-wrap">
-                <button class="btn btn--big btn--ghost" type="button" id="fb-copy-btn" command="--copy" commandfor="fb-preview">Copy Feedback Report</button>
-                <span class="copy-tip" role="status"></span>
-              </span>
             </div>
             <p id="fb-status" class="form-status" role="status"></p>
-            <p class="field__hint">Confirmed full reports generate a verified <strong>Report ID</strong> (<code>RS-F...</code>) and send an automated confirmation email from <code>studioznorthstar@gmail.com</code>.</p>
-
-            <details class="preview-box">
-              <summary>Preview generated 9-question feedback report</summary>
-              <pre role="region" aria-label="Generated playtest feedback report text" tabindex="0"><code id="fb-preview"></code></pre>
-            </details>
+            <p class="field__hint">You’ll get a confirmation email from <code>studioznorthstar@gmail.com</code> once your report is in.</p>
           </form>
+
+          <div class="beta-done" id="fb-done" role="group" tabindex="-1" aria-labelledby="fb-done-title" hidden>
+            <h3 id="fb-done-title"></h3>
+            <p id="fb-done-lede"></p>
+            <p class="beta-done__ticket"><span id="fb-done-label"></span> <strong id="fb-done-id"></strong></p>
+            <ol id="fb-done-steps"></ol>
+            <p id="fb-done-note" class="field__hint"></p>
+          </div>
         </section>
 
         <h2>Controls &amp; 4-tab menu reference</h2>

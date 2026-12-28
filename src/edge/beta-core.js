@@ -184,7 +184,7 @@ export async function verifyTurnstile({ token, expectedAction, clientIp, env }) 
     return { ok: false, status: 500, error: 'Turnstile server verification is not configured.' };
   }
   if (typeof token !== 'string' || token.length === 0 || token.length > 2048) {
-    return { ok: false, status: 403, error: 'Please complete the Cloudflare verification check before submitting.' };
+    return { ok: false, status: 403, error: 'Please wait for the “Success!” tick, then try again.' };
   }
 
   let result;
@@ -202,7 +202,7 @@ export async function verifyTurnstile({ token, expectedAction, clientIp, env }) 
     if (!response.ok) throw new Error(`siteverify ${response.status}`);
     result = await response.json();
   } catch {
-    return { ok: false, status: 403, error: 'Verification check could not be completed. Please retry.' };
+    return { ok: false, status: 403, error: 'The anti-spam check didn’t finish. Please try again.' };
   }
 
   if (
@@ -210,7 +210,7 @@ export async function verifyTurnstile({ token, expectedAction, clientIp, env }) 
     result?.action !== expectedAction ||
     !isHostnameAllowed(result?.hostname, env.TURNSTILE_HOSTNAMES)
   ) {
-    return { ok: false, status: 403, error: 'Security verification failed or expired. Please refresh the check.' };
+    return { ok: false, status: 403, error: 'The anti-spam check ran out of time. Please try again.' };
   }
 
   return { ok: true };

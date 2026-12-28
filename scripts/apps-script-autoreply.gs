@@ -92,26 +92,23 @@ function doPost(e) {
         'Action: Add ' + p.toEmail + ' to Meta Developer Hub -> Rollsong -> Release channels -> the channel that holds the current build (RC at the time of writing).',
       ].filter(function (line, idx, arr) { return line !== '' || (idx > 0 && arr[idx - 1] !== ''); }).join('\n');
 
-      userSubject = 'Rollsong V0.2 Alpha — Founding Queue Confirmed (' + sanitizeHeader(p.uniqueId) + ')';
+      userSubject = 'You are on the Rollsong test list (' + sanitizeHeader(p.uniqueId) + ')';
       userBody = [
         'Hello,',
         '',
-        'Your Rollsong V0.2 Closed Alpha application passed Cloudflare Turnstile & unique-IP verification!',
+        'Thank you for offering to test Rollsong. You are on the list.',
         '',
-        'Unique Ticket ID: ' + p.uniqueId,
-        'Cohort Status: Founding 10 Candidate Queue (Invite-Wave Eligible)',
-        'Verification Signature: ' + p.verifySig,
-        'Headset: ' + p.headset + ' (' + p.inputMode + ')',
-        'Credit Opt-In: ' + p.creditName,
+        'Your ticket: ' + p.uniqueId,
+        'Your headset: ' + p.headset,
         '',
-        'Next Steps:',
-        '1. Watch this exact email for your Meta Horizon test channel invite.',
-        '2. Play for 7 days (minimum 15 minutes daily) across all 5 tracks.',
-        '3. Submit the full 9-question report using your Ticket ID (' + p.uniqueId + ') + in-headset proof.',
+        'What happens next:',
+        '1. Watch this inbox for your invite from Meta. Invites go out in small groups, so it may take a little while.',
+        '2. Install Rollsong from the invite and play for 7 days, at least 15 minutes a day.',
+        '3. Send your feedback at https://northstarstudioz.space/beta#feedback-builder with your ticket number and proof from your headset that you played.',
         '',
-        'Strictly 1 person / 1 Meta account / 1 IP applies. Credits lock at Day-7 completion for the first 10 verified finishers.',
+        'The first 10 testers to finish earn a launch credit.',
         '',
-        '— NorthStar Studioz (https://northstarstudioz.space/beta)',
+        'NorthStar Studioz',
       ].join('\n');
     } else {
       adminSubject = '[GENERAL ALPHA #' + generalCount + '] New Tester ' + sanitizeHeader(p.uniqueId) + ' (' + sanitizeHeader(p.toEmail) + ')';
@@ -128,20 +125,18 @@ function doPost(e) {
         'Timestamp: ' + p.createdAt,
       ].join('\n');
 
-      userSubject = 'Rollsong V0.2 General Alpha — Welcome & Confirmation (' + sanitizeHeader(p.uniqueId) + ')';
+      userSubject = 'You are on the Rollsong test list (' + sanitizeHeader(p.uniqueId) + ')';
       userBody = [
         'Hello,',
         '',
-        'All 10 Founding Playtester credit spots are currently filled (10/10 assigned), AND you are warmly welcome in our General Alpha testing pool!',
+        'Thank you for offering to test Rollsong. You are on the list.',
         '',
-        'Unique Ticket ID: ' + p.uniqueId,
-        'Cohort Status: General Alpha (Play at your own pace)',
-        'Verification Signature: ' + p.verifySig,
-        'Headset: ' + p.headset,
+        'Your ticket: ' + p.uniqueId,
+        'Your headset: ' + p.headset,
         '',
-        'You can test Rollsong V0.2 at your own pace with zero daily time requirement and share any feedback via https://northstarstudioz.space/beta#feedback-builder — every note helps shape launch. Should any Founding candidate drop out before Day 7, standby testers may be contacted in queue order.',
+        'All 10 launch credit places are taken for now, so there is no daily play time to keep to. Watch this inbox for your invite from Meta, play whenever you like, and tell us what you think at https://northstarstudioz.space/beta#feedback-builder. If a place opens up, we may write to you.',
         '',
-        '— NorthStar Studioz',
+        'NorthStar Studioz',
       ].join('\n');
     }
   } else if (p.kind === 'beta_feedback') {
@@ -167,23 +162,18 @@ function doPost(e) {
       'Timestamp: ' + p.createdAt,
     ].join('\n');
 
-    userSubject = 'Rollsong V0.2 Playtest Feedback Confirmed (' + sanitizeHeader(p.uniqueId) + ')';
+    userSubject = 'Thank you for your Rollsong feedback (' + sanitizeHeader(p.uniqueId) + ')';
     userBody = [
-      'Thank you for completing the full 9-question Rollsong V0.2 playtest report!',
+      'Hello,',
       '',
-      'Confirmed Unique Report ID: ' + p.uniqueId,
-      'Linked Alpha Ticket: ' + p.ticketId,
-      'Cohort Tier: ' + (p.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Alpha'),
-      'Headset: ' + p.headset,
-      'Track Reached: ' + p.trackReached,
-      'Onboarding Clarity: ' + p.clarity,
-      'Would Play More Tracks: ' + p.moreTracks,
-      'Clip URL: ' + p.clipUrl,
-      'Credit Preference: ' + p.creditName,
+      'Thank you for playing Rollsong and telling us how it went. Every answer gets read, and it helps decide what to fix before launch.',
       '',
-      'Save this Unique Report ID (' + p.uniqueId + ') for your records. If you included in-headset proof or Meta Playtesting Feedback, no further action is needed.',
+      'Your report: ' + p.uniqueId,
+      p.cohortTier === 'founding_candidate'
+        ? 'Next, we check your week of play and your proof from the headset. If you are among the first 10 to finish, your launch credit is confirmed.'
+        : 'There is nothing more you need to do.',
       '',
-      '— NorthStar Studioz (https://northstarstudioz.space/beta)',
+      'NorthStar Studioz',
     ].join('\n');
   }
 

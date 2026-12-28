@@ -124,7 +124,7 @@ export async function onRequestPost(context) {
     return jsonResponse(429, {
       ok: false,
       code: 'STRICT_FEEDBACK_IP_LIMIT',
-      error: `Strict IP segregation: a verified feedback report (${existingIp.report_id}) has already been submitted from this IP address.`,
+      error: `We already have a report from this internet connection. If you share it with another tester, write to studioznorthstar@gmail.com.`,
     });
   }
 
@@ -137,7 +137,7 @@ export async function onRequestPost(context) {
     return jsonResponse(409, {
       ok: false,
       code: 'DUPLICATE_FEEDBACK_EMAIL',
-      error: `A full playtest report (${existingEmail.report_id}) is already registered for this email address.`,
+      error: 'We already have your report for this email address. Thank you!',
     });
   }
 
@@ -149,7 +149,7 @@ export async function onRequestPost(context) {
       .bind(ticketId)
       .first();
     if (!matchedApp) {
-      return jsonResponse(400, { ok: false, code: 'UNKNOWN_TICKET', error: `Ticket ${ticketId} was not found. Double-check your Ticket ID or clear it to submit under General Alpha.` });
+      return jsonResponse(400, { ok: false, code: 'UNKNOWN_TICKET', error: `We can’t find ticket ${ticketId}. Check the number in your confirmation email, or leave it empty.` });
     }
     if (matchedApp.canonical_email !== canonicalEmail) {
       return jsonResponse(403, { ok: false, code: 'TICKET_EMAIL_MISMATCH', error: `Email must match the Meta Horizon email registered with Ticket ${ticketId}.` });
@@ -171,7 +171,7 @@ export async function onRequestPost(context) {
       return jsonResponse(409, {
         ok: false,
         code: 'DUPLICATE_TICKET_FEEDBACK',
-        error: `Ticket ${ticketId} already has a confirmed playtest report (${existingTicket.report_id}).`,
+        error: 'We already have a report for this ticket. Thank you!',
       });
     }
   }
@@ -220,7 +220,7 @@ export async function onRequestPost(context) {
       return jsonResponse(409, {
         ok: false,
         code: 'CONCURRENT_FEEDBACK_DUPLICATE',
-        error: 'Duplicate feedback submission blocked by strict IP/email/ticket segregation.',
+        error: 'We already have your report. Thank you!',
       });
     }
     throw err;
@@ -266,8 +266,8 @@ export async function onRequestPost(context) {
     cohortTier,
     notice:
       cohortTier === 'founding_candidate'
-        ? `Confirmed! Full report ${reportId} saved & linked to Founding Candidate Ticket ${ticketId}. Check your inbox for automated confirmation—final Founding 10 Credit locks once in-headset proof & 7-day activity check are verified.`
-        : `Confirmed! Full report ${reportId} saved cleanly for ${submittedEmail}. Thank you for testing Rollsong V0.2 and helping shape our launch!`,
+        ? `Thank you. Your feedback is in, as report ${reportId}. We’ll check your week of play before confirming your launch credit.`
+        : `Thank you. Your feedback is in, as report ${reportId}.`,
   });
 }
 
