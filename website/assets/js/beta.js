@@ -1,4 +1,4 @@
-// NorthStar Studioz — Closed Beta application & playtest feedback handler.
+// NorthStar Studioz — Closed Alpha application & playtest feedback handler.
 // Submits via Cloudflare Pages Functions (/api/beta-status, /api/beta-apply, /api/beta-feedback)
 // with lazy-loaded Turnstile (Trusted Types), strict client/edge validation, and live cohort tracking.
 
@@ -327,18 +327,18 @@ function applyCohortUI(state) {
     const p = document.createElement('p');
     const strong = document.createElement('strong');
     if (cohortState.foundingFull) {
-      strong.textContent = `Founding 10 Cohort Full (${cohortState.foundingLimit}/${cohortState.foundingLimit} Assigned) · General Open Beta Welcome:`;
+      strong.textContent = `Founding 10 Cohort Full (${cohortState.foundingLimit}/${cohortState.foundingLimit} Assigned) · General Alpha Welcome:`;
       p.append(
         strong,
-        ' all 10 Founding Playtester credit slots are filled, and you are warmly invited to join General Open Beta below, play Rollsong V0.2 at your own pace, and share feedback that helps polish the Meta Store launch.',
+        ' all 10 Founding Playtester credit slots are filled, and you are warmly invited to join General Alpha below, play Rollsong V0.2 at your own pace, and share feedback that helps polish the Meta Store launch.',
       );
     } else {
       strong.textContent = `Founding 10 Cohort · ${cohortState.foundingRemaining} of ${cohortState.foundingLimit} Slots Open:`;
       const generalTag = document.createElement('strong');
-      generalTag.textContent = 'General Open Beta';
+      generalTag.textContent = 'General Alpha';
       p.append(
         strong,
-        ' apply below (18+, 1 Meta account & Quest 3/3S per slot) as rolling Closed Beta waves open. The first 10 verified testers who complete Day 7 with in-headset proof earn a launch credit; once all 10 fill, new signups join ',
+        ' apply below (18+, 1 Meta account & Quest 3/3S per slot) as rolling Closed Alpha waves open. The first 10 verified testers who complete Day 7 with in-headset proof earn a launch credit; once all 10 fill, new signups join ',
         generalTag,
         '.',
       );
@@ -349,13 +349,13 @@ function applyCohortUI(state) {
   if (commitLabel) {
     if (cohortState.foundingFull) {
       const strong = document.createElement('strong');
-      strong.textContent = 'General Beta participation:';
+      strong.textContent = 'General Alpha participation:';
       const star = document.createElement('span');
       star.setAttribute('aria-hidden', 'true');
       star.textContent = '*';
       commitLabel.replaceChildren(
         strong,
-        ' I want to join the General Open Beta pool, playtest Rollsong V0.2 at my own pace, and share honest feedback (Founding 10 daily mandate not required). ',
+        ' I want to join the General Alpha pool, playtest Rollsong V0.2 at my own pace, and share honest feedback (Founding 10 daily mandate not required). ',
         star,
       );
     } else {
@@ -378,7 +378,7 @@ function applyCohortUI(state) {
 
   if (commitErrorText) {
     commitErrorText.textContent = cohortState.foundingFull
-      ? 'Confirm your General Beta participation before applying.'
+      ? 'Confirm your General Alpha participation before applying.'
       : 'You must confirm the 1-week (minimum 15 minutes daily) playtest commitment to apply.';
   }
 
@@ -394,7 +394,7 @@ function applyCohortUI(state) {
   }
 
   if (submitBtn) {
-    const label = cohortState.foundingFull ? 'Join General Beta Pool' : 'Reserve Beta Ticket';
+    const label = cohortState.foundingFull ? 'Join General Alpha Pool' : 'Reserve Alpha Ticket';
     submitBtn.dataset.defaultLabel = label;
     if (!submitBtn.disabled) submitBtn.textContent = label;
   }
@@ -558,7 +558,7 @@ function wireEdgeForm({
 
       setStatus(status, result?.error || 'Could not save submission. Please retry or email studioznorthstar@gmail.com.', 'form-status--error');
     } catch {
-      setStatus(status, 'Network error reaching Beta service. Check your connection and retry.', 'form-status--error');
+      setStatus(status, 'Network error reaching Alpha service. Check your connection and retry.', 'form-status--error');
     } finally {
       submitting = false;
       if (submitBtn) {
@@ -617,11 +617,11 @@ const refreshApplyPreview = wireEdgeForm({
     const creditName = typedCredit || 'Not provided yet';
     const commitChecked = form.querySelector('#apply-commit')?.checked;
     const lines = [
-      'Rollsong V0.2 Closed Beta Application',
+      'Rollsong V0.2 Closed Alpha Application',
       '-------------------------------------',
     ];
     if (meta?.ticketId) {
-      const tierText = meta.cohortTier === 'general_beta' ? 'General Open Beta Pool' : 'Founding 10 Candidate Queue';
+      const tierText = meta.cohortTier === 'general_beta' ? 'General Alpha Pool' : 'Founding 10 Candidate Queue';
       lines.push(`Queue Ticket ID: ${meta.ticketId}`);
       lines.push(`Cohort Tier: ${tierText} | EdgeSig: ${meta.verifySig}`);
     }
@@ -631,12 +631,12 @@ const refreshApplyPreview = wireEdgeForm({
       `Meta Horizon account email: ${valueOr(form, 'apply-email', '[enter your Meta account email]')}`,
       `Country / time zone: ${valueOr(form, 'apply-region', 'Not provided')}`,
       isGeneral
-        ? `General Beta participation: ${commitChecked ? 'Yes — testing voluntarily at my own pace' : 'No'}`
+        ? `General Alpha participation: ${commitChecked ? 'Yes — testing voluntarily at my own pace' : 'No'}`
         : `1-week playtest mandate (7 days, min 15 min/day): ${commitChecked ? 'Yes — committed to 7 days, min 15 min/day' : 'No'}`,
       isGeneral
-        ? 'Founding 10 release credit: Founding 10 cohort full (10/10); joined General Open Beta pool'
+        ? 'Founding 10 release credit: Founding 10 cohort full (10/10); joined General Alpha pool'
         : `Founding 10 release credit opt-in (locks on verified Day-7 completion): ${creditOptIn ? `Yes (${creditName})` : 'No / keep private'}`,
-      `Age 18+ (Private Beta) & Beta Privacy/Terms accepted: ${form.querySelector('#apply-consent')?.checked ? 'Yes' : 'No'}`,
+      `Age 18+ (Private Alpha) & Alpha Privacy/Terms accepted: ${form.querySelector('#apply-consent')?.checked ? 'Yes' : 'No'}`,
     );
     return lines.join('\n');
   },
@@ -700,11 +700,11 @@ const refreshFeedbackPreview = wireEdgeForm({
     ];
     if (meta?.reportId) {
       lines.push(`Verified Report ID: ${meta.reportId}`);
-      lines.push(`Linked Cohort: ${meta.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Open Beta'}`);
+      lines.push(`Linked Cohort: ${meta.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Alpha'}`);
     }
     lines.push(
       `Meta Horizon account email: ${valueOr(form, 'fb-email', '[enter your Meta account email]')}`,
-      `Beta Ticket ID: ${valueOr(form, 'fb-ticket', 'General Beta / Not provided')}`,
+      `Alpha Ticket ID: ${valueOr(form, 'fb-ticket', 'General Alpha / Not provided')}`,
       `Headset used: ${checkedValue(form, 'fb_headset')}`,
       `Highest track reached: ${checkedValue(form, 'fb_track')}`,
       `Easy to understand without help?: ${checkedValue(form, 'fb_clarity')}`,

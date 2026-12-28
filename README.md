@@ -18,7 +18,7 @@
 
 ## About
 
-NorthStar Studioz is the independent, self-funded passion project of Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)), based in Mumbai, India. One person makes the games. There is no physical studio, no employees, no outside funding and no commercial partners. Its first game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is in **V0.2 Closed Beta** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
+NorthStar Studioz is the independent, self-funded passion project of Vikas Sahani ([@VIKAS9793](https://github.com/VIKAS9793)), based in Mumbai, India. One person makes the games. There is no physical studio, no employees, no outside funding and no commercial partners. Its first game, **Rollsong** (a seated bare-hand Mixed Reality musical marble puzzle for Meta Quest 3 and 3S), is in **V0.2 Closed Alpha** — see [northstarstudioz.space/beta](https://northstarstudioz.space/beta). Its second game, **Little Leviathans** (a cozy, offline-first 3D game for Android), is in development.
 
 This repository contains the studio website and its public policies. Game source code, design documents and roadmaps are kept private.
 
@@ -50,7 +50,7 @@ The website in [`website/`](website/) is plain HTML and CSS. It uses no framewor
 | `website/rollsong.html`, `little-leviathans.html` | One page per game |
 | `website/beta.html` | Rollsong closed beta: application and feedback forms |
 | `website/styles.css` | Styles for every page: self-hosted fonts, design tokens, one theme per game, and animations |
-| `website/beta.css` | Extra styles for the beta page's forms and tables |
+| `website/beta.css` | Extra styles for the alpha page's forms and tables |
 | `website/assets/js/site.js` | Header, menu, scroll reveals, background loops, the film player and opt-in analytics |
 | `website/_headers` | HTTP security and caching headers (Cloudflare Pages) |
 | `scripts/verify.mjs` | Security checks that run in CI |

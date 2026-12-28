@@ -1,6 +1,6 @@
 # NorthStar Studioz
 
-> NorthStar Studioz is the independent, self-funded passion project of one person, Vikas Sahani, started in October 2026 in Mumbai, India. It is not a full-scale game company: it has no physical studio, employees, outside funding or commercial partners. It makes VR and mixed reality games for Meta Quest and games for Android. Its first game is **Rollsong**, a seated, bare-hand mixed reality musical marble puzzle (V0.2 closed beta on Meta Quest 3 and 3S). Its second is **Little Leviathans**, a cozy, offline-first 3D game for Android (in development) about raising seven gentle sea Guardians and bringing a silent reef back to life.
+> NorthStar Studioz is the independent, self-funded passion project of one person, Vikas Sahani, started in October 2026 in Mumbai, India. It is not a full-scale game company: it has no physical studio, employees, outside funding or commercial partners. It makes VR and mixed reality games for Meta Quest and games for Android. Its first game is **Rollsong**, a seated, bare-hand mixed reality musical marble puzzle (V0.2 closed alpha on Meta Quest 3 and 3S). Its second is **Little Leviathans**, a cozy, offline-first 3D game for Android (in development) about raising seven gentle sea Guardians and bringing a silent reef back to life.
 
 Key facts:
 
@@ -12,8 +12,8 @@ Key facts:
 - Partners, sponsors and investors: none
 - First game: **Rollsong** (`com.northstarstudioz.rollsong`, build `0.2.0` — "Build the track. Hear the rhythm. Play with bare hands." 5 musical tracks, bare-hand tracking with optional controllers, seated tabletop passthrough, zero `INTERNET` permission in the headset APK)
 - Second game: **Little Leviathans** ("Raise them small. Awaken the unknown." Cozy, offline-first 3D game for Android, in development. Nothing dies, nothing expires, no forced ads. No release date: the first part of the story is being built now, then a closed test on Google Play, then the release. People in the public Google Group are asked first: https://groups.google.com/g/little-leviathans/about)
-- Current status: Rollsong (`V0.2.0`) is live in **Private Alpha & 18+ Closed Beta** rolling waves on Meta Quest 3 and Quest 3S -> Release Candidate (RC) -> planned **Meta Horizon Early Access** release (`$9.99 USD` planned per Draft v1, no Store link or release date until RC passes Store Review). Strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot / max 1 Founding Credit (requires 1-week / 7-day x min 15 min/day playtest + verified `/beta#feedback-builder` report + in-headset proof).
-- Content Rating (rated through IARC): ESRB Everyone (E) / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Private Alpha/Beta tester eligibility strictly requires age 18+)
+- Current status: Rollsong (`V0.2.0`) is live in **18+ Closed Alpha** rolling waves on Meta Quest 3 and Quest 3S -> planned **Meta Horizon Early Access** release (`$9.99 USD` planned per Draft v1, no Store link or release date until RC passes Store Review). Strictly 1 Meta Horizon account / 1 Quest 3 or 3S headset = 1 slot / max 1 Founding Credit (requires 1-week / 7-day x min 15 min/day playtest + verified `/beta#feedback-builder` report + in-headset proof).
+- Content Rating (rated through IARC): ESRB Everyone (E) / PEGI 3 / IARC 3+ · USK 0 · ClassInd L · Russia 0+ (Descriptors / Interactive Elements: None; zero in-app purchases, zero online data collection inside the APK; Closed Alpha tester eligibility strictly requires age 18+)
 - Platforms: Meta Quest 3 and 3S (Meta Horizon OS, standalone) for Rollsong; Android for Little Leviathans
 - Little Leviathans phone requirements: Android 7.1 or newer, 6 GB of RAM or more, a 64-bit processor with Vulkan 1.1 graphics, at least 1 GB of free space, played in landscape. A mid-range to high-end phone with 8 GB of RAM or more is recommended for the best gameplay and graphics. Not available for iPhone or PC, or for phones with 4 GB of RAM or less
 - Focus: VR and mixed reality games for bare hands with no artificial movement (Meta Quest), and calm, offline-first games for Android
@@ -33,9 +33,9 @@ Imagery: the Little Leviathans game icon was made with ChatGPT; the studio film,
 
 - [Home](https://northstarstudioz.space/): both games, who makes them, and contact
 - [Games](https://northstarstudioz.space/games): both games, with a link to its own page
-- [Rollsong](https://northstarstudioz.space/rollsong): the full Rollsong page: how it plays, who it is for, hardware and ratings, trailers, FAQ and beta links
+- [Rollsong](https://northstarstudioz.space/rollsong): the full Rollsong page: how it plays, who it is for, hardware and ratings, trailers, FAQ and alpha links
 - [Little Leviathans](https://northstarstudioz.space/little-leviathans): the full Little Leviathans page: two short films from the game, the story, what you do in the game, the steps from now to the release, how to join the group for first testers, facts so far and FAQ
-- [Beta](https://northstarstudioz.space/beta): Rollsong V0.2 Closed Beta requirements, Turnstile-verified beta application form, and Horizon-friendly 9-question feedback hub (`/beta#feedback`)
+- [Alpha](https://northstarstudioz.space/beta): Rollsong V0.2 Closed Alpha requirements, Turnstile-verified alpha application form, and Horizon-friendly 9-question feedback hub (`/beta#feedback`)
 - [About](https://northstarstudioz.space/about): who makes the games, the studio film, how the project is run, both games, and milestones
 - [Press kit](https://northstarstudioz.space/press): fact sheet, studio and game descriptions, official videos, logos, and screenshots
 

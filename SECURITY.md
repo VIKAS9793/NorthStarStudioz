@@ -26,7 +26,7 @@ We will acknowledge receipt within 48 hours and work with you to remediate the i
 
 ## Website security model
 
-Static pages plus a small set of beta intake functions in `functions/api/`; no accounts and no cookies unless analytics is allowed. That leaves three realistic threats: script injection, a tampered build, and a compromised dependency or CI step. The guardrails below cover each.
+Static pages plus a small set of alpha intake functions in `functions/api/`; no accounts and no cookies unless analytics is allowed. That leaves three realistic threats: script injection, a tampered build, and a compromised dependency or CI step. The guardrails below cover each.
 
 | Threat | Guardrail | Where |
 | --- | --- | --- |

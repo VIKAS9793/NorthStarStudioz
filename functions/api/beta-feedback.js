@@ -71,7 +71,7 @@ export async function onRequestPost(context) {
 
   let ticketId = cleanText(d.ticketId, 24).toUpperCase();
   if (ticketId && !/^RS-B\d{3,}$/.test(ticketId)) {
-    return jsonResponse(400, { ok: false, code: 'INVALID_TICKET', error: 'Ticket ID must follow format RS-B001 (or leave blank if applying directly in General Beta).' });
+    return jsonResponse(400, { ok: false, code: 'INVALID_TICKET', error: 'Ticket ID must follow format RS-B001 (or leave blank if applying directly in General Alpha).' });
   }
 
   const headset = HEADSETS.has(d.headset) ? d.headset : '';
@@ -141,7 +141,7 @@ export async function onRequestPost(context) {
     });
   }
 
-  // Map to existing Beta application cleanly if ticketId or canonicalEmail matches.
+  // Map to existing Alpha application cleanly if ticketId or canonicalEmail matches.
   let matchedApp = null;
   if (ticketId) {
     matchedApp = await env.DB
@@ -149,7 +149,7 @@ export async function onRequestPost(context) {
       .bind(ticketId)
       .first();
     if (!matchedApp) {
-      return jsonResponse(400, { ok: false, code: 'UNKNOWN_TICKET', error: `Ticket ${ticketId} was not found. Double-check your Ticket ID or clear it to submit under General Beta.` });
+      return jsonResponse(400, { ok: false, code: 'UNKNOWN_TICKET', error: `Ticket ${ticketId} was not found. Double-check your Ticket ID or clear it to submit under General Alpha.` });
     }
     if (matchedApp.canonical_email !== canonicalEmail) {
       return jsonResponse(403, { ok: false, code: 'TICKET_EMAIL_MISMATCH', error: `Email must match the Meta Horizon email registered with Ticket ${ticketId}.` });
@@ -242,7 +242,7 @@ export async function onRequestPost(context) {
     dispatchAutoReply(env, {
       kind: 'beta_feedback',
       uniqueId: reportId,
-      ticketId: ticketId || 'General Beta',
+      ticketId: ticketId || 'General Alpha',
       toEmail: submittedEmail,
       cohortTier,
       headset,
