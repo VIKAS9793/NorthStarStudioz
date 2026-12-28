@@ -104,7 +104,7 @@ function buildMenu() {
   showQuiet(still);
   still.dataset.quiet = '';
   still.addEventListener('click', () => setQuiet(!quiet, true));
-  const small = el('div', { className: 'menu__small' }, link(['beta', 'Rollsong beta']), link(['privacy', 'Privacy']), link(['terms', 'Terms']), still);
+  const small = el('div', { className: 'menu__small' }, link(['beta', 'Rollsong alpha']), link(['privacy', 'Privacy']), link(['terms', 'Terms']), still);
   const close = el('button', { type: 'button', className: 'menu__close', textContent: 'Close' });
   const mark = el('img', { src: 'assets/brand/wordmark.svg', alt: 'NorthStar Studioz', width: 138, height: 31 });
   const art = el('div', { className: 'menu__art' }, el('img', { src: 'assets/img/scenes/summit-sky-tall-660.webp', alt: '', width: 660, height: 1080 }));

@@ -73,30 +73,30 @@ function doPost(e) {
     if (p.cohortTier === 'founding_candidate') {
       adminSubject = p.foundingFull
         ? '[MILESTONE ' + limit + '/' + limit + ' FULL] Founding Applicant ' + sanitizeHeader(p.uniqueId) + ' (' + sanitizeHeader(p.toEmail) + ')'
-        : '[BETA ' + used + '/' + limit + '] Founding Applicant ' + sanitizeHeader(p.uniqueId) + ' (' + remaining + ' left)';
+        : '[ALPHA ' + used + '/' + limit + '] Founding Applicant ' + sanitizeHeader(p.uniqueId) + ' (' + remaining + ' left)';
 
       adminBody = [
         'New Verified Founding Candidate Application!',
-        p.foundingFull ? '*** ALL ' + limit + '/' + limit + ' FOUNDING SLOTS ARE NOW FILLED — OVERFLOW TO GENERAL OPEN BETA IS LIVE ***' : '',
+        p.foundingFull ? '*** ALL ' + limit + '/' + limit + ' FOUNDING SLOTS ARE NOW FILLED — OVERFLOW TO GENERAL ALPHA IS LIVE ***' : '',
         '',
         'Ticket ID: ' + p.uniqueId,
-        'Meta Horizon Email (Copy into Meta BETA channel): ' + p.toEmail,
+        'Meta Horizon Email (Copy into Meta test channel): ' + p.toEmail,
         'Founding Queue Status: ' + used + ' / ' + limit + ' filled (' + remaining + ' remaining)',
-        'General Open Beta Count: ' + generalCount,
+        'General Alpha Count: ' + generalCount,
         'Headset & Input: ' + p.headset + ' | ' + p.inputMode,
         'Region / TZ: ' + p.region,
         'Preferred Credit Name: ' + p.creditName,
         'Edge Verification Signature: ' + p.verifySig,
         'Timestamp: ' + p.createdAt,
         '',
-        'Action: Add ' + p.toEmail + ' to Meta Developer Hub -> Rollsong -> Release channels -> BETA.',
+        'Action: Add ' + p.toEmail + ' to Meta Developer Hub -> Rollsong -> Release channels -> the channel that holds the current build (RC at the time of writing).',
       ].filter(function (line, idx, arr) { return line !== '' || (idx > 0 && arr[idx - 1] !== ''); }).join('\n');
 
-      userSubject = 'Rollsong V0.2 Beta — Founding Queue Confirmed (' + sanitizeHeader(p.uniqueId) + ')';
+      userSubject = 'Rollsong V0.2 Alpha — Founding Queue Confirmed (' + sanitizeHeader(p.uniqueId) + ')';
       userBody = [
         'Hello,',
         '',
-        'Your Rollsong V0.2 Closed Beta application passed Cloudflare Turnstile & unique-IP verification!',
+        'Your Rollsong V0.2 Closed Alpha application passed Cloudflare Turnstile & unique-IP verification!',
         '',
         'Unique Ticket ID: ' + p.uniqueId,
         'Cohort Status: Founding 10 Candidate Queue (Invite-Wave Eligible)',
@@ -105,7 +105,7 @@ function doPost(e) {
         'Credit Opt-In: ' + p.creditName,
         '',
         'Next Steps:',
-        '1. Watch this exact email for your Meta Horizon BETA channel invite.',
+        '1. Watch this exact email for your Meta Horizon test channel invite.',
         '2. Play for 7 days (minimum 15 minutes daily) across all 5 tracks.',
         '3. Submit the full 9-question report using your Ticket ID (' + p.uniqueId + ') + in-headset proof.',
         '',
@@ -114,28 +114,28 @@ function doPost(e) {
         '— NorthStar Studioz (https://northstarstudioz.space/beta)',
       ].join('\n');
     } else {
-      adminSubject = '[GENERAL BETA #' + generalCount + '] New Tester ' + sanitizeHeader(p.uniqueId) + ' (' + sanitizeHeader(p.toEmail) + ')';
+      adminSubject = '[GENERAL ALPHA #' + generalCount + '] New Tester ' + sanitizeHeader(p.uniqueId) + ' (' + sanitizeHeader(p.toEmail) + ')';
       adminBody = [
-        'New Verified General Open Beta Tester!',
+        'New Verified General Alpha Tester!',
         '',
         'Ticket ID: ' + p.uniqueId,
         'Meta Horizon Email: ' + p.toEmail,
         'Founding Slots Status: ' + used + ' / ' + limit + ' Assigned (Full)',
-        'General Open Beta Total: ' + generalCount,
+        'General Alpha Total: ' + generalCount,
         'Headset & Input: ' + p.headset + ' | ' + p.inputMode,
         'Region / TZ: ' + p.region,
         'Edge Verification Signature: ' + p.verifySig,
         'Timestamp: ' + p.createdAt,
       ].join('\n');
 
-      userSubject = 'Rollsong V0.2 General Beta — Welcome & Confirmation (' + sanitizeHeader(p.uniqueId) + ')';
+      userSubject = 'Rollsong V0.2 General Alpha — Welcome & Confirmation (' + sanitizeHeader(p.uniqueId) + ')';
       userBody = [
         'Hello,',
         '',
-        'All 10 Founding Playtester credit spots are currently filled (10/10 assigned), AND you are warmly welcome in our General Open Beta testing pool!',
+        'All 10 Founding Playtester credit spots are currently filled (10/10 assigned), AND you are warmly welcome in our General Alpha testing pool!',
         '',
         'Unique Ticket ID: ' + p.uniqueId,
-        'Cohort Status: General Open Beta (Play at your own pace)',
+        'Cohort Status: General Alpha (Play at your own pace)',
         'Verification Signature: ' + p.verifySig,
         'Headset: ' + p.headset,
         '',
@@ -145,13 +145,13 @@ function doPost(e) {
       ].join('\n');
     }
   } else if (p.kind === 'beta_feedback') {
-    adminSubject = '[BETA FEEDBACK ' + sanitizeHeader(p.uniqueId) + '] ' + sanitizeHeader(p.ticketId) + ' — ' + sanitizeHeader(p.trackReached);
+    adminSubject = '[ALPHA FEEDBACK ' + sanitizeHeader(p.uniqueId) + '] ' + sanitizeHeader(p.ticketId) + ' — ' + sanitizeHeader(p.trackReached);
     adminBody = [
       'New Verified 9-Question Playtest Report!',
       '',
       'Report ID: ' + p.uniqueId,
       'Linked Ticket: ' + p.ticketId,
-      'Cohort Tier: ' + (p.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Beta'),
+      'Cohort Tier: ' + (p.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Alpha'),
       'Meta Email: ' + p.toEmail,
       '',
       '1. Headset: ' + p.headset,
@@ -172,8 +172,8 @@ function doPost(e) {
       'Thank you for completing the full 9-question Rollsong V0.2 playtest report!',
       '',
       'Confirmed Unique Report ID: ' + p.uniqueId,
-      'Linked Beta Ticket: ' + p.ticketId,
-      'Cohort Tier: ' + (p.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Beta'),
+      'Linked Alpha Ticket: ' + p.ticketId,
+      'Cohort Tier: ' + (p.cohortTier === 'founding_candidate' ? 'Founding 10 Candidate' : 'General Alpha'),
       'Headset: ' + p.headset,
       'Track Reached: ' + p.trackReached,
       'Onboarding Clarity: ' + p.clarity,

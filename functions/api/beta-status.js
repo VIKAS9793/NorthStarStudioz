@@ -1,4 +1,4 @@
-// GET /api/beta-status — Live Founding 10 cohort count & General Open Beta indicator backed by D1.
+// GET /api/beta-status — Live Founding 10 cohort count & General Alpha indicator backed by D1.
 
 import { FOUNDING_LIMIT, getFoundingCount, jsonResponse } from '../../src/edge/beta-core.js';
 

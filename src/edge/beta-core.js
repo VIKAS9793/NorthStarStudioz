@@ -1,4 +1,4 @@
-// Shared edge utilities for NorthStar Studioz Closed Beta intake, strict IP segregation,
+// Shared edge utilities for NorthStar Studioz Closed Alpha intake, strict IP segregation,
 // content guardrails, and privacy-preserving HMAC proofs.
 
 const encoder = new TextEncoder();

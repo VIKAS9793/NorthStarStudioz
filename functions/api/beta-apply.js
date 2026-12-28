@@ -1,5 +1,5 @@
-// POST /api/beta-apply — Closed Beta intake enforcing Turnstile, canonical email deduplication,
-// strict 1-application-per-IP segregation, Founding 10 cohort cap with General Beta overflow,
+// POST /api/beta-apply — Closed Alpha intake enforcing Turnstile, canonical email deduplication,
+// strict 1-application-per-IP segregation, Founding 10 cohort cap with General Alpha overflow,
 // HMAC ticket verification, and automated confirmation triggers.
 
 import {
@@ -24,7 +24,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   if (!env?.DB || !env?.IP_SALT || !env?.TOKEN_SECRET) {
-    return jsonResponse(500, { ok: false, error: 'Beta service configuration is incomplete.' });
+    return jsonResponse(500, { ok: false, error: 'Alpha service configuration is incomplete.' });
   }
 
   const parsed = await readJsonBody(request);
@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
     return jsonResponse(400, {
       ok: false,
       code: 'CONSENT_REQUIRED',
-      error: 'Confirm you are 18+ (required for Meta Private Beta invites) and accept the Beta Privacy/Terms before applying.',
+      error: 'Confirm you are 18+ (required for private Meta test invites) and accept the Alpha Privacy/Terms before applying.',
     });
   }
 
@@ -107,7 +107,7 @@ export async function onRequestPost(context) {
     return jsonResponse(429, {
       ok: false,
       code: 'STRICT_IP_SEGREGATION',
-      error: `Strict IP segregation is active: one Beta application (${existingIp.ticket_id}) has already been submitted from this IP address. Multiple accounts from the same IP cannot claim additional spots. If two separate players share one router with two separate headsets, contact ${STUDIO_EMAIL}.`,
+      error: `Strict IP segregation is active: one Alpha application (${existingIp.ticket_id}) has already been submitted from this IP address. Multiple accounts from the same IP cannot claim additional spots. If two separate players share one router with two separate headsets, contact ${STUDIO_EMAIL}.`,
     });
   }
 
@@ -122,11 +122,11 @@ export async function onRequestPost(context) {
     return jsonResponse(429, {
       ok: false,
       code: 'SUBNET_RATE_LIMIT',
-      error: 'Too many Beta applications from this network segment in the last hour. Please try again later or email studioznorthstar@gmail.com.',
+      error: 'Too many Alpha applications from this network segment in the last hour. Please try again later or email studioznorthstar@gmail.com.',
     });
   }
 
-  // 4. Determine Founding 10 vs General Open Beta overflow.
+  // 4. Determine Founding 10 vs General Alpha overflow.
   const currentFounding = await getFoundingCount(env.DB);
   let cohortTier = currentFounding < FOUNDING_LIMIT ? 'founding_candidate' : 'general_beta';
 
@@ -134,14 +134,14 @@ export async function onRequestPost(context) {
     return jsonResponse(400, {
       ok: false,
       code: 'MANDATE_REQUIRED',
-      error: 'Founding 10 Beta applicants must confirm the 1-week (min 15 min/day) playtest commitment.',
+      error: 'Founding 10 Alpha applicants must confirm the 1-week (min 15 min/day) playtest commitment.',
     });
   }
   if (cohortTier === 'general_beta' && !commitMandate && !generalVoluntary) {
     return jsonResponse(400, {
       ok: false,
       code: 'PARTICIPATION_CONFIRM_REQUIRED',
-      error: 'Please confirm participation in the General Beta testing pool before submitting.',
+      error: 'Please confirm participation in the General Alpha testing pool before submitting.',
     });
   }
 
@@ -269,7 +269,7 @@ export async function onRequestPost(context) {
   const notice =
     cohortTier === 'founding_candidate'
       ? `Confirmed! Ticket ${ticketId} is reserved in our Founding 10 Candidate Queue for ${submittedEmail}. Complete 7 days (15+ min/day) + Day-7 report + in-headset proof once invited to lock your Founding Credit.`
-      : `Welcome to General Open Beta (${ticketId})! All 10 Founding Playtester credit slots are currently full (10/10), so you are warmly welcome to test Rollsong V0.2 at your own pace and share valuable feedback anytime.`;
+      : `Welcome to General Alpha (${ticketId})! All 10 Founding Playtester credit slots are currently full (10/10), so you are warmly welcome to test Rollsong V0.2 at your own pace and share valuable feedback anytime.`;
 
   return jsonResponse(201, {
     ok: true,
