@@ -27,16 +27,16 @@ Key facts:
 
 NorthStar Studioz is an independent developer and is not affiliated with, sponsored by or endorsed by Meta, Google or any other company.
 
-Imagery: the tabletop backdrop on the Rollsong page was generated with ChatGPT, and so was the Little Leviathans game icon; the social banner uses the studio emblem centred on a code-drawn dark starry sky; the Rollsong screenshots in the press kit are unedited in-engine frames from Unity, while the full-screen Rollsong pictures are cropped and cleaned of image noise, and the largest one has its lettering redrawn.
+Imagery: the Little Leviathans game icon was made with ChatGPT; the social banner uses the studio emblem centred on a code-drawn dark starry sky; the Rollsong screenshots in the press kit are unedited in-engine frames from Unity, while the full-screen Rollsong pictures are cropped and cleaned of image noise, and the largest one has its lettering redrawn.
 
 ## Pages
 
-- [Home](https://northstarstudioz.space/): the studio: a short video from each game, how the games are made, who makes them, FAQ and contact
+- [Home](https://northstarstudioz.space/): both games, who makes them, and contact
 - [Games](https://northstarstudioz.space/games): both games, with a link to its own page
 - [Rollsong](https://northstarstudioz.space/rollsong): the full Rollsong page: how it plays, who it is for, hardware and ratings, trailers, FAQ and beta links
 - [Little Leviathans](https://northstarstudioz.space/little-leviathans): the full Little Leviathans page: two short films from the game, the story, what you do in the game, the steps from now to the release, how to join the group for first testers, facts so far and FAQ
 - [Beta](https://northstarstudioz.space/beta): Rollsong V0.2 Closed Beta requirements, Turnstile-verified beta application form, and Horizon-friendly 9-question feedback hub (`/beta#feedback`)
-- [About](https://northstarstudioz.space/about): who makes the games, how the project is run, both games, and milestones
+- [About](https://northstarstudioz.space/about): who makes the games, the studio film, how the project is run, both games, and milestones
 - [Press kit](https://northstarstudioz.space/press): fact sheet, studio and game descriptions, official videos, logos, and screenshots
 
 ## Policies

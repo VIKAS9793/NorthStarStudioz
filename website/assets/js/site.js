@@ -60,6 +60,8 @@ if (document.querySelector('[data-home]')) {
     '#players': 'rollsong#players',
     '#tech': 'rollsong#tech',
     '#little-leviathans': 'little-leviathans',
+    '#play': 'games',
+    '#faq': 'about',
   };
   const follow = () => { if (moved[location.hash]) location.replace(moved[location.hash]); };
   follow();
@@ -142,18 +144,18 @@ addEventListener('pageswap', (e) => {
 });
 addEventListener('pageshow', () => document.querySelector('.is-travelling')?.classList.remove('is-travelling'));
 
-/* ---------- Summit: the layers part a little as the pointer moves ---------- */
-const summit = document.querySelector('[data-summit]');
-if (summit && finePointer) {
+/* ---------- Home: the two pictures shift a little as the pointer moves ---------- */
+const duo = document.querySelector('[data-duo]');
+if (duo && finePointer) {
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
   const step = () => {
     x += (tx - x) * 0.06;
     y += (ty - y) * 0.06;
-    summit.style.setProperty('--lx', x.toFixed(3));
-    summit.style.setProperty('--ly', y.toFixed(3));
+    duo.style.setProperty('--lx', x.toFixed(3));
+    duo.style.setProperty('--ly', y.toFixed(3));
     raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(step) : 0;
   };
-  summit.addEventListener('pointermove', (e) => {
+  duo.addEventListener('pointermove', (e) => {
     if (calm()) return;
     tx = (e.clientX / innerWidth - 0.5) * 2;
     ty = (e.clientY / innerHeight - 0.5) * 2;
@@ -254,20 +256,8 @@ pinned?.addEventListener('focusin', (e) => {
   if (cover && e.target.matches(':focus-visible') && cover.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom + 12) scrollTo(0, scrollY + pinned.parentElement.getBoundingClientRect().top + 1);
 });
 
-/* ---------- How we make games: the picture follows the open line ---------- */
-const craft = document.querySelector('[data-craft]');
-if (craft) {
-  const lines = [...craft.querySelectorAll('details')];
-  const pictures = [...document.querySelectorAll('[data-craft-art] picture')];
-  fetchEarly(document.querySelector('[data-craft-art]'));
-  lines.forEach((line, i) => {
-    line.addEventListener('toggle', () => { if (line.open) pictures.forEach((p, j) => p.classList.toggle('is-on', j === i)); });
-    // One line stays open, so the picture always has its words.
-    line.querySelector('summary').addEventListener('click', (e) => { if (line.open) e.preventDefault(); });
-  });
-}
-
-/* ---------- Room: the switch opens and closes the view of the room behind the table (Rollsong) ---------- */
+/* ---------- Room: the switch opens and closes the view of the room behind the table (Rollsong) ----------
+   Dormant until rollsong.html has a [data-passthrough] button again: it returns with a real passthrough capture. */
 const room = document.querySelector('[data-room]');
 const roomSwitch = document.querySelector('[data-passthrough]');
 if (room && roomSwitch) {
@@ -295,40 +285,6 @@ if (room && roomSwitch) {
     }, { rootMargin: '0px 0px -12% 0px' });
     io.observe(roomSwitch);
   }
-}
-
-/* ---------- Headset: the live 3D model, on screens and connections that can carry it ----------
-   Everyone else keeps the still picture of it. */
-const kit = document.querySelector('[data-headset]');
-if (kit && finePointer && innerWidth >= 900 && !calm() && !slow()) {
-  let scene = null, loading = false, visible = false;
-  // Building it keeps the page busy for about half a second, whatever we do. So it is built a few screens
-  // ahead and only while the visitor is reading, not moving. If they never pause, the still picture stays.
-  const pause = () => new Promise((done) => {
-    let timer = 0;
-    const signs = ['scroll', 'pointerdown', 'keydown'];
-    const again = () => { clearTimeout(timer); timer = setTimeout(() => { signs.forEach((s) => removeEventListener(s, again)); done(); }, 500); };
-    signs.forEach((s) => addEventListener(s, again, { passive: true }));
-    again();
-  });
-  new IntersectionObserver(async (entries, observer) => {
-    if (entries.some((e) => e.isIntersecting) && !loading) {
-      loading = true;
-      observer.disconnect();
-      try {
-        const { createHeadset } = await import('./gate-3d.js?v=89e906915e');
-        await pause();
-        scene = await createHeadset(kit.querySelector('canvas'));
-        scene?.run(visible && !calm());
-        if (scene && await scene.ready) kit.classList.add('is-3d');
-      } catch { /* the still picture stays */ }
-    }
-  }, { rootMargin: '2600px 0px' }).observe(kit);
-  new IntersectionObserver((entries) => {
-    visible = entries[entries.length - 1].isIntersecting;
-    scene?.run(visible && !calm());
-  }, { rootMargin: '120px 0px' }).observe(kit);
-  addEventListener('ns-calm-change', () => scene?.run(visible && !calm()));
 }
 
 /* ---------- Studio film: loads and plays once when it scrolls into view ----------
@@ -714,6 +670,6 @@ function initMaterials() {
     });
     row.append(button);
   }
-  card.querySelector('.craft__body').append(row);
+  card.append(row);
 }
 initMaterials();

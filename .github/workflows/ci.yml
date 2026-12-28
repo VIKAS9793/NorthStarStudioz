@@ -40,14 +40,6 @@ jobs:
       - name: Install locked dependencies (no install scripts)
         run: npm ci --ignore-scripts
 
-      - name: Rebuild bundle and confirm it matches the committed file
-        run: |
-          npm run build
-          git diff --exit-code -- website/assets/js/ || {
-            echo "::error::website/assets/js/gate-3d.js does not match a fresh build of src/. Run 'npm run build' and commit the result."
-            exit 1
-          }
-
       - name: Check CSP hashes, assets, JSON-LD and unsafe DOM APIs
         run: npm run verify
 
