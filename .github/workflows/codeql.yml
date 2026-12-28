@@ -41,7 +41,6 @@ jobs:
           queries: security-extended
           config: |
             paths-ignore:
-              - website/assets/js/gate-3d.js   # generated three.js bundle
               - node_modules
 
       - name: Perform CodeQL Analysis

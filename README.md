@@ -52,27 +52,24 @@ The website in [`website/`](website/) is plain HTML and CSS. It uses no framewor
 | `website/styles.css` | Styles for every page: self-hosted fonts, design tokens, one theme per game, and animations |
 | `website/beta.css` | Extra styles for the beta page's forms and tables |
 | `website/assets/js/site.js` | Header, menu, scroll reveals, background loops, the film player and opt-in analytics |
-| `website/assets/js/gate-3d.js` | Generated 3D headset bundle. Do not edit by hand. |
-| `src/gate/headset.js` | Source for the 3D headset (three.js) |
 | `website/_headers` | HTTP security and caching headers (Cloudflare Pages) |
 | `scripts/verify.mjs` | Security checks that run in CI |
 | `scripts/attribution-guard.mjs` | Owner-only authorship: rejects commits by anyone else or carrying AI attribution |
 
 ### Quiet motion
 
-A **Quiet** switch (header on wide screens, footer everywhere) turns all movement off: the opening sequences, scroll reveals, parallax, background loops, the turning headset and page transitions. The choice is kept in this browser (`localStorage`, key `ns-quiet-motion`) and sent nowhere. The system's reduced-motion setting does the same without needing the switch. Hover effects apply only on devices that really hover, so touch screens never get a stuck hover state.
+A **Quiet** switch (header on wide screens, footer everywhere) turns all movement off: the opening sequences, scroll reveals, parallax, background loops and page transitions. The choice is kept in this browser (`localStorage`, key `ns-quiet-motion`) and sent nowhere. The system's reduced-motion setting does the same without needing the switch. Hover effects apply only on devices that really hover, so touch screens never get a stuck hover state.
 
 ### AI-generated assets
 
-Some of the site's background imagery is generated with ChatGPT. It is labelled on the site (About and the press kit) and listed here:
+The Little Leviathans game icon is made with ChatGPT. It is labelled on the site (About and the press kit) and listed here:
 
 | Asset | Where it is used |
 | --- | --- |
-| `website/assets/img/tabletop-768.*`, `tabletop-1280.*` | Dim room behind "Three kinds of Quest player" on the Rollsong page (ChatGPT) |
 | `website/assets/img/games/little-leviathans-icon-*` | Little Leviathans game icon (made with ChatGPT). The other `little-leviathans-*` pictures are stills from the game |
 | `website/assets/og_image.jpg` | Social banner and press-kit download (studio emblem centred on a code-drawn dark starry sky) |
 
-The headset on the Rollsong page (`src/gate/headset.js`) and the social banner night sky are drawn in code, not generated.
+The social banner night sky is drawn in code, not generated.
 
 The large pictures in `website/assets/img/scenes/` and the background loops in `website/assets/media/` are cut from the studio film and from captures of the games. The Rollsong pictures are cropped and cleaned of image noise, and the largest one has its button lettering redrawn. The game titles in `website/assets/img/titles/` are traced from each game's own title art.
 
@@ -81,13 +78,12 @@ Headlines use Plus Jakarta Sans and Little Leviathans headings use Cinzel; body 
 ### Local development
 
 ```bash
-npm ci                  # install build tooling (esbuild, three)
-npm run build           # rebuild website/assets/js/gate-3d.js from src/
+npm ci                  # install the checking tools (Lighthouse)
 npm run verify          # check CSP hashes, third-party loads and unsafe DOM sinks
 npx serve website       # serve locally, then open http://localhost:3000
 ```
 
-After editing a stylesheet, a script or an inline `<script>`, run `npm run verify -- --fix-hashes`. It updates each page's Content Security Policy and the version in every style and script link (`styles.css?v=...`), so returning visitors never get new pages with old styles. CI fails if the committed bundle differs from a fresh build or if any security check fails.
+After editing a stylesheet, a script or an inline `<script>`, run `npm run verify -- --fix-hashes`. It updates each page's Content Security Policy and the version in every style and script link (`styles.css?v=...`), so returning visitors never get new pages with old styles. CI fails if any security check fails.
 
 Every commit must be authored by the owner, with no AI co-author trailers, "Generated with" lines or session links. Dependabot is the only exception, and only for dependency and workflow files. CI checks every new commit and will not deploy otherwise. To catch problems before pushing, enable the local hooks once per clone:
 

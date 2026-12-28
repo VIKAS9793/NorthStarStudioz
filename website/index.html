@@ -14,10 +14,9 @@
   <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ns-quiet-motion')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.calm='true'}catch(e){}})();</script>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 600px) and (min-aspect-ratio: 3/5), (orientation: landscape)" imagesrcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" href="assets/img/scenes/summit-sky-tall-660.avif" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=88dfed95df">
-  <script type="module" src="assets/js/site.js?v=07cc4ec24d"></script>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/scenes/reef-carapax-young-1280.avif 1280w, assets/img/scenes/reef-carapax-young-1920.avif 1920w" imagesizes="(max-width: 899px) 150vw, 72vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=ad6c8db385">
+  <script type="module" src="assets/js/site.js?v=0dda0c7881"></script>
 
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -95,34 +94,6 @@
         ]
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://northstarstudioz.space/#faq",
-        "url": "https://northstarstudioz.space/#faq",
-        "isPartOf": { "@id": "https://northstarstudioz.space/#website" },
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Who is NorthStar Studioz?",
-            "acceptedAnswer": { "@type": "Answer", "text": "NorthStar Studioz is the independent passion project of Vikas Sahani, started in October 2026 in Mumbai, India. One person makes the games: VR and mixed reality for Meta Quest, and calm games for Android. It is self-funded, with no physical studio and no employees. More on the About page." }
-          },
-          {
-            "@type": "Question",
-            "name": "What games are you making?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Two so far: Rollsong for Meta Quest 3 and 3S, and Little Leviathans for Android. Each game has its own page under Games." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I try a game early?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Rollsong has a closed beta on Meta Quest 3 and 3S, and you can apply from its page. Little Leviathans is still being built, and its page shows how to join the people we will ask first." }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I get in touch with NorthStar Studioz?",
-            "acceptedAnswer": { "@type": "Answer", "text": "For general enquiries, press questions or discussions about our games, contact studioznorthstar@gmail.com." }
-          }
-        ]
-      },
-      {
         "@type": "WebSite",
         "@id": "https://northstarstudioz.space/#website",
         "url": "https://northstarstudioz.space/",
@@ -156,26 +127,17 @@
   </header>
 
   <main id="main" data-home>
-    <!-- ===================== The summit ===================== -->
-    <section class="summit" id="top" aria-labelledby="hero-title" data-summit>
-      <div class="summit__layer summit__sky" aria-hidden="true"><picture><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/scenes/summit-sky-tall-660.avif"><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/scenes/summit-sky-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-sky-1280.webp" srcset="assets/img/scenes/summit-sky-1280.webp 1280w, assets/img/scenes/summit-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture></div>
-      <h1 id="hero-title" class="summit__title">
-        <span><span class="mask"><span>Games for</span></span> <span class="mask"><span>your headset</span></span></span>
-        <span><span class="mask"><span>and your</span></span> <span class="mask"><span>phone.</span></span></span>
-      </h1>
-      <div class="summit__layer summit__peak" aria-hidden="true"><picture><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/scenes/summit-peak-tall-660.avif"><source media="(max-width: 599px) and (orientation: portrait), (max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/scenes/summit-peak-tall-660.webp"><source type="image/avif" srcset="assets/img/scenes/summit-peak-1280.avif 1280w, assets/img/scenes/summit-peak-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-peak-1280.webp" srcset="assets/img/scenes/summit-peak-1280.webp 1280w, assets/img/scenes/summit-peak-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture></div>
-      <div class="summit__veil" aria-hidden="true"></div>
-      <div class="summit__foot">
-        <div class="acts">
-          <a class="btn" href="games">Explore our games</a>
-          <a class="btn btn--ghost" href="#studio">Meet the studio</a>
-        </div>
-        <p class="summit__place">VR &amp; mixed reality · Android<br>Mumbai, India</p>
+    <!-- ===================== Two games, one edge ===================== -->
+    <section class="duo" id="top" aria-labelledby="hero-title" data-duo>
+      <div class="duo__art">
+        <a class="duo__pane duo__pane--reef" href="little-leviathans" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-carapax-young-1280.avif 1280w, assets/img/scenes/reef-carapax-young-1920.avif 1920w" sizes="(max-width: 899px) 150vw, 72vw"><img src="assets/img/scenes/reef-carapax-young-1280.webp" srcset="assets/img/scenes/reef-carapax-young-1280.webp 1280w, assets/img/scenes/reef-carapax-young-1920.webp 1920w" sizes="(max-width: 899px) 150vw, 72vw" width="1920" height="1081" alt="" fetchpriority="high" decoding="async"></picture></a>
+        <a class="duo__pane duo__pane--table" href="rollsong" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-hero-960.avif"><img src="assets/img/scenes/rollsong-hero-960.webp" width="960" height="860" alt="" fetchpriority="high" decoding="async"></picture></a>
       </div>
-    </section>
-
-    <section class="statement" aria-label="What we make">
-      <div class="wrap"><p class="lit" data-lit>NorthStar Studioz is one person’s independent passion project. It makes hands-first VR and mixed reality games for Meta Quest, and calm games for Android.</p></div>
+      <h1 id="hero-title" class="duo__title"><span class="mask"><span>Raise a turtle</span></span> <span class="mask"><span>Roll a tune</span></span></h1>
+      <div class="duo__foot">
+        <div><p>Hatch it, feed it, and wake its corner of the reef. On Android, in development.</p><a class="btn" href="little-leviathans">Little Leviathans</a></div>
+        <div><p>Build a track with your hands. The marble plays it. On Quest 3 &amp; 3S, in closed beta.</p><a class="btn" href="rollsong">Rollsong</a></div>
+      </div>
     </section>
 
     <!-- ===================== One world per game ===================== -->
@@ -209,84 +171,20 @@
       <p class="world__note note wrap">The films play from YouTube, and only after you press play. <a href="privacy#videos">What that means</a></p>
     </section>
 
-    <!-- ===================== How we make games ===================== -->
-    <section class="craft" id="play" aria-labelledby="play-title">
-      <div class="wrap">
-        <h2 id="play-title" class="display" data-reveal="lines">Made for your hands.<br>Played at your pace.</h2>
-        <div class="craft__grid">
-          <div class="craft__art" aria-hidden="true" data-craft-art>
-          <picture class="is-on"><source type="image/avif" srcset="assets/img/scenes/rollsong-snap-1090.avif 1090w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/rollsong-snap-1090.webp" srcset="assets/img/scenes/rollsong-snap-1090.webp 1090w" sizes="(max-width: 899px) 100vw, 50vw" width="1090" height="613" alt="" loading="lazy" decoding="async"></picture>
-          <picture><source type="image/avif" srcset="assets/img/tabletop-768.avif 768w, assets/img/tabletop-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/tabletop-1280.webp" srcset="assets/img/tabletop-768.webp 768w, assets/img/tabletop-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="" loading="lazy" decoding="async"></picture>
-          <picture><source type="image/avif" srcset="assets/img/scenes/rollsong-marble-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/rollsong-marble-1280.webp" srcset="assets/img/scenes/rollsong-marble-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-          <picture><source type="image/avif" srcset="assets/img/scenes/reef-manta-1280.avif 1280w, assets/img/scenes/reef-manta-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-manta-1280.webp" srcset="assets/img/scenes/reef-manta-1280.webp 1280w, assets/img/scenes/reef-manta-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-          <picture><source type="image/avif" srcset="assets/img/scenes/reef-egg-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-egg-1280.webp" srcset="assets/img/scenes/reef-egg-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-          <picture><source type="image/avif" srcset="assets/img/scenes/reef-coral-1280.avif 1280w, assets/img/scenes/reef-coral-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 50vw"><img src="assets/img/scenes/reef-coral-1280.webp" srcset="assets/img/scenes/reef-coral-1280.webp 1280w, assets/img/scenes/reef-coral-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="craft__list" data-craft>
-          <details name="craft" open>
-            <summary><h3>Reach in.</h3></summary>
-            <div class="craft__body"><p>On the headset, your hands are the controller. You pinch, grab, turn and press things directly, and controllers stay optional.</p></div>
-          </details>
-          <details name="craft">
-            <summary><h3>Use the room.</h3></summary>
-            <div class="craft__body"><p>In our mixed reality games, play sits on the real table in front of you, so your room stays in view the whole time.</p></div>
-          </details>
-          <details name="craft" data-materials>
-            <summary><h3>Hear it land.</h3></summary>
-            <div class="craft__body"><p>Wood clicks, brass rings, ceramic chimes. We design sound around real materials, so every piece answers when you touch it.</p></div>
-          </details>
-          <details name="craft">
-            <summary><h3>Play at your pace.</h3></summary>
-            <div class="craft__body"><p>Short sessions or long ones, on a headset or a phone. Our games wait for you and never rush you.</p></div>
-          </details>
-          <details name="craft">
-            <summary><h3>Keep your progress.</h3></summary>
-            <div class="craft__body"><p>Saves stay on your device, so every session picks up right where you left off.</p></div>
-          </details>
-          <details name="craft">
-            <summary><h3>Fair by design.</h3></summary>
-            <div class="craft__body"><p>No forced ads and no pressure to pay. Every player can enjoy the whole game.</p></div>
-          </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================== The studio ===================== -->
     <section class="studio" id="studio" aria-labelledby="studio-title">
       <div class="wrap studio__head">
-        <h2 id="studio-title" class="display">One developer.<br>Two kinds of play.</h2>
+        <h2 id="studio-title" class="display">Made by one<br>person in Mumbai</h2>
         <div class="studio__copy">
-          <p class="lede">NorthStar Studioz is <strong>Vikas Sahani</strong>, building from Mumbai, India. He works in finance by day and started this in October 2026, out of a passion for games, to make VR and mixed reality games you can touch, and calm games for Android. It is self-funded, with no physical studio and no employees.</p>
+          <p class="lede">I’m <strong>Vikas Sahani</strong>. I work in finance by day, and in October 2026 I started NorthStar Studioz to make the games myself: ones you can touch on a headset, and calm ones for a phone. There is no office, no team and no outside money.</p>
           <p class="acts"><a class="go" href="about">About the studio</a> <a class="go" href="press">Press kit</a></p>
-        </div>
-      </div>
-      <figure class="reel" data-reel>
-        <div class="reel__stage">
-          <img class="reel__poster" src="assets/media/film-poster.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
-          <video class="reel__video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-          <button class="reel__btn" type="button" data-state="paused" hidden><svg class="reel__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/><path class="i-replay" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span class="reel__label">Play film</span></button>
-        </div>
-        <figcaption class="sr-only">Studio film, 10 seconds, no sound: a figure on a night summit follows a ribbon of light to the North Star, and the studio logo appears.</figcaption>
-      </figure>
-    </section>
-
-    <!-- ===================== Questions ===================== -->
-    <section class="answers" id="faq" aria-labelledby="faq-title">
-      <div class="wrap answers__grid">
-        <h2 id="faq-title" class="display">Quick answers.</h2>
-        <div class="answers__list">
-          <article><h3>Who is NorthStar Studioz?</h3><p>NorthStar Studioz is the independent passion project of Vikas Sahani, started in October 2026 in Mumbai, India. One person makes the games: VR and mixed reality for Meta Quest, and calm games for Android. It is self-funded, with no physical studio and no employees. More on the <a href="about">About page</a>.</p></article>
-          <article><h3>What games are you making?</h3><p>Two so far: <a href="rollsong">Rollsong</a> for Meta Quest 3 and 3S, and <a href="little-leviathans">Little Leviathans</a> for Android. Each game has its own page under <a href="games">Games</a>.</p></article>
-          <article><h3>Can I try a game early?</h3><p>Yes. Rollsong has a closed beta on Meta Quest 3 and 3S, and you can apply from <a href="rollsong">its page</a>. Little Leviathans is still being built, and <a href="little-leviathans#join">its page</a> shows how to join the people we will ask first.</p></article>
-          <article><h3>How can I get in touch with NorthStar Studioz?</h3><p>For general enquiries, press questions or discussions about our games, contact <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a>.</p></article>
         </div>
       </div>
     </section>
 
     <!-- ===================== Contact ===================== -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/summit-sky-1280.avif 1280w, assets/img/scenes/summit-sky-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/summit-sky-1280.webp" srcset="assets/img/scenes/summit-sky-1280.webp 1280w, assets/img/scenes/summit-sky-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="art" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/scenes/reef-manta-1280.avif 1280w, assets/img/scenes/reef-manta-1920.avif 1920w" sizes="100vw"><img src="assets/img/scenes/reef-manta-1280.webp" srcset="assets/img/scenes/reef-manta-1280.webp 1280w, assets/img/scenes/reef-manta-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="wrap">
         <h2 id="contact-title" class="contact__title">Inbox open.</h2>
         <p class="lede">Press enquiries or questions about our VR and Android games:</p>

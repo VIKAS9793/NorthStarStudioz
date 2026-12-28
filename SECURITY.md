@@ -33,7 +33,7 @@ Static pages plus a small set of beta intake functions in `functions/api/`; no a
 | Script injection (XSS) | Strict Content Security Policy on every page: `default-src 'self'`, no `unsafe-inline`/`unsafe-eval`, inline scripts allowed only by SHA-256 hash, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'` | `<meta http-equiv="Content-Security-Policy">` in each page |
 | DOM injection | Trusted Types enforced (`require-trusted-types-for 'script'`, `trusted-types 'none'`): any `innerHTML`-style sink throws. Our own code is also checked for string-to-code sinks in CI | CSP + `scripts/verify.mjs` |
 | Third-party compromise / tracking | Zero third-party requests: fonts, scripts and images are self-hosted. CI fails if a page loads anything cross-origin | `scripts/verify.mjs` |
-| Tampered build output | CI rebuilds `gate-3d.js` from `src/` and fails if it differs from the committed file. Editing an inline script without updating its CSP hash also fails | `.github/workflows/ci.yml` |
+| Tampered build output | The site has no bundled or generated scripts: every file served is the file reviewed. Editing an inline script without updating its CSP hash fails CI | `.github/workflows/ci.yml` |
 | Supply chain (npm) | Lockfile-only installs with `npm ci --ignore-scripts`; `npm audit` gate; Dependabot updates | workflow + `.github/dependabot.yml` |
 | Supply chain (CI) | All GitHub Actions pinned to full commit SHAs; `permissions: {}` by default with per-job least privilege; checkout without persisted credentials. CI deploys nothing and holds no deploy credentials; Cloudflare Pages deploys `main` through its GitHub app | `.github/workflows/ci.yml` |
 | Referrer leakage | `strict-origin-when-cross-origin` on every page | `<meta name="referrer">` |
