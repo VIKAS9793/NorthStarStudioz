@@ -18,7 +18,7 @@ Key facts:
 - Little Leviathans phone requirements: Android 7.1 or newer, 6 GB of RAM or more, a 64-bit processor with Vulkan 1.1 graphics, at least 1 GB of free space, played in landscape. A mid-range to high-end phone with 8 GB of RAM or more is recommended for the best gameplay and graphics. Not available for iPhone or PC, or for phones with 4 GB of RAM or less
 - Focus: VR and mixed reality games for bare hands with no artificial movement (Meta Quest), and calm, offline-first games for Android
 - Rollsong gameplay trailers:
-  - V0.2 Trailer: https://youtu.be/wtiZQoTONY4
+  - V0.2 Trailer: https://youtu.be/d1zMkZsM77A
   - Gameplay (36 seconds): https://youtu.be/eC5ArEwOSqw
 - Little Leviathans videos, filmed in the game on a phone:
   - From Egg to Guardian (Carapax, 52 seconds): https://youtu.be/SyZ-wIns9jw
