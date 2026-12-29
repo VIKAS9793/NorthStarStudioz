@@ -7,7 +7,7 @@ NorthStar Studioz is an independent, one-person game project founded and run by 
 
 ## How You Can Contribute
 * **Bug Reports:** If you spot an issue on the web portal or public guidelines, please open a detailed issue under [Issues](https://github.com/VIKAS9793/NorthStarStudioz/issues).
-* **Feature Suggestions:** Share spatial ideas, accessibility recommendations, or feedback in GitHub Discussions or Issues.
+* **Suggestions and Ideas:** Share improvements for the current games, accessibility recommendations or ideas for the next game in [Discussions](https://github.com/VIKAS9793/NorthStarStudioz/discussions).
 * **Pull Requests:** This is a one-person project, so pull requests are not accepted. Please open an issue instead.
 
 ## Code of Conduct

@@ -37,7 +37,7 @@
         "url": "https://northstarstudioz.space/privacy",
         "name": "Privacy Policy | NorthStar Studioz",
         "inLanguage": "en",
-        "dateModified": "2026-12-28",
+        "dateModified": "2026-12-29",
         "isPartOf": { "@id": "https://northstarstudioz.space/#website" }
       },
       {
@@ -104,10 +104,10 @@
         <p>We keep Alpha recruitment and feedback minimal, transparent, and protected against multi-account abuse:</p>
         <ul>
           <li><strong>Joining by link:</strong> our <strong>Play the alpha</strong> buttons open a page run by <strong>Meta</strong>. Pressing one sends us nothing about you, unless you chose Allow under <a href="#analytics">Analytics</a>: then we count that it was pressed, not who you are. If you join, Meta shares the email and alias of your Meta account with us, as its page says before you agree, and may email you about the release channel. We use those details only to run the Alpha: to see who is on the channel, to manage access, and to check Founding 10 applications. Email us if you want to be removed from the channel.</li>
-          <li><strong>Serverless intake on <code>/beta</code> (Cloudflare Pages Functions &amp; D1):</strong> when you submit the Founding 10 application or 9-Question Feedback form on our <a href="beta">Alpha page</a>, your request is checked by <strong>Cloudflare Turnstile</strong> (<code>challenges.cloudflare.com</code>) to block automated bots and stored in our encrypted Cloudflare D1 Alpha queue database strictly to manage applications, feedback triage, and Founding 10 Credit verification.</li>
-          <li><strong>Privacy-preserving network deduplication (no raw IP stored):</strong> to enforce our <em>1 person / 1 Meta account</em> rule against multiple burner email IDs, our server computes a keyed one-way cryptographic hash (<code>HMAC-SHA256</code>) of your network IP and coarse subnet prefix. We do <strong>not</strong> store raw plaintext IP addresses in our Alpha database, and all hashed network signatures are <strong>automatically purged within 30 days</strong>.</li>
+          <li><strong>Serverless intake on <code>/beta</code> (Cloudflare Pages Functions &amp; D1):</strong> when you submit the Founding 10 application or 9-Question Feedback form on our <a href="beta">Alpha page</a>, your request is checked by <strong>Cloudflare Turnstile</strong> (<code>challenges.cloudflare.com</code>) to block automated bots and stored in our encrypted Cloudflare D1 Alpha queue database strictly to manage applications, feedback triage, and Founding 10 Credit verification. A Google script in our own Google account then receives your email address and form answers. It sends you a confirmation email and sends us a copy through <strong>Gmail</strong>.</li>
+          <li><strong>Privacy-preserving network deduplication (no raw IP stored):</strong> to enforce our <em>1 person / 1 Meta account</em> rule against multiple burner email IDs, our server computes a keyed one-way cryptographic hash (<code>HMAC-SHA256</code>) of your network IP and coarse subnet prefix. We do <strong>not</strong> store raw plaintext IP addresses in our Alpha database, and the hashes are kept only for checking duplicates. Once a hash is more than 30 days old, it is <strong>erased automatically the next time anyone sends a form</strong> on the Alpha page, so it can stay longer than 30 days when no forms arrive.</li>
           <li><strong>In-headset <em>Send Feedback Online</em> button:</strong> tapping <em>Send Feedback Online</em> inside Rollsong opens <code>northstarstudioz.space/beta#feedback-builder</code> directly in Meta Horizon Browser. Opening that link does <strong>not</strong> upload any saved progress or local rating logs from your headset.</li>
-          <li><strong>Information you provide in our forms:</strong> your Meta Horizon account email (matching email required to verify ownership), headset model (Quest 3 or Quest 3S), optional region/time zone, optional playtest notes/clip URL, and any preferred credit handle you voluntarily opt into.</li>
+          <li><strong>Information you provide in our forms:</strong> your Meta Horizon account email (matching email required to verify ownership), headset model (Quest 3 or Quest 3S), whether you play with bare hands or controllers, your answers to the feedback questions, optional region/time zone, optional playtest notes/clip URL, and any preferred credit handle you voluntarily opt into. With an application we also store the country that Cloudflare estimates from your connection.</li>
           <li><strong>Consent, Founding 10 credits &amp; privacy:</strong> only people aged <strong>18+</strong> may join the Alpha, and Founding 10 applications are limited to 1 Meta Horizon account and 1 Quest 3 or 3S headset per person. Tester emails and playtest reports are stored privately outside our public Git repositories and are never sold, shared with ad networks, or used for profiling. The <strong>Founding 10 Playtester Credit</strong> (max 1 per person) locks strictly on completion for the first 10 verified Quest 3 / 3S testers who complete 1 week (15+ min/day), submit the 9-question report, and include in-headset proof—aliases/handles are welcome, and we never publish footage or credit names without opt-in consent.</li>
         </ul>
 
@@ -115,6 +115,7 @@
         <p>We do not sell, rent or trade your personal data, and we do not use advertising networks or build advertising profiles. These companies process data for the purposes described on this page:</p>
         <ul>
           <li><strong>Cloudflare, Inc.</strong> hosts this website, runs the Alpha forms and their bot check, and stores Alpha submissions.</li>
+          <li><strong>Google</strong> (Apps Script and Gmail) sends the confirmation emails for the Alpha forms and holds our copy of what you sent.</li>
           <li><strong>Google</strong> (Google Analytics 4) and <strong>Mixpanel, Inc.</strong> measure how this website is used, <a href="#analytics">only if you choose Allow</a>.</li>
           <li><strong>Google</strong> also runs the <a href="#group">Little Leviathans group</a> on Google Groups, if you choose to join it, and <strong>YouTube</strong>, which plays <a href="#videos">our videos</a> if you press play.</li>
         </ul>
@@ -154,7 +155,7 @@
           <li><strong>On-device removal:</strong> uninstalling Rollsong or clearing app data in Meta Horizon OS settings deletes <code>rollsong_save.json</code> and <code>rollsong_feedback.ndjson</code> from your headset.</li>
           <li><strong>Meta platform data:</strong> any channel entitlements or Meta-managed account records follow your Meta account settings.</li>
           <li><strong>Website analytics:</strong> Mixpanel deletes recorded steps after 2 years, and Google Analytics deletes data tied to a cookie 14 months after your last visit. You can stop the counting or ask for earlier deletion as described under <a href="#analytics">Analytics</a>.</li>
-          <li><strong>Alpha emails &amp; feedback records:</strong> email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> anytime to withdraw from the Alpha, withdraw clip/credit consent, or request access to or deletion of any correspondence we hold.</li>
+          <li><strong>Alpha emails &amp; feedback records:</strong> email <a href="mailto:studioznorthstar@gmail.com">studioznorthstar@gmail.com</a> anytime to withdraw from the Alpha, withdraw clip/credit consent, or request access to or deletion of any form answers, emails or other correspondence we hold.</li>
         </ul>
 
         <p>Depending on where you live, the law may also give you the right to see, correct or delete the personal data we hold about you, to withdraw your consent, and to complain to your data protection authority. Email us and we will help.</p>
