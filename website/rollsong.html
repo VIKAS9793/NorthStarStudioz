@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UfqKG0rIkq03gC/EuV5uH/+3sPDUBJc11ESRr+H8LgQ=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://api-eu.mixpanel.com; manifest-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ns-ga default; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Rollsong | Mixed Reality Marble Puzzle for Meta Quest 3 and 3S</title>
-  <meta name="description" content="Rollsong is a seated mixed reality musical marble puzzle for Meta Quest 3 and 3S. The alpha is open and free: play it at your own table, 18+.">
+  <meta name="description" content="Build a musical marble run on your own table in mixed reality. Rollsong uses hand tracking on Meta Quest 3 and 3S. Free open alpha, 18+.">
   <link rel="canonical" href="https://northstarstudioz.space/rollsong">
   <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
@@ -61,6 +61,10 @@
         "operatingSystem": "Meta Horizon OS",
         "gamePlatform": ["Meta Quest 3", "Meta Quest 3S"],
         "playMode": "SinglePlayer",
+        "trailer": [
+          { "@id": "https://northstarstudioz.space/rollsong#film-trailer" },
+          { "@id": "https://northstarstudioz.space/rollsong#film-demo" }
+        ],
         "softwareVersion": "0.2.0",
         "contentRating": "ESRB Everyone / PEGI 3 / IARC 3+",
         "publisher": {
@@ -74,11 +78,36 @@
         }
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://northstarstudioz.space/rollsong#film-trailer",
+        "name": "Rollsong V0.2 trailer",
+        "description": "The V0.2 trailer for Rollsong, a musical marble run in mixed reality for Meta Quest 3 and 3S.",
+        "thumbnailUrl": "https://i.ytimg.com/vi/wtiZQoTONY4/hqdefault.jpg",
+        "uploadDate": "2026-12-10T11:47:27+05:30",
+        "duration": "PT46S",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/wtiZQoTONY4"
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://northstarstudioz.space/rollsong#film-demo",
+        "name": "Rollsong, full 5-level demo",
+        "description": "All five musical tracks of Rollsong, a mixed reality marble puzzle for Meta Quest 3 and 3S.",
+        "thumbnailUrl": "https://i.ytimg.com/vi/xe1SDbE6YKI/hqdefault.jpg",
+        "uploadDate": "2026-12-09T19:15:39+05:30",
+        "duration": "PT37S",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/xe1SDbE6YKI"
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://northstarstudioz.space/rollsong#faq",
         "url": "https://northstarstudioz.space/rollsong#faq",
         "isPartOf": { "@id": "https://northstarstudioz.space/#website" },
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What kind of game is Rollsong?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A musical marble run puzzle for Quest 3 and 3S. You build the track by hand, in mixed reality on your own table. Then the marble rolls through it and plays the tune." }
+          },
           {
             "@type": "Question",
             "name": "Which headsets does Rollsong support?",
@@ -97,7 +126,7 @@
           {
             "@type": "Question",
             "name": "Do I need controllers?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. You can play the whole game with your bare hands. Touch controllers are optional." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Rollsong uses hand tracking, so you can play the whole game with your bare hands. Touch controllers are optional." }
           },
           {
             "@type": "Question",
@@ -156,7 +185,7 @@
       <div class="wrap">
         <div class="demo__head">
           <h2 id="highlights-title" class="display" data-reveal="lines">Your table<br>is the level.</h2>
-          <ul class="tags" aria-label="Rollsong at a glance"><li>5 musical tracks</li><li>Bare hands or controllers</li><li>Seated tabletop mixed reality</li><li>Free open alpha, 18+</li></ul>
+          <ul class="tags" aria-label="Rollsong at a glance"><li>Marble run with 5 musical tracks</li><li>Hand tracking or controllers</li><li>Seated tabletop mixed reality</li><li>Free open alpha, 18+</li></ul>
         </div>
         <ol class="moments">
           <li><div class="moments__pic"><picture><source type="image/avif" srcset="assets/img/scenes/rollsong-pinch-800.avif 800w, assets/img/scenes/rollsong-pinch-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 40vw"><img src="assets/img/scenes/rollsong-pinch-800.webp" srcset="assets/img/scenes/rollsong-pinch-800.webp 800w, assets/img/scenes/rollsong-pinch-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 40vw" width="1280" height="820" alt="A hand pinches a curved wooden rail out of the tray of pieces beside the board." loading="lazy" decoding="async"></picture><video class="loop" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-loop="rollsong-pinch" data-one></video></div><h3 class="title">Pinch</h3><p>Pick up a brass piece with your fingers. A quick pinch turns it.</p></li>
@@ -243,10 +272,11 @@
       <div class="wrap answers__grid">
         <h2 id="faq-title" class="display">Quick answers.</h2>
         <div class="answers__list">
+          <article><h3>What kind of game is Rollsong?</h3><p>A musical marble run puzzle for Quest 3 and 3S. You build the track by hand, in mixed reality on your own table. Then the marble rolls through it and plays the tune.</p></article>
           <article><h3>Which headsets does Rollsong support?</h3><p>Meta Quest 3 and Meta Quest 3S, running standalone on the headset with bare hands or optional Touch controllers and no PC.</p></article>
           <article><h3>How do I play the alpha?</h3><p>Open <a href="https://www.meta.com/s/5yKMWJyGp" target="_blank" rel="noopener">Meta’s page for Rollsong</a>, sign in, agree to the terms and press Join. Then install the game on your Quest 3 or 3S. It is free, and there is no daily play time to keep to.</p></article>
           <article><h3>Does joining put my name in the credits?</h3><p>No. The Founding 10 credit is separate, and there will never be more than 10. You <a href="beta#apply">apply for a place</a>, play for <strong>7 days, at least 15 minutes a day</strong>, then send feedback with proof from your headset. One place per person, Meta account and headset.</p></article>
-          <article><h3>Do I need controllers?</h3><p>No. You can play the whole game with your bare hands. Touch controllers are optional.</p></article>
+          <article><h3>Do I need controllers?</h3><p>No. Rollsong uses hand tracking, so you can play the whole game with your bare hands. Touch controllers are optional.</p></article>
           <article><h3>How old do I have to be to join the alpha?</h3><p>18 or older. Meta requires it for test channels. The details are on the <a href="beta">alpha page</a>.</p></article>
         </div>
       </div>
