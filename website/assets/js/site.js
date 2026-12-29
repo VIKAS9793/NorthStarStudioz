@@ -401,6 +401,14 @@ const GAME = { rollsong: 'Rollsong', beta: 'Rollsong', 'little-leviathans': 'Lit
 let counting = false;
 const GOOGLE_TAG_ORIGIN = 'https://www.googletagmanager.com';
 const ASK_KEY = 'ns-ask-little-leviathans'; // "yes" or "no", then "yes sent" or "no sent"
+// The way to the alpha as GA4 events: page_view, trailer_open, then play_alpha (Meta's page, where people
+// join) or the form. Each step has its own name, so GA4 needs no setup except the key events.
+const GA_STEPS = {
+  'Trailer Opened': 'trailer_open',
+  'Alpha Link Opened': 'play_alpha',
+  'Beta Form Started': { apply: 'alpha_form_start', feedback: 'feedback_form_start' },
+  'Beta Form Sent': { apply: 'alpha_form_sent', feedback: 'feedback_form_sent' },
+};
 if (GA4_ID) initAnalytics();
 
 function initAnalytics() {
@@ -513,6 +521,8 @@ function initAsk() {
    One small request per step and no SDK. Names, emails and form contents are never sent. */
 function track(event, props = {}) {
   if (!MP_TOKEN || readChoice() !== 'granted') return;
+  const step = GA_STEPS[event]?.[props.form] ?? GA_STEPS[event];
+  if (typeof step === 'string') window.gtag?.('event', step, { page: PAGE, ...(GAME && { game: GAME }), ...props });
   let id = null;
   try {
     id = localStorage.getItem(MP_ID_KEY);
@@ -549,6 +559,7 @@ function startSteps() {
     document.querySelectorAll('main section[id]:not(#top)').forEach((section) => seen.observe(section));
   }
   document.querySelectorAll('a[href^="https://youtu.be/"]').forEach((a) => a.addEventListener('click', () => track('Trailer Opened', { game: a.dataset.game || 'Rollsong', video: a.pathname.slice(1) })));
+  document.querySelectorAll('a[href^="https://www.meta.com/s/"]').forEach((a) => a.addEventListener('click', () => track('Alpha Link Opened', { section: a.closest('section[id]')?.id || 'page' })));
   document.querySelector('[data-group-link]')?.addEventListener('click', () => track('Group Link Opened'));
   document.querySelector('[data-rollsong-chime]')?.addEventListener('click', () => track('Chime Played'));
   for (const form of ['apply', 'feedback']) {
