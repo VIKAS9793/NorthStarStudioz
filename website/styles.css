@@ -427,6 +427,8 @@ main > section { position: relative; }
 
 .tale { overflow: clip; padding: 0 0 var(--bay); }
 .tale__sky { position: relative; aspect-ratio: 16 / 8; min-height: 420px; overflow: clip; }
+.tale__sky video { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0; transition: opacity var(--d-scene); }
+.tale__sky video.is-live { opacity: 1; }
 .tale h2 { position: relative; margin-top: -1.3em; font-size: clamp(2.7rem, 7.4vw, 8.6rem); }
 .tale__text { display: grid; gap: 1.2em; max-width: 27em; margin: clamp(36px, 5vw, 84px) 0 0 auto; font-size: clamp(1.25rem, 1.75vw, 1.85rem); line-height: 1.45; }
 
@@ -748,7 +750,7 @@ main > section { position: relative; }
 @media (max-width: 640px) {
   .care { gap: 60px 0; }
   .tale__sky { aspect-ratio: auto; height: 420px; }
-  .tale__sky img { width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
+  .tale__sky :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
   .legal__window { padding-top: 186px; }
   .w-rollsong .legal { background-image: linear-gradient(rgba(11, 9, 8, 0.6), rgba(11, 9, 8, 0.74) 180px, var(--bg) 460px), url("assets/img/scenes/rollsong-cover-1920.webp"); }
   .care li:nth-child(n) { grid-column: 1 / -1; }
